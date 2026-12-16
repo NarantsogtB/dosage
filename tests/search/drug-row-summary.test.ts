@@ -15,6 +15,11 @@ describe("drugRowSummary", () => {
     );
   });
 
+  it("дүрмийн нэгжийг (мкг, мл) мг гэж бичихгүй", () => {
+    expect(drugRowSummary(byId("adrenaline"))).toContain("10 мкг/кг/тун");
+    expect(drugRowSummary(byId("glucose"))).toContain("2 мл/кг/тун");
+  });
+
   it("бүх эмд тодорхойлогдсон утга буцаана (хоосон биш)", () => {
     for (const drug of DRUGS) {
       expect(drugRowSummary(drug)).toBeTruthy();
