@@ -6,8 +6,8 @@ const PILL = "focus-visible:ring-ring inline-flex items-center justify-center ga
 
 const STATS = [
   { value: DRUG_COUNT, label: "эм" },
-  { value: VERIFIED_COUNT, label: "эх сурвалжтай" },
-  { value: SOURCE_COUNT, label: "эх сурвалж" },
+  { value: VERIFIED_COUNT, label: "эх сурвалжтай эм" },
+  { value: SOURCE_COUNT, label: "ишлэсэн эх сурвалж" },
 ] as const;
 
 /**
