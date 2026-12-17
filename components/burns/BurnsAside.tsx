@@ -7,7 +7,8 @@ import HeroChip from "@/components/v4/HeroChip";
 import BigValue from "@/components/v4/BigValue";
 import { mlValue } from "./burn-format";
 import { galvestonData, parklandData, type FormulaData } from "./burn-formulas";
-import { IvyWarning } from "./FormulaCard";
+import ElapsedInput from "./ElapsedInput";
+import { IvyWarning, LateWarning } from "./FormulaCard";
 import HeightInput from "./HeightInput";
 import { urineData } from "./UrineTargetCard";
 import { SEVERE_TBSA, tbsaText } from "./tbsa-hero";
@@ -35,6 +36,7 @@ const Formula = ({ data }: { readonly data: FormulaData }) => (
     <p className="text-muted-foreground text-xs/[15px]">{data.sub}</p>
     <BigValue size="compact" value={mlValue(data.totalMl)} unit="мл / 24 ц" />
     {data.rows.map((row) => <Line key={row.label} label={row.label} volume={row.volume} rate={<span className="text-primary">{short(row.rate)}</span>} />)}
+    <LateWarning late={data.late} />
     <IvyWarning limit={data.ivyLimit} />
   </Box>
 );
@@ -54,10 +56,14 @@ interface Props {
   readonly band: AgeBand;
   readonly height: string;
   readonly onHeight: (value: string) => void;
+  readonly elapsed: string;
+  readonly onElapsed: (value: string) => void;
 }
 
-const Galveston = ({ patient, tbsa, height, onHeight }: Omit<Props, "band">) => {
-  const data = galvestonData(patient, tbsa);
+const hoursOf = (elapsed: string): number => Number(elapsed) || 0;
+
+const Galveston = ({ patient, tbsa, height, onHeight, elapsed }: Omit<Props, "band" | "onElapsed">) => {
+  const data = galvestonData(patient, tbsa, hoursOf(elapsed));
   return (
     <>
       {data ? <Formula data={data} /> : <Box icon={Droplet} title="Гальвестон (хүүхдэд)"><p className="text-muted-foreground text-xs/[15px]">Өндөр оруулбал тооцоолно — өндөргүйгээр таамаглахгүй.</p></Box>}
@@ -82,7 +88,8 @@ export default function BurnsAside(props: Props) {
   return (
     <>
       <Tbsa tbsa={props.tbsa} band={props.band} />
-      <Formula data={parklandData(props.patient, props.tbsa)} />
+      <ElapsedInput value={props.elapsed} onChange={props.onElapsed} />
+      <Formula data={parklandData(props.patient, props.tbsa, hoursOf(props.elapsed))} />
       <Galveston {...props} />
       <Urine patient={props.patient} />
     </>

@@ -31,6 +31,9 @@ export type AgeBand = "infant" | "y1" | "y5" | "y10" | "y15" | "adult";
 /** Түлэгдэлтийн зэрэг. Гадаргуугийн тооцоололд оролцох эсэх нь ялгаатай. */
 export type BurnDepth = "superficial" | "partial" | "full";
 
+/** Диаграмын тал. Lund-Browder урд, ар талыг тусад нь будна. */
+export type BurnSurface = "front" | "back";
+
 /** Сонгосон бүс ба түүний зэрэг. */
 export interface BurnSelection {
   readonly region: BodyRegionId;

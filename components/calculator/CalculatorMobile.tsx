@@ -17,8 +17,8 @@ interface Props {
 }
 
 /**
- * Mobile (<1024) тооцоолуурын хуудас: өвчтөний hero → үр дүнгийн картууд (бүтэн дэлгэцийн
- * хайлт `search/SearchOverlay`). Desktop-д `desk/DeskPage`.
+ * Mobile (<1024) тооцоолуурын хуудас: өвчтөний hero → үр дүнгийн картууд → анхааруулга
+ * (бүтэн дэлгэцийн хайлт `search/SearchOverlay`). Desktop-д `desk/DeskPage`.
  */
 export default function CalculatorMobile({ calc, intro, children }: Props) {
   const { drugs, results, patient, ready, share } = calc;
@@ -27,7 +27,6 @@ export default function CalculatorMobile({ calc, intro, children }: Props) {
       <SharedNotice notice={share.notice} onDismiss={share.dismiss} />
       <PatientHome drugs={drugs} results={results} ready={ready} />
       {intro}
-      <Disclaimer />
       <div className="print:hidden">
         <ResultsColumn
           drugs={drugs}
@@ -40,6 +39,8 @@ export default function CalculatorMobile({ calc, intro, children }: Props) {
           onRemove={calc.onRemove}
         />
       </div>
+      {/* Үр дүнгийн ДООР: утсанд эхний дэлгэц тунгаар эхэлнэ. Текст нь өөрчлөгдөөгүй. */}
+      <Disclaimer />
       <ActionBar drugs={drugs} results={results} patient={patient} shareFragment={share.fragment} />
       <PrintTemplate drugs={drugs} results={results} patient={patient} />
       {children}

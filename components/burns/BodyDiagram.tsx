@@ -1,19 +1,20 @@
 "use client";
 
 import type { KeyboardEvent } from "react";
-import type { AgeBand, BodyRegionId, BurnDepth } from "@/lib/domain/body-region";
+import type { AgeBand, BodyRegionId, BurnDepth, BurnSurface } from "@/lib/domain/body-region";
 import { LUND_BROWDER } from "@/lib/data/burns/lund-browder";
 import { DEPTH_LABELS, REGION_LABELS } from "@/lib/data/burns/region-labels";
-import type { SelectionMap } from "./use-burn-selections";
+import { SURFACE_SHARE } from "@/lib/data/burns/surfaces";
+import { keyOf, type SelectionMap, type ToggleRegion } from "./use-burn-selections";
 import { BACK_PATHS, FRONT_PATHS, type BodyPath } from "./body-paths";
 import { nextDepth } from "./next-depth";
 import { regionColors } from "./region-style";
 
 interface Props {
-  readonly view: "front" | "back";
+  readonly view: BurnSurface;
   readonly band: AgeBand;
   readonly selections: SelectionMap;
-  readonly onToggle: (region: BodyRegionId, depth?: BurnDepth) => void;
+  readonly onToggle: ToggleRegion;
   /** Хэмжээ (V4): mobile 480 өндөр, desktop 200×410. */
   readonly className?: string;
 }
@@ -46,8 +47,12 @@ const hitOf = (region: BodyRegionId): number => HIT_STROKE[region] ?? 0;
 
 const depthText = (depth?: BurnDepth): string => (depth ? DEPTH_LABELS[depth] : "Сонгоогүй");
 
-/** Хувь нь НАСНЫ АНГИЛАЛААС хамаарна — 14 настайн толгой 11%, 19% БИШ. */
-const percentOf = (region: BodyRegionId, band: AgeBand): number => LUND_BROWDER[region][band];
+/**
+ * Хувь нь НАСНЫ АНГИЛАЛААС хамаарна — 14 настайн толгой 11%, 19% БИШ.
+ * Хоёр талтай бүсийн нэг тал = хагас (`SURFACE_SHARE`).
+ */
+const percentOf = (region: BodyRegionId, band: AgeBand, view: BurnSurface): number =>
+  LUND_BROWDER[region][band] * SURFACE_SHARE[region][view];
 
 const labelFor = (region: BodyRegionId, depth: BurnDepth | undefined, percent: number): string =>
   `${REGION_LABELS[region]} — ${depthText(depth)} · ${percent}%`;
@@ -60,7 +65,7 @@ const onKeyDown = (onActivate: () => void) => (event: KeyboardEvent<SVGElement>)
 
 interface RegionProps {
   readonly path: BodyPath;
-  readonly band: AgeBand;
+  readonly percent: number;
   readonly depth?: BurnDepth;
   readonly onActivate: () => void;
 }
@@ -69,14 +74,14 @@ interface RegionProps {
  * Нэг бүс: харагдах хэлбэр + (жижиг бол) тунгалаг томруулсан hit-path + фокусын цагираг.
  * Товч нь `<g>` — хоёр path-ийн аль нэг дээр дарсан ижил.
  */
-function Region({ path, band, depth, onActivate }: RegionProps) {
+function Region({ path, percent, depth, onActivate }: RegionProps) {
   const colors = regionColors(depth);
   return (
     <g
       role="button"
       tabIndex={0}
       aria-pressed={depth !== undefined}
-      aria-label={labelFor(path.region, depth, percentOf(path.region, band))}
+      aria-label={labelFor(path.region, depth, percent)}
       className="group cursor-pointer outline-none"
       onClick={onActivate}
       onKeyDown={onKeyDown(onActivate)}
@@ -108,8 +113,9 @@ const byHit = (a: BodyPath, b: BodyPath): number => hitOf(a.region) - hitOf(b.re
 /**
  * Lund-Browder-ийн диаграм — нэг тал (урд эсвэл ар), Figma-н хүн шиг дүрс.
  *
- * G4: мөч хоёр талаас дарагдана, гэхдээ сонголт бүсээр (`BodyRegionId`) хадгалагддаг
- * тул нэг бүс — давхар тооцогдохгүй; сонгосон бүс хоёр талд ижил өнгөтэй.
+ * Тал бүр тусдаа сонголт (бүс + тал): урд талын толгой = толгойн хагас (Lund-Browder A).
+ * Тойрсон түлэгдэлтэд хоёр талыг хоёуланг нь будна. (G4-ийн «нэг бүс» шийдлийг
+ * DECISIONS 2026-12-17 сольсон.)
  */
 const VIEW_PATHS = { front: FRONT_PATHS, back: BACK_PATHS } as const;
 const VIEW_LABELS = { front: "Биеийн урд тал", back: "Биеийн ар тал" } as const;
@@ -123,15 +129,18 @@ export default function BodyDiagram({ view, band, selections, onToggle, classNam
       aria-label={VIEW_LABELS[view]}
       className={className}
     >
-      {paths.map((path) => (
-        <Region
-          key={path.region}
-          path={path}
-          band={band}
-          depth={selections.get(path.region)}
-          onActivate={() => onToggle(path.region, nextDepth(selections.get(path.region)))}
-        />
-      ))}
+      {paths.map((path) => {
+        const depth = selections.get(keyOf(path.region, view));
+        return (
+          <Region
+            key={path.region}
+            path={path}
+            percent={percentOf(path.region, band, view)}
+            depth={depth}
+            onActivate={() => onToggle(path.region, view, nextDepth(depth))}
+          />
+        );
+      })}
     </svg>
   );
 }

@@ -80,7 +80,7 @@ export default function TourCard({ step, box, ...nav }: Props) {
       aria-modal="true"
       aria-labelledby="tour-title"
       aria-describedby="tour-body"
-      className="bg-card text-card-foreground absolute space-y-2 rounded-2xl border p-4"
+      className="bg-card text-card-foreground pointer-events-auto absolute space-y-2 rounded-2xl border p-4"
       style={placeCard(box, window.innerWidth, window.innerHeight)}
     >
       <Header index={nav.index} total={nav.total} onClose={nav.onClose} />

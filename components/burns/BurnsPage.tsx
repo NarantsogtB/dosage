@@ -16,6 +16,7 @@ import { useToolPatient, type ToolPatient } from "@/components/v4/use-tool-patie
 import BurnsAside from "./BurnsAside";
 import BurnsDisclaimer from "./BurnsDisclaimer";
 import { BodyMapDesk, BodyMapMobile } from "./BodyMap";
+import ElapsedInput from "./ElapsedInput";
 import { parklandData } from "./burn-formulas";
 import FormulaCard from "./FormulaCard";
 import GalvestonCard from "./GalvestonCard";
@@ -49,11 +50,13 @@ const bandOf = (ready: boolean, patient: Patient | null): AgeBand | null => (rea
 const useBurns = () => {
   const tool = useToolPatient();
   const [height, setHeight] = useState("");
+  const [elapsed, setElapsed] = useState("");
   const regions = useBurnSelections();
   const patient = useMemo(() => withHeight(tool.patient, height), [tool.patient, height]);
   const band = bandOf(tool.ready, patient);
   const tbsa = band ? totalBsaPercent(regions.selections, band) : 0;
-  return { tool, height, setHeight, regions, patient, band, tbsa };
+  const hours = Number(elapsed) || 0;
+  return { tool, height, setHeight, elapsed, setElapsed, hours, regions, patient, band, tbsa };
 };
 
 type Burns = ReturnType<typeof useBurns>;
@@ -80,8 +83,9 @@ const Pick = () => (
 const MobileResults = ({ burns, patient }: ReadyProps) =>
   burns.tbsa <= 0 ? <Pick /> : (
     <>
-      <FormulaCard data={parklandData(patient, burns.tbsa)} />
-      <GalvestonCard patient={patient} tbsaPercent={burns.tbsa} height={burns.height} onHeight={burns.setHeight} />
+      <ElapsedInput value={burns.elapsed} onChange={burns.setElapsed} />
+      <FormulaCard data={parklandData(patient, burns.tbsa, burns.hours)} />
+      <GalvestonCard patient={patient} tbsaPercent={burns.tbsa} hours={burns.hours} height={burns.height} onHeight={burns.setHeight} />
       <UrineTargetCard patient={patient} />
     </>
   );
@@ -103,7 +107,15 @@ const Desktop = (props: ReadyProps) => (
       <RegionList {...mapProps(props)} desk />
     </div>
     <div className="flex flex-col gap-4">
-      <BurnsAside patient={props.patient} tbsa={props.burns.tbsa} band={props.band} height={props.burns.height} onHeight={props.burns.setHeight} />
+      <BurnsAside
+        patient={props.patient}
+        tbsa={props.burns.tbsa}
+        band={props.band}
+        height={props.burns.height}
+        onHeight={props.burns.setHeight}
+        elapsed={props.burns.elapsed}
+        onElapsed={props.burns.setElapsed}
+      />
       <BurnsDisclaimer />
     </div>
   </div>

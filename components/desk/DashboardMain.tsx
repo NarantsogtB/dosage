@@ -13,6 +13,8 @@ import HistoryRow from "@/components/history/HistoryRow";
 import { useHistory } from "@/components/history/history-store";
 import { reopenEntry } from "@/components/history/reopen-entry";
 import { openSearch } from "@/components/search/search-open";
+import ResultsColumn from "@/components/calculator/ResultsColumn";
+import type { useCalculatorState } from "@/components/calculator/use-calculator-state";
 
 const RECENT_COUNT = 5;
 
@@ -61,11 +63,29 @@ const RecentCalcs = () => {
   );
 };
 
-/** `/dose` dashboard-ын гол багана (520px): хайлт, сүүлийн тооцоо, миний эмүүд. */
-export default function DashboardMain() {
+type Calc = ReturnType<typeof useCalculatorState>;
+
+/** Өвчтөнд эм сонгосон бол тооцооны картууд шууд энд (mobile-тай ижил) — эм бүрийг нээх шаардлагагүй. */
+const PatientResults = ({ calc }: { readonly calc: Calc }) =>
+  calc.drugs.length === 0 ? null : (
+    <ResultsColumn
+      drugs={calc.drugs}
+      results={calc.results}
+      patient={calc.patient}
+      status={calc.status}
+      ready={calc.ready}
+      choices={calc.choices}
+      shareFragment={calc.share.fragment}
+      onRemove={calc.onRemove}
+    />
+  );
+
+/** `/dose` dashboard-ын гол багана (520px): хайлт, энэ өвчтөний тооцоо, сүүлийн тооцоо, миний эмүүд. */
+export default function DashboardMain({ calc }: { readonly calc: Calc }) {
   return (
     <div className="space-y-4">
       <SearchBar />
+      <PatientResults calc={calc} />
       <RecentCalcs />
       <div className="bg-card rounded-2xl p-4">
         <FavoriteDrugs />

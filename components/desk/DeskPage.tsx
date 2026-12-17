@@ -34,7 +34,7 @@ export default function DeskPage({ calc, drug, children }: Props) {
       </div>
       <DeskShell
         left={<PatientColumn actions={actions} drugs={calc.drugs} results={calc.results} />}
-        main={drug ? <DetailMain drug={drug} calc={calc} /> : <DashboardMain />}
+        main={drug ? <DetailMain drug={drug} calc={calc} /> : <DashboardMain calc={calc} />}
         aside={drug ? <DetailAside drug={drug} result={calc.results.get(drug.id)} /> : <DashboardAside />}
       />
       <PrintTemplate drugs={calc.drugs} results={calc.results} patient={calc.patient} />

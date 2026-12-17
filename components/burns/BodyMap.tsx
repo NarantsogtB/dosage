@@ -1,20 +1,20 @@
 "use client";
 
 import { useState } from "react";
-import type { AgeBand, BodyRegionId, BurnDepth } from "@/lib/domain/body-region";
+import type { AgeBand, BurnSurface } from "@/lib/domain/body-region";
 import { cn } from "@/lib/utils";
 import BodyDiagram from "./BodyDiagram";
 import DepthLegend from "./DepthLegend";
-import type { SelectionMap } from "./use-burn-selections";
+import type { SelectionMap, ToggleRegion } from "./use-burn-selections";
 
 export interface BodyMapProps {
   readonly band: AgeBand;
   readonly selections: SelectionMap;
-  readonly onToggle: (region: BodyRegionId, depth?: BurnDepth) => void;
+  readonly onToggle: ToggleRegion;
   readonly onClear: () => void;
 }
 
-type View = "front" | "back";
+type View = BurnSurface;
 
 const VIEWS: readonly { readonly id: View; readonly label: string }[] = [
   { id: "front", label: "Урд тал" },
@@ -76,7 +76,7 @@ export function BodyMapMobile(props: BodyMapProps) {
       <BodyDiagram view={view} band={props.band} selections={props.selections} onToggle={props.onToggle} className="mx-auto h-[480px] w-auto" />
       <Sides view={view} />
       <DepthLegend />
-      <p className="text-muted-foreground text-xs/[15px]">Бүс дээр дарах бүрд: II → III → I → хасах. Сонгосон бүс доорх жагсаалтад текстээр давтагдана.</p>
+      <p className="text-muted-foreground text-xs/[15px]">Бүс дээр дарах бүрд: II → III → I → хасах. Толгой, мөчийн тал бүр хагас хувь — тойрсон түлэгдэлтэд хоёр талыг хоёуланг нь сонгоно.</p>
     </section>
   );
 }
@@ -99,7 +99,7 @@ export function BodyMapDesk(props: BodyMapProps) {
         <DeskView view="back" {...props} />
       </div>
       <DepthLegend className="gap-x-4" />
-      <p className="text-muted-foreground text-xs/[15px]">Хоёр талыг зэрэг харуулна. Дарах бүрд: II → III → I → хасах.</p>
+      <p className="text-muted-foreground text-xs/[15px]">Дарах бүрд: II → III → I → хасах. Толгой, мөчийн тал бүр хагас хувь — тойрсон түлэгдэлтэд хоёр талыг хоёуланг нь сонгоно.</p>
     </section>
   );
 }

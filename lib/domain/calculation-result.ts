@@ -1,4 +1,5 @@
 import type { DoseRange } from "./dose-range";
+import type { CapScope } from "./dose-cap";
 import type { DoseUnit } from "./dose-unit";
 import type { DosingRule } from "./dosing-rule";
 import type { Formulation, Reconstitution } from "./formulation";
@@ -35,6 +36,8 @@ export interface DosageOutcome {
    * Хязгааргүй бол Infinity — харуулахдаа Number.isFinite-ээр шалгана.
    */
   readonly limitMg: number;
+  /** `limitMg` нэг удаагийн (`per_dose`) эсвэл хоногийн (`per_day`) хязгаараас ирсэн. */
+  readonly limitScope?: CapScope;
   readonly warnings: readonly Warning[];
   readonly trace: readonly TraceStep[];
   readonly sources: readonly SourceRef[];

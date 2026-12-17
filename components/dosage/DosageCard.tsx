@@ -41,14 +41,22 @@ interface Props {
 
 type DosageProps = Omit<Props, "result"> & { readonly outcome: DosageOutcome };
 
-/** Шилэн толгой — нэр, нотолгоо, тун (Figma 123:100). Хэвлэхэд энгийн цайвар. */
+/**
+ * Заалт сонгоогүй бол тооцоонд ҮНДСЭН дүрмийн заалт ашиглагдсан — тэрийг сонгосон харагдуулна.
+ * Өмнө нь утга хоосон «general» байсан тул аль ч товч идэвхгүй харагдаж байв (адреналин).
+ */
+const activeIndication = (outcome: DosageOutcome, chosen?: string): string | undefined =>
+  chosen ?? (outcome.rule.indication === "general" ? undefined : outcome.rule.indication.code);
+
+/** Шилэн толгой — нэр, нотолгоо, заалт, тун (Figma 123:100). Хэвлэхэд энгийн цайвар. */
 const GlassHeader = (props: DosageProps & { readonly selected?: FormulationAmount }) => {
-  const { drug, outcome, patient, selected, onRemove } = props;
+  const { drug, outcome, patient, selected, onRemove, indication, onIndication } = props;
   const detail = props.variant === "detail";
   return (
     <div className="from-tile/25 bg-linear-to-b to-transparent p-3 print:bg-none">
       <div className="bg-card/55 rounded-2xl border p-4 backdrop-blur-md print:bg-transparent print:backdrop-blur-none">
         <DosageCardHeader drug={drug} route={outcome.rule.route} level={outcome.rule.evidenceLevel} onRemove={detail ? undefined : onRemove} />
+        <IndicationPicker drug={drug} patient={patient} selected={activeIndication(outcome, indication)} onSelect={onIndication} />
         <DoseBand outcome={outcome} patient={patient} selected={selected} reviewed={drug.lastReviewed} />
         {props.headerActions}
       </div>
@@ -77,7 +85,7 @@ const Disclosures = ({ props, outcome }: { readonly props: Props; readonly outco
  * (хүсвэл) яаж бодсон, тэмдэглэл → эх сурвалж. Бүтэц өмнөхтэй ижил.
  */
 export default function DosageCard(props: Props) {
-  const { drug, result, patient, indication, onIndication } = props;
+  const { drug, result, patient, onIndication } = props;
   if (result.type === "ineligible") {
     return <IneligibleCard drugName={drug.inn} outcome={result.data} />;
   }
@@ -87,7 +95,6 @@ export default function DosageCard(props: Props) {
   return (
     <Card id={drugAnchorId(drug.id)} className="scroll-mt-20 gap-0 overflow-hidden py-0 print:shadow-none">
       <GlassHeader {...props} outcome={outcome} selected={selected} />
-      <IndicationPicker drug={drug} patient={patient} selected={indication} onSelect={onIndication} />
       <BetterEvidenceHint drug={drug} current={outcome.rule} patient={patient} onIndication={onIndication} />
       <div className="space-y-3 px-4 pt-3">
         <DoseTiles outcome={outcome} />
