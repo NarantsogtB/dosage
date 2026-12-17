@@ -1,11 +1,12 @@
 import { Baby } from "lucide-react";
-import type { Basis, DatingResult } from "@/lib/calculators/gestation/choose";
+import { chosenDating, type Basis, type DatingResult } from "@/lib/calculators/gestation/choose";
 import type { Dating } from "@/lib/calculators/gestation/dating";
 import { DATING_SOURCES } from "@/lib/data/gestation/dating";
 import NoteRow from "@/components/v4/NoteRow";
 import ResultCard from "@/components/v4/ResultCard";
 import SourceNotes from "@/components/v4/SourceNotes";
 import ValueTile, { TileGrid } from "@/components/v4/ValueTile";
+import AntenatalSchedule from "./AntenatalSchedule";
 import { dateText, gaText } from "./pregnancy-format";
 
 const TITLE: Record<Basis, string> = { lmp: "Сүүлийн сарын тэмдгээр", us: "ЭХО (CRL)-гоор" };
@@ -42,6 +43,11 @@ const UsNotes = ({ result }: { readonly result: DatingResult }) => (
 
 const SOURCES = [DATING_SOURCES.lmp, DATING_SOURCES.crl, DATING_SOURCES.redating, DATING_SOURCES.crlRange];
 
+const Schedule = ({ result }: { readonly result: DatingResult }) => {
+  const chosen = chosenDating(result);
+  return chosen ? <AntenatalSchedule dating={chosen.dating} /> : null;
+};
+
 /** Үр дүнгийн картууд: СТС ба ЭХО тус тусдаа, баримтлах нь тодорсон. */
 export default function PregnancyResult({ result }: { readonly result: DatingResult }) {
   return (
@@ -51,6 +57,7 @@ export default function PregnancyResult({ result }: { readonly result: DatingRes
       <SourceNotes refs={SOURCES}>
         <p>IVF-ээр жирэмсэлсэн бол энэ тооцоо хамаарахгүй. CRL 84 мм-ээс их бол бусад хэмжээсээр тогтооно.</p>
       </SourceNotes>
+      <Schedule result={result} />
     </>
   );
 }

@@ -1068,6 +1068,26 @@ export const SOURCES: Record<string, Source> = {
       "(INTERGROWTH-21st) хэрэглэхийг зөвлөнө. IVF жирэмслэлтэд хамаарахгүй.",
   },
 
+  "mn-moh-a292-2024": {
+    id: "mn-moh-a292-2024",
+    citation:
+      "Эрүүл мэндийн сайдын 2024 оны 06 дугаар сарын 24-ний өдрийн А/292 тушаал, " +
+      "2-р хавсралт: Жирэмсэн үед үзүүлэх тусламж, үйлчилгээ, хяналтын товлол.",
+    publisher: "Эрүүл мэндийн яам",
+    edition: "2024 (А/318-ыг орлосон)",
+    year: 2024,
+    url: "https://moh.gov.mn/uploads/files/0237e6f31c7d3277ebf41a0bb469ee3d614f394a.pdf",
+    tier: "regulatory-mn",
+    reuse: {
+      kind: "public-domain-mn-law",
+      note: "ЭМС-ын тушаал. Хүснэгтийг товчилж, байршлыг ишлэнэ.",
+    },
+    lastVerified: "2026-12-17",
+    relevanceMn:
+      "Хэвийн жирэмсний 8 үзлэг (≤10, 20, 24, 28, 32, 36, 38, 39–40 7/х), үзлэг тус бүрийн " +
+      "үзлэг, шинжилгээ. Скан PDF (текст давхаргагүй) — хуудсыг нүдээр уншиж шалгасан.",
+  },
+
   "who-gho-underweight": {
     id: "who-gho-underweight",
     citation:
