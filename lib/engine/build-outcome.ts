@@ -41,6 +41,7 @@ export const buildOutcome = (input: OutcomeInput): DosageOutcome => {
     amounts,
     cappedAtMax: capped.cappedAtMax,
     limitMg: capped.limitMg,
+    limitScope: capped.limitScope,
     warnings: drug.warnings,
     trace: [
       ...buildTrace({ rule, patient, capped, perDose, perDay, dosesPerDay, doseUnit }),
