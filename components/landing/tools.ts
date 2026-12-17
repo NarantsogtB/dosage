@@ -30,6 +30,14 @@ const COPY: Record<CalculatorId, { readonly titleMn: string; readonly bodyMn: st
     titleMn: "Яаралтай тусламж",
     bodyMn: "Нэг жингээр яаралтай тусламжийн эм, утгууд — зөвхөн эх сурвалжтай мөр.",
   },
+  bmi: {
+    titleMn: "Биеийн жингийн индекс",
+    bodyMn: "Насанд хүрэгчийн БЖИ-ийн ангилал, 0–19 насны хүүхдийн БЖИ-насны z-оноо, перцентиль — ДЭМБ-ын хүснэгтээр.",
+  },
+  pregnancy: {
+    titleMn: "Жирэмсний хугацаа",
+    bodyMn: "Сүүлийн сарын тэмдэг ба эхний 3 сарын ЭХО-гийн CRL-ээр жирэмсний хугацаа, төрөх хугацаа.",
+  },
 };
 
 const iconOf = (path: string): LucideIcon => ROUTES.find((route) => route.href === path)!.icon;
