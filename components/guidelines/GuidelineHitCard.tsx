@@ -4,6 +4,7 @@ import type { GuidelineHit } from "@/lib/guidelines/search";
 import type { SnippetPart } from "@/lib/guidelines/snippet";
 import { citation } from "@/lib/guidelines/cite";
 import NoteRow from "@/components/v4/NoteRow";
+import DoseLinks from "./DoseLinks";
 
 const Part = ({ part }: { readonly part: SnippetPart }) =>
   part.hit ? <mark className="bg-warning-muted text-foreground rounded-sm font-semibold">{part.text}</mark> : <>{part.text}</>;
@@ -35,6 +36,7 @@ export default function GuidelineHitCard({ hit }: { readonly hit: GuidelineHit }
         {hit.snippet.map((part, i) => <Part key={i} part={part} />)}
       </p>
       <OcrNote ocr={passage.ocr} />
+      <DoseLinks text={passage.text} />
       <OrderLink guideline={guideline} />
     </article>
   );
