@@ -19,7 +19,7 @@ export const WFA_HIGH_Z = 1;
 export const UNDER5_WFA_SOURCES: readonly SourceRef[] = [
   {
     sourceId: "who-gho-underweight",
-    locator: "Definition",
+    locator: "GHO indicator 27, «Definition»",
     quotedValue: "weight-for-age <-2 standard deviation from the median of the World Health Organization (WHO) Child Growth Standards",
   },
   {
