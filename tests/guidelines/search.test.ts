@@ -59,8 +59,8 @@ describe("searchGuidelines", () => {
 const ids = GUIDELINES.map(({ id }) => id);
 
 describe("удирдамжийн өгөгдөл", () => {
-  it.each(ids)("%s: public/guidelines-д текст бий", (id) => {
-    const path = `public/guidelines/${id}.json`;
+  it.each(ids)("%s: public/guideline-text-д текст бий", (id) => {
+    const path = `public/guideline-text/${id}.json`;
     expect(existsSync(path)).toBe(true);
     const data = JSON.parse(readFileSync(path, "utf8")) as GuidelineText;
     expect(data.id).toBe(id);

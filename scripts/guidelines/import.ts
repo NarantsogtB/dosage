@@ -1,5 +1,5 @@
 /**
- * Удирдамжийн PDF → `public/guidelines/<id>.json` (хуудас бүрийн текст).
+ * Удирдамжийн PDF → `public/guideline-text/<id>.json` (хуудас бүрийн текст).
  *
  *   bun scripts/guidelines/import.ts <id> <pdf> [ocr-хавтас]
  *
@@ -43,5 +43,5 @@ const pages = Array.from({ length: pageCount() }, (_, i) => readPage(i + 1)).fil
   (p) => p.text.length >= 20,
 );
 
-writeFileSync(`public/guidelines/${id}.json`, JSON.stringify({ id, pages }));
+writeFileSync(`public/guideline-text/${id}.json`, JSON.stringify({ id, pages }));
 console.log(`${id}: ${pages.length} хуудас (${pages.filter((p) => p.ocr).length} OCR)`);

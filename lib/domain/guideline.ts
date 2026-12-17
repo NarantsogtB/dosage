@@ -20,7 +20,7 @@ export interface GuidelinePage {
   readonly text: string;
 }
 
-/** `public/guidelines/<id>.json`-ийн бүтэц. */
+/** `public/guideline-text/<id>.json`-ийн бүтэц. */
 export interface GuidelineText {
   readonly id: string;
   readonly pages: readonly GuidelinePage[];
