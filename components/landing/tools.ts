@@ -38,6 +38,10 @@ const COPY: Record<CalculatorId, { readonly titleMn: string; readonly bodyMn: st
     titleMn: "Жирэмсний хугацаа",
     bodyMn: "Сүүлийн сарын тэмдэг ба эхний 3 сарын ЭХО-гийн CRL-ээр жирэмсний хугацаа, төрөх хугацаа.",
   },
+  guidelines: {
+    titleMn: "Эмнэлзүйн заавар",
+    bodyMn: "ЭМЯ-ны баталсан эмнэлзүйн зааврын текстээс хайж, тушаалын дугаар, хуудастай нь ишлэлийг харуулна.",
+  },
 };
 
 const iconOf = (path: string): LucideIcon => ROUTES.find((route) => route.href === path)!.icon;
