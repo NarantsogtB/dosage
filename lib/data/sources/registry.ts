@@ -926,4 +926,178 @@ export const SOURCES: Record<string, Source> = {
       "docs/sources/pending-decisions-2026-10.md-д ишлэнэ, ердийн «тоо " +
       "таарсан» баталгаажуулалтын хоёр эх сурвалжийн нэг болгож тоолохгүй.",
   },
+
+  // ── ӨСӨЛТ, БЖИ, ЖИРЭМСНИЙ ХУГАЦАА (2026-12-17) ─────────────────────────────
+
+  "who-mgrs-2006": {
+    id: "who-mgrs-2006",
+    citation:
+      "WHO Multicentre Growth Reference Study Group. WHO Child Growth " +
+      "Standards: Length/height-for-age, weight-for-age, weight-for-length, " +
+      "weight-for-height and body mass index-for-age: Methods and development. " +
+      "Geneva: WHO; 2006.",
+    publisher: "World Health Organization",
+    edition: "2006 (BMI-for-age 0–2, 2–5 нас; weight-for-age 0–5 нас — z-score хүснэгт)",
+    year: 2006,
+    url: "https://www.who.int/tools/child-growth-standards/standards/body-mass-index-for-age-bmi-for-age",
+    tier: "open",
+    reuse: { kind: "cc-by-nc-sa-3.0-igo" },
+    lastVerified: "2026-12-17",
+    relevanceMn:
+      "0–60 сарын хүүхдийн БЖИ-насны LMS (L, M, S) хүснэгт, хүйсээр. " +
+      "z-оноо, перцентилийг эндээс тооцно.",
+  },
+
+  "who-growthref-2007": {
+    id: "who-growthref-2007",
+    citation:
+      "de Onis M, Onyango AW, Borghi E, Siyam A, Nishida C, Siekmann J. " +
+      "Development of a WHO growth reference for school-aged children and " +
+      "adolescents. Bull World Health Organ. 2007;85(9):660–667.",
+    publisher: "World Health Organization",
+    edition: "2007 (BMI-for-age 5–19 нас; weight-for-age 5–10 нас)",
+    year: 2007,
+    url: "https://www.who.int/tools/growth-reference-data-for-5to19-years/indicators/bmi-for-age",
+    tier: "open",
+    reuse: { kind: "cc-by-nc-sa-3.0-igo" },
+    lastVerified: "2026-12-17",
+    relevanceMn:
+      "61–228 сарын хүүхэд, өсвөр насныхны БЖИ-насны LMS хүснэгт. " +
+      "|z|>3 үед ДЭМБ-ын «restricted» тооцооллыг (computation.pdf) хэрэглэнэ.",
+  },
+
+  "who-obesity-factsheet-2026": {
+    id: "who-obesity-factsheet-2026",
+    citation: "World Health Organization. Obesity and overweight. Fact sheet. 2026.",
+    publisher: "World Health Organization",
+    edition: "2026-10-07",
+    year: 2026,
+    url: "https://www.who.int/news-room/fact-sheets/detail/obesity-and-overweight",
+    tier: "open",
+    reuse: { kind: "cite-only", note: "Ангиллын босгыг ишлэнэ, текст хуулахгүй." },
+    lastVerified: "2026-12-17",
+    relevanceMn:
+      "Насанд хүрэгч: илүүдэл жин БЖИ ≥25, таргалалт ≥30. 5–19 нас: илүүдэл " +
+      "жин >+1 SD, таргалалт >+2 SD. 5 хүртэл: илүүдэл жин >+2 SD, таргалалт >+3 SD.",
+  },
+
+  "who-trs-894-2000": {
+    id: "who-trs-894-2000",
+    citation:
+      "World Health Organization. Obesity: preventing and managing the global " +
+      "epidemic. Report of a WHO consultation. WHO Technical Report Series 894. " +
+      "Geneva: WHO; 2000.",
+    publisher: "World Health Organization",
+    edition: "TRS 894",
+    year: 2000,
+    tier: "open",
+    reuse: { kind: "cite-only", note: "Хүснэгтийн босгыг ишлэнэ." },
+    lastVerified: "2026-12-17",
+    relevanceMn:
+      "Насанд хүрэгчдийн БЖИ-ийн ангилал (Table 2.1): <18.5 жингийн дутагдал, " +
+      "18.5–24.9 хэвийн, 25–29.9 илүүдэл, 30–34.9 I, 35–39.9 II, ≥40 III зэрэг.",
+  },
+
+  "who-growth-training-c-2008": {
+    id: "who-growth-training-c-2008",
+    citation:
+      "World Health Organization. Training Course on Child Growth Assessment. " +
+      "Module C: Interpreting growth indicators. Geneva: WHO; 2008.",
+    publisher: "World Health Organization",
+    edition: "2008",
+    year: 2008,
+    tier: "open",
+    reuse: { kind: "cite-only", note: "Ангиллын босгыг ишлэнэ." },
+    lastVerified: "2026-12-17",
+    relevanceMn:
+      "0–5 насны БЖИ-насны тайлбар: >+3 таргалалт, >+2 илүүдэл жин, " +
+      ">+1 илүүдэл жингийн эрсдэл, <−2 туралт, <−3 хүнд туралт.",
+  },
+
+  "intergrowth-crl-2014": {
+    id: "intergrowth-crl-2014",
+    citation:
+      "Papageorghiou AT, Kennedy SH, Salomon LJ, et al. International standards " +
+      "for early fetal size and pregnancy dating based on ultrasound measurement " +
+      "of crown–rump length in the first trimester of pregnancy. Ultrasound " +
+      "Obstet Gynecol. 2014;44(6):641–648.",
+    publisher: "INTERGROWTH-21st / Wiley (open access)",
+    edition: "2014",
+    year: 2014,
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC4286014/",
+    tier: "open",
+    reuse: { kind: "cc-by-4.0" },
+    lastVerified: "2026-12-17",
+    relevanceMn:
+      "Эхний гурван сарын CRL-ээр жирэмсний хугацаа: " +
+      "GA (хоног) = 40.9041 + 3.21585·√CRL + 0.348956·CRL, CRL 15–95 мм.",
+  },
+
+  "acog-co-700-2017": {
+    id: "acog-co-700-2017",
+    citation:
+      "American College of Obstetricians and Gynecologists. Committee Opinion " +
+      "No. 700: Methods for Estimating the Due Date. Obstet Gynecol. " +
+      "2017;129:e150–4.",
+    publisher: "ACOG",
+    edition: "2017 (reaffirmed)",
+    year: 2017,
+    url: "https://www.acog.org/clinical/clinical-guidance/committee-opinion/articles/2017/05/methods-for-estimating-the-due-date",
+    tier: "cite-only",
+    reuse: { kind: "cite-only", note: "Дүрмийн босгыг ишлэнэ, текст хуулахгүй." },
+    lastVerified: "2026-12-17",
+    relevanceMn:
+      "Төрөх хугацаа = СТС-ийн эхний өдрөөс 280 хоног. ЭХО ба СТС-ийн зөрүү " +
+      "<9 7/хоног: >5 хоног, 9 0/7–13 6/7: >7 хоног бол ЭХО-гоор шинэчилнэ.",
+  },
+
+  "isuog-11-14wk-2023": {
+    id: "isuog-11-14wk-2023",
+    citation:
+      "Bilardo CM, Chaoui R, Hyett JA, et al. ISUOG Practice Guidelines " +
+      "(updated): performance of 11–14-week ultrasound scan. Ultrasound Obstet " +
+      "Gynecol. 2023;61:127–143.",
+    publisher: "ISUOG / Wiley",
+    edition: "2023",
+    year: 2023,
+    tier: "cite-only",
+    reuse: { kind: "cite-only", note: "Зөвлөмжийг ишлэнэ." },
+    lastVerified: "2026-12-17",
+    relevanceMn:
+      "Хугацааг 45–84 мм CRL-ээр тогтооно; олон улсын prescriptive хүснэгт " +
+      "(INTERGROWTH-21st) хэрэглэхийг зөвлөнө. IVF жирэмслэлтэд хамаарахгүй.",
+  },
+
+  "who-gho-underweight": {
+    id: "who-gho-underweight",
+    citation:
+      "World Health Organization. Global Health Observatory, Indicator Metadata " +
+      "Registry: Child malnutrition: Underweight among children under 5 years of age.",
+    publisher: "World Health Organization",
+    edition: "GHO indicator 27",
+    year: 2026,
+    url: "https://www.who.int/data/gho/indicator-metadata-registry/imr-details/27",
+    tier: "open",
+    reuse: { kind: "cite-only", note: "Тодорхойлолтын босгыг ишлэнэ." },
+    lastVerified: "2026-12-17",
+    relevanceMn: "0–5 нас: жин-насны z < −2 бол жингийн дутагдал (underweight).",
+  },
+
+  "who-emro-growth-monitoring-2023": {
+    id: "who-emro-growth-monitoring-2023",
+    citation:
+      "Cheikh Ismail L, Al-Jawaldeh A, Al Dhaheri AS. Child growth monitoring: " +
+      "a technical guide for healthcare professionals. WHO Regional Office for " +
+      "the Eastern Mediterranean; 2023.",
+    publisher: "WHO Regional Office for the Eastern Mediterranean",
+    edition: "2023",
+    year: 2023,
+    url: "https://www.emro.who.int/nutrition/resources/child-growth-standards.html",
+    tier: "open",
+    reuse: { kind: "cite-only", note: "Ангиллын хүснэгтийг ишлэнэ." },
+    lastVerified: "2026-12-17",
+    relevanceMn:
+      "0–5 насны өсөлтийн асуудлын хүснэгт: жин-нас < −2 жингийн дутагдал, " +
+      "< −3 хүнд дутагдал; +1-ээс дээш бол БЖИ-насаар үнэлэхийг зөвлөнө.",
+  },
 };

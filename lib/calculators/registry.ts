@@ -56,6 +56,22 @@ export const CALCULATOR_REGISTRY = [
     group: "emergency",
     priority: 0.8,
   },
+  {
+    id: "bmi",
+    path: "/bmi",
+    labelMn: "Биеийн жингийн индекс",
+    shortMn: "БЖИ",
+    group: "scores",
+    priority: 0.8,
+  },
+  {
+    id: "pregnancy",
+    path: "/pregnancy",
+    labelMn: "Жирэмсний хугацаа",
+    shortMn: "Жирэмсэн",
+    group: "scores",
+    priority: 0.8,
+  },
 ] as const satisfies readonly CalculatorEntry[];
 
 export type CalculatorId = (typeof CALCULATOR_REGISTRY)[number]["id"];
