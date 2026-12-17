@@ -76,8 +76,13 @@ export interface ChildBmiResult {
   readonly sources: readonly SourceRef[];
 }
 
-const classify = (seg: Segment, z: number): Pick<ChildBmiResult, "labelMn" | "tone"> =>
-  seg.bands.find((band) => matches(band, z)) ?? { labelMn: NORMAL_LABEL_MN, tone: "normal" };
+const NORMAL: Pick<ChildBmiResult, "labelMn" | "tone"> = { labelMn: NORMAL_LABEL_MN, tone: "normal" };
+
+/** Зөвхөн label, tone буцаана — band-ийн босго `z` үр дүнгийн z-г дарахгүй. */
+const classify = (seg: Segment, z: number): Pick<ChildBmiResult, "labelMn" | "tone"> => {
+  const band = seg.bands.find((b) => matches(b, z)) ?? NORMAL;
+  return { labelMn: band.labelMn, tone: band.tone };
+};
 
 const resolve = (sex: Sex, ageMonths: number): { seg: Segment; lms: Lms } | null => {
   const seg = segmentFor(ageMonths);

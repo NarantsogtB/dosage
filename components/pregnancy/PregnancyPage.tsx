@@ -53,7 +53,7 @@ export default function PregnancyPage() {
   return (
     <StandaloneScreen
       title="Жирэмсний хугацаа"
-      caption="Төрөх хугацаа"
+      caption="Жирэмсний хугацаа (7 хоног + хоног)"
       hero={heroOf(result)}
       form={<PregnancyForm form={form} onChange={setForm} />}
       results={resultsOf(form, result)}

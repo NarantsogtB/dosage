@@ -99,6 +99,14 @@ describe("Хүүхдийн ангилал", () => {
     expect(labelAt("male", 120, -3.5)).toBe("Хүнд туралт");
   });
 
+  it("ангилсны дараа z нь босго биш, жинхэнэ утга (7 нас эрэгтэй, 25 кг, 120 см → z ≈ +1.18)", () => {
+    const r = childBmi(25 / 1.2 ** 2, "male", 84)!;
+    expect(r.z).toBeCloseTo(1.1765, 3);
+    expect(r.percentile).toBeCloseTo(88.03, 1);
+    expect(r.labelMn).toBe("Илүүдэл жин");
+    expect(r).not.toHaveProperty("op");
+  });
+
   it("медиан → 50-р перцентиль", () => {
     const lms = lmsFor("male", 120)!;
     expect(childBmi(lms.m, "male", 120)!.percentile).toBeCloseTo(50, 3);
