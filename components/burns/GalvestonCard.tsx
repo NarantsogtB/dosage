@@ -8,13 +8,15 @@ import HeightInput from "./HeightInput";
 interface Props {
   readonly patient: Patient;
   readonly tbsaPercent: number;
+  /** Осол болсноос хойш өнгөрсөн цаг. */
+  readonly hours: number;
   readonly height: string;
   readonly onHeight: (value: string) => void;
 }
 
 /** Гальвестон (mobile). Өндөргүй бол тооцоолохгүй — таамаглахгүй. */
-export default function GalvestonCard({ patient, tbsaPercent, height, onHeight }: Props) {
-  const data = galvestonData(patient, tbsaPercent);
+export default function GalvestonCard({ patient, tbsaPercent, hours, height, onHeight }: Props) {
+  const data = galvestonData(patient, tbsaPercent, hours);
   const input = <HeightInput value={height} onChange={onHeight} />;
   if (data === null) {
     return (

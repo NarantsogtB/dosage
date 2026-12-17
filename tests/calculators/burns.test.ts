@@ -21,7 +21,7 @@ const EVERY_REGION_BURNED = ALL_REGIONS.map((region) => ({
 
 const MAPPED_REGIONS = [...new Set([...FRONT_REGIONS, ...BACK_REGIONS])];
 
-/** Хоёр талаас сонгогдох мөчүүд (G4). Сонголт `BodyRegionId`-аар (`SelectionMap`) тул нэг бүс — давхар тоологдохгүй. */
+/** Хоёр талаас сонгогдох мөчүүд. Тал бүр тусдаа сонголт, тус бүр бүсийн хагас (`SURFACE_SHARE`). */
 const LIMB_REGIONS = ALL_REGIONS.filter((region) => /arm|hand|thigh|leg|foot/.test(region));
 const LIMBS_IN_FRONT = LIMB_REGIONS.every((region) => FRONT_REGIONS.includes(region));
 const LIMBS_IN_BACK = LIMB_REGIONS.every((region) => BACK_REGIONS.includes(region));
@@ -173,7 +173,7 @@ describe("Диаграмын хамрах хүрээ", () => {
     expect(new Set(BACK_REGIONS).size).toBe(BACK_REGIONS.length);
   });
 
-  it("мөч хоёр талаас сонгогдоно (G4)", () => {
+  it("мөч хоёр талаас сонгогдоно", () => {
     expect(LIMB_REGIONS).toHaveLength(12);
     expect(LIMBS_IN_FRONT).toBe(true);
     expect(LIMBS_IN_BACK).toBe(true);

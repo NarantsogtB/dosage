@@ -181,3 +181,18 @@ RCH Melbourne — Hyponatraemia / Hypernatraemia / Potassium CPG.
 5. **Шээсний гарцын зорилт** + **250 мл/кг Ivy хязгаар** → `SafetyLimit`
 6. `Patient` типэд **өндөр** нэмэх (Гальвестон, BSA-д шаардлагатай)
 7. Электролит — энэ номд байхгүй, WHO/RCH-аас авах
+
+
+---
+
+## Нэмэлт эх сурвалж (2026-12-17)
+
+### Ослын цагаас тоолох
+- EMSB Course Manual 2024 (19-р хэвлэл, British Burn Association), х.55: «This formula gives an estimated 24 hour fluid resuscitation requirement from the time of the burn injury, not from the time of presentation. Half the calculated volume is given in the first 8 hours…»
+- RCH Melbourne, Burns – acute management: «Calculate requirements from time of the burn, not from time of presentation». Хоцорсон сэхээн амьдруулалт → хэрэгцээ их, «Discuss with specialist team».
+- PCH WA, Burns – IV fluids: «50% within the first 8 hours from the time of burn injury»; ам/NGT-ээр өгсөн шингэнийг IV-ээс хасна.
+- Хэрэгжүүлэлт: эхний хагасыг 8 − өнгөрсөн цагт. ≥8 цаг — хурд тооцохгүй (эх сурвалж заагаагүй).
+
+### Урд / ар тал
+- Miminas: «A – 1/2 of head · B – 1/2 of one thigh · C – 1/2 of one leg».
+- Joint Trauma System (US DoD), Adult Lund Browder Burn Estimate & Diagram, 2025: нийт / урд / ар — хүзүү 2/1/1, дээд мөч 4/2/2, шуу 3/1.5/1.5, сарвуу 2.5/1.25/1.25, тавхай 3.5/1.75/1.75, толгой 7/3.5/3.5, гуя 9.5/4.75/4.75, шилбэ 7/3.5/3.5; их бие урд 13 / ар 13; өгзөг зөвхөн ар; бэлэг эрхтэн зөвхөн урд.

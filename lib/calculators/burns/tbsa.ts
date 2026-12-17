@@ -18,8 +18,10 @@ const regionPercent = (selection: BurnSelection, ageBand: AgeBand): number =>
  * хоёр ангилалыг (хүүхэд / насанд хүрэгч) ХЭРЭГЛЭХГҮЙ. Шалтгааныг
  * `lib/data/burns/lund-browder.ts`-ийн толгойгоос үзнэ үү.
  *
- * Хөвөгч цэгийн хуримтлагдсан алдааг арилгахын тулд 0.1 хүртэл
+ * Хөвөгч цэгийн хуримтлагдсан алдааг арилгахын тулд 0.01 хүртэл
  * дугуйрна: 2.5 + 3.5 + 6.5 нь binary float-д 12.499999… болдог.
+ * 0.01 — нэг талын утга 0.25-ийн алхамтай (сарвууны тал 1.25%, гуяны тал 4.25%)
+ * тул 0.1-д дугуйрвал 1.25 → 1.3 болж хувийг өөрчилнө.
  */
 export const totalBsaPercent = (
   selections: readonly BurnSelection[],
@@ -29,5 +31,5 @@ export const totalBsaPercent = (
     selections
       .filter(countsTowardTbsa)
       .reduce((total, selection) => total + regionPercent(selection, ageBand), 0) *
-      10,
-  ) / 10;
+      100,
+  ) / 100;

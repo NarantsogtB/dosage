@@ -1,32 +1,42 @@
 "use client";
 
 import { useCallback, useState } from "react";
-import type { BodyRegionId, BurnDepth, BurnSelection } from "@/lib/domain/body-region";
+import type { BodyRegionId, BurnDepth, BurnSelection, BurnSurface } from "@/lib/domain/body-region";
+import { SURFACE_SHARE } from "@/lib/data/burns/surfaces";
 
-export type SelectionMap = ReadonlyMap<BodyRegionId, BurnDepth>;
+/** Сонголтын түлхүүр: бүс + тал. Толгойн урд, ар тал нь тусдаа сонголт (Lund-Browder). */
+export type SelectionKey = `${BodyRegionId}:${BurnSurface}`;
 
-const withRegion = (
-  map: SelectionMap,
-  region: BodyRegionId,
-  depth?: BurnDepth,
-): SelectionMap => {
+export type SelectionMap = ReadonlyMap<SelectionKey, BurnDepth>;
+
+export type ToggleRegion = (region: BodyRegionId, surface: BurnSurface, depth?: BurnDepth) => void;
+
+export const keyOf = (region: BodyRegionId, surface: BurnSurface): SelectionKey => `${region}:${surface}`;
+
+export const parseKey = (key: SelectionKey): readonly [BodyRegionId, BurnSurface] => {
+  const [region, surface] = key.split(":");
+  return [region as BodyRegionId, surface as BurnSurface];
+};
+
+const withKey = (map: SelectionMap, key: SelectionKey, depth?: BurnDepth): SelectionMap => {
   const next = new Map(map);
-  if (depth === undefined) next.delete(region);
-  else next.set(region, depth);
+  if (depth === undefined) next.delete(key);
+  else next.set(key, depth);
   return next;
 };
 
-const toSelection = (
-  entry: readonly [BodyRegionId, BurnDepth],
-): BurnSelection => ({ region: entry[0], depth: entry[1], fraction: 1 });
+/** Тал бүрийн сонголт → бүсийн бутархай (`SURFACE_SHARE`): хоёр талтай бүсийн нэг тал = 0.5. */
+export const toSelection = ([key, depth]: readonly [SelectionKey, BurnDepth]): BurnSelection => {
+  const [region, surface] = parseKey(key);
+  return { region, depth, fraction: SURFACE_SHARE[region][surface] };
+};
 
-/** Сонгосон бүс бүрийн түлэгдэлтийн зэргийг хадгална. */
+/** Сонгосон бүс × тал бүрийн түлэгдэлтийн зэргийг хадгална. */
 export const useBurnSelections = () => {
   const [map, setMap] = useState<SelectionMap>(new Map());
 
-  const setDepth = useCallback(
-    (region: BodyRegionId, depth?: BurnDepth) =>
-      setMap((current) => withRegion(current, region, depth)),
+  const setDepth: ToggleRegion = useCallback(
+    (region, surface, depth) => setMap((current) => withKey(current, keyOf(region, surface), depth)),
     [],
   );
 
