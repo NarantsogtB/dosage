@@ -10,6 +10,7 @@
 | Шинэ эм нэмэх | `recipes/add-drug.md` |
 | Эм баталгаажуулах | `EVIDENCE-STATUS.md` (аль нь дутуу), `sources/pending-decisions-2026-10.md` (эмчийн шийдвэр хүлээж буй) → `recipes/verify-drug.md` → шаардлагатай бол `sources/tiers.md` |
 | Шинэ тооцоолуур/хуудас | `recipes/add-calculator.md` |
+| ЭМЯ-ны эмнэлзүйн заавар хайлтад нэмэх | `recipes/add-guideline.md` |
 | «Хэрхэн ашиглах» заавар (tour) Figma-д тааруулах | `design/v4/HANDOFF.md` → `design/v4/TOUR.md` |
 | Roadmap-ийн шат хэрэгжүүлэх | `roadmap/README.md` → тухайн `roadmap/phase-*.md` |
 | Engine өөрчлөх | `lib/engine/CLAUDE.md` (+ `architecture/calculation-flow.md`) |
@@ -28,7 +29,7 @@
 | `architecture/` | 9 файл | Давхарга, хавтас, кодын дүрэм, урсгал, тэлэх үнэлгээ |
 | `design-system/` | 12 файл | Figma ↔ код handoff (хуучин DESIGN-SYSTEM.md) |
 | `roadmap/` | шат бүр файл | 2026-11 → 2027-01 төлөвлөгөө |
-| `recipes/` | 3 файл | Алхам алхмаар заавар |
+| `recipes/` | 4 файл | Алхам алхмаар заавар |
 | `DESIGN.md` | 5KB | Дизайны зарчим, бичиглэл, өнгө |
 | `HEURISTICS.md` | 9KB | NN/g 10 эвристик үнэлгээ (2026-08-18) |
 | `ANALYTICS.md` | 9KB | Event schema, хувийн нууц, SQL |

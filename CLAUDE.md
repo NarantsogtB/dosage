@@ -34,13 +34,14 @@ Next.js 16 статик export → Cloudflare Pages. Bun, Vitest, Tailwind 4, sh
 | `lib/format/` | Харуулах формат, жорын текст. Тооцоолохгүй | — |
 | `lib/search/` | Эм хайлт (латин + кирилл, өвчин/заалтаар) | — |
 | `lib/share/` | Тооцооллыг линкээр хуваалцах (URL fragment) | — |
+| `lib/guidelines/`, `lib/data/guidelines/` | ЭМЯ-ны зааврын хайлт (BM25, stem, ишлэл). Текст `public/guideline-text/` | `docs/recipes/add-guideline.md` |
 | `lib/emergency/` | `/emergency`: зөвхөн эх сурвалжтай эм/мөр (Шат 7) | — |
 | `lib/analytics/` | Event schema + `track()` | `docs/ANALYTICS.md` |
 | `lib/validation/` | Эх сурвалжийн ref шалгалт | — |
 | `lib/drug-page/`, `app/dose/[slug]` | Эм бүрийн SEO хуудас | — |
 | `lib/site.ts` | Сайтын route (бүртгэлээс) + sitemap | — |
 | `components/` | UI (client). `ui/` = shadcn vendored | `components/CLAUDE.md` |
-| `app/` | Route-ууд: `/`, `/dose`, `/dose/[slug]`, `/burns`, `/fluids` | — |
+| `app/` | Route-ууд: `/`, `/dose`, `/dose/[slug]`, `/burns`, `/fluids`, `/guidelines` | — |
 | `functions/api/e.ts` | Analytics хүлээн авагч (Pages Function) | `docs/ANALYTICS.md` |
 | `tests/` | Vitest | `tests/CLAUDE.md` |
 | `docs/` | Баримт — `docs/README.md`-ээс эхэл | — |
