@@ -1,5 +1,6 @@
 import type { Sex } from "@/lib/domain/growth";
 import type { BmiInput } from "@/lib/calculators/bmi/assess";
+import type { GrowthChartInput } from "@/lib/calculators/bmi/growth-chart";
 import { normalizeDecimal } from "@/components/calculator/patient-form";
 
 export interface BmiForm {
@@ -53,4 +54,15 @@ export const bmiInputOf = (form: BmiForm): BmiInput | null => {
     sex: form.sex,
   };
   return isComplete(parsed) ? parsed : null;
+};
+
+/** Өсөлтийн графикт жин, нас, хүйс хангалттай (өндөр заавал биш). */
+type GrowthBase = Omit<GrowthChartInput, "bmi">;
+type Nullable<T> = { readonly [K in keyof T]: T[K] | null };
+
+const isGrowthBase = (base: Nullable<GrowthBase>): base is GrowthBase => Object.values(base).every((v) => v !== null);
+
+export const growthBaseOf = (form: BmiForm): GrowthBase | null => {
+  const base = { weightKg: positive(form.weight), ageMonths: ageMonthsOf(form), sex: form.sex };
+  return isGrowthBase(base) ? base : null;
 };

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { assessBmi, type BmiAssessment } from "@/lib/calculators/bmi/assess";
+import { assessGrowth, type GrowthAssessment } from "@/lib/calculators/bmi/growth";
 import { bmiKgM2 } from "@/lib/calculators/bmi/bmi";
 import { useTrackOpened } from "@/components/analytics/use-track-opened";
 import HeroChip from "@/components/v4/HeroChip";
@@ -10,7 +11,7 @@ import StandaloneScreen from "@/components/v4/StandaloneScreen";
 import type { HeroData } from "@/components/v4/ToolHero";
 import BmiForm from "./BmiForm";
 import BmiResult from "./BmiResult";
-import { EMPTY_BMI_FORM, ageMonthsOf, bmiInputOf, positive, type BmiForm as Form } from "./bmi-form";
+import { EMPTY_BMI_FORM, ageMonthsOf, bmiInputOf, growthBaseOf, positive, type BmiForm as Form } from "./bmi-form";
 import { ageText, bmiText, percentileText, zText } from "./bmi-format";
 
 const UNIT = "кг/м²";
@@ -44,8 +45,17 @@ const captionOf = (form: Form): string => {
 const Empty = () => (
   <NoticeBox tone="plain" title="Хэрхэн ангилах вэ">
     <p>19 нас хүртэл ДЭМБ-ын БЖИ-насны хүснэгтээр z-оноо, перцентиль; түүнээс хойш насанд хүрэгчийн ангиллаар.</p>
+    <p>10 нас хүртэл жин, нас, хүйс оруулахад ДЭМБ-ын жин-насны график гарна.</p>
   </NoticeBox>
 );
+
+const growthOf = (form: Form, result: BmiAssessment | null): GrowthAssessment | null => {
+  const base = growthBaseOf(form);
+  return base && assessGrowth({ ...base, bmi: result ? result.bmi : null });
+};
+
+const Results = ({ result, growth }: { readonly result: BmiAssessment | null; readonly growth: GrowthAssessment | null }) =>
+  result || growth ? <BmiResult result={result} growth={growth} /> : <Empty />;
 
 /** Биеийн жингийн индекс: насанд хүрэгч — ДЭМБ-ын ангилал, 0–19 нас — БЖИ-насны z/перцентиль. */
 export default function BmiPage() {
@@ -53,13 +63,14 @@ export default function BmiPage() {
   const [form, setForm] = useState<Form>(EMPTY_BMI_FORM);
   const input = bmiInputOf(form);
   const result = input && assessBmi(input);
+  const growth = growthOf(form, result);
   return (
     <StandaloneScreen
       title="БЖИ"
       caption={captionOf(form)}
       hero={heroOf(form, result)}
       form={<BmiForm form={form} onChange={setForm} />}
-      results={result ? <BmiResult result={result} /> : <Empty />}
+      results={<Results result={result} growth={growth} />}
     />
   );
 }

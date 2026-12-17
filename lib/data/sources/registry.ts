@@ -937,7 +937,7 @@ export const SOURCES: Record<string, Source> = {
       "weight-for-height and body mass index-for-age: Methods and development. " +
       "Geneva: WHO; 2006.",
     publisher: "World Health Organization",
-    edition: "2006 (BMI-for-age z-score хүснэгт, 0–2 ба 2–5 нас)",
+    edition: "2006 (BMI-for-age 0–2, 2–5 нас; weight-for-age 0–5 нас — z-score хүснэгт)",
     year: 2006,
     url: "https://www.who.int/tools/child-growth-standards/standards/body-mass-index-for-age-bmi-for-age",
     tier: "open",
@@ -955,7 +955,7 @@ export const SOURCES: Record<string, Source> = {
       "Development of a WHO growth reference for school-aged children and " +
       "adolescents. Bull World Health Organ. 2007;85(9):660–667.",
     publisher: "World Health Organization",
-    edition: "2007 (BMI-for-age 5–19 нас)",
+    edition: "2007 (BMI-for-age 5–19 нас; weight-for-age 5–10 нас)",
     year: 2007,
     url: "https://www.who.int/tools/growth-reference-data-for-5to19-years/indicators/bmi-for-age",
     tier: "open",
@@ -1066,5 +1066,38 @@ export const SOURCES: Record<string, Source> = {
     relevanceMn:
       "Хугацааг 45–84 мм CRL-ээр тогтооно; олон улсын prescriptive хүснэгт " +
       "(INTERGROWTH-21st) хэрэглэхийг зөвлөнө. IVF жирэмслэлтэд хамаарахгүй.",
+  },
+
+  "who-gho-underweight": {
+    id: "who-gho-underweight",
+    citation:
+      "World Health Organization. Global Health Observatory, Indicator Metadata " +
+      "Registry: Child malnutrition: Underweight among children under 5 years of age.",
+    publisher: "World Health Organization",
+    edition: "GHO indicator 27",
+    year: 2026,
+    url: "https://www.who.int/data/gho/indicator-metadata-registry/imr-details/27",
+    tier: "open",
+    reuse: { kind: "cite-only", note: "Тодорхойлолтын босгыг ишлэнэ." },
+    lastVerified: "2026-12-17",
+    relevanceMn: "0–5 нас: жин-насны z < −2 бол жингийн дутагдал (underweight).",
+  },
+
+  "who-emro-growth-monitoring-2023": {
+    id: "who-emro-growth-monitoring-2023",
+    citation:
+      "Cheikh Ismail L, Al-Jawaldeh A, Al Dhaheri AS. Child growth monitoring: " +
+      "a technical guide for healthcare professionals. WHO Regional Office for " +
+      "the Eastern Mediterranean; 2023.",
+    publisher: "WHO Regional Office for the Eastern Mediterranean",
+    edition: "2023",
+    year: 2023,
+    url: "https://www.emro.who.int/nutrition/resources/child-growth-standards.html",
+    tier: "open",
+    reuse: { kind: "cite-only", note: "Ангиллын хүснэгтийг ишлэнэ." },
+    lastVerified: "2026-12-17",
+    relevanceMn:
+      "0–5 насны өсөлтийн асуудлын хүснэгт: жин-нас < −2 жингийн дутагдал, " +
+      "< −3 хүнд дутагдал; +1-ээс дээш бол БЖИ-насаар үнэлэхийг зөвлөнө.",
   },
 };

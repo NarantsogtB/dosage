@@ -1,10 +1,13 @@
 import { Weight } from "lucide-react";
 import type { BmiAssessment } from "@/lib/calculators/bmi/assess";
+import type { GrowthAssessment } from "@/lib/calculators/bmi/growth";
+import type { SourceRef } from "@/lib/domain/source";
 import { ADULT_BANDS } from "@/lib/data/growth/bmi-categories";
 import NoteRow from "@/components/v4/NoteRow";
 import ResultCard from "@/components/v4/ResultCard";
 import SourceNotes from "@/components/v4/SourceNotes";
 import ValueTile, { TileGrid } from "@/components/v4/ValueTile";
+import GrowthCard from "@/components/growth/GrowthCard";
 import { cn } from "@/lib/utils";
 import { bmiText, percentileText, zText } from "./bmi-format";
 
@@ -48,13 +51,39 @@ const AdultCard = ({ result }: { readonly result: Adult }) => (
   </ResultCard>
 );
 
-/** Үр дүн: хүүхэд бол z/перцентиль, насанд хүрэгч бол ангиллын жагсаалт. Эх сурвалжийн хамт. */
-export default function BmiResult({ result }: { readonly result: BmiAssessment }) {
+/** БЖИ-ийн карт: хүүхэд бол z/перцентиль, насанд хүрэгч бол ангиллын жагсаалт. */
+export const BmiCard = ({ result }: { readonly result: BmiAssessment }) =>
+  result.kind === "child" ? <ChildCard result={result} /> : <AdultCard result={result} />;
+
+type WithSources = { readonly sources: readonly SourceRef[] } | null;
+
+/** Хоёр картын эх сурвалжийг нэгтгэж, давхардлыг хасна. */
+const refsOf = (...parts: readonly WithSources[]): SourceRef[] => {
+  const refs = parts.flatMap((part) => (part ? part.sources : []));
+  return [...new Map(refs.map((ref) => [`${ref.sourceId}:${ref.locator}`, ref])).values()];
+};
+
+const MaybeBmi = ({ result }: { readonly result: BmiAssessment | null }) => (result ? <BmiCard result={result} /> : null);
+
+const MaybeGrowth = ({ growth }: { readonly growth: GrowthAssessment | null }) =>
+  growth ? <GrowthCard growth={growth} /> : null;
+
+const BmiFormula = ({ result }: { readonly result: BmiAssessment | null }) =>
+  result ? <p>БЖИ = {bmiText(result.bmi)} кг/м² (жин ÷ өндөр²).</p> : null;
+
+interface Props {
+  readonly result: BmiAssessment | null;
+  readonly growth: GrowthAssessment | null;
+}
+
+/** БЖИ-ийн карт, ДЭМБ-ын өсөлтийн график, нийлсэн эх сурвалж. */
+export default function BmiResult({ result, growth }: Props) {
   return (
     <>
-      {result.kind === "child" ? <ChildCard result={result} /> : <AdultCard result={result} />}
-      <SourceNotes refs={result.sources}>
-        <p>БЖИ = {bmiText(result.bmi)} кг/м² (жин ÷ өндөр²).</p>
+      <MaybeBmi result={result} />
+      <MaybeGrowth growth={growth} />
+      <SourceNotes refs={refsOf(result, growth)}>
+        <BmiFormula result={result} />
       </SourceNotes>
     </>
   );
