@@ -41,6 +41,13 @@ interface Props {
 
 type DosageProps = Omit<Props, "result"> & { readonly outcome: DosageOutcome };
 
+/**
+ * Заалт сонгоогүй бол тооцоонд ҮНДСЭН дүрмийн заалт ашиглагдсан — тэрийг сонгосон харагдуулна.
+ * Өмнө нь утга хоосон «general» байсан тул аль ч товч идэвхгүй харагдаж байв (адреналин).
+ */
+const activeIndication = (outcome: DosageOutcome, chosen?: string): string | undefined =>
+  chosen ?? (outcome.rule.indication === "general" ? undefined : outcome.rule.indication.code);
+
 /** Шилэн толгой — нэр, нотолгоо, заалт, тун (Figma 123:100). Хэвлэхэд энгийн цайвар. */
 const GlassHeader = (props: DosageProps & { readonly selected?: FormulationAmount }) => {
   const { drug, outcome, patient, selected, onRemove, indication, onIndication } = props;
@@ -49,7 +56,7 @@ const GlassHeader = (props: DosageProps & { readonly selected?: FormulationAmoun
     <div className="from-tile/25 bg-linear-to-b to-transparent p-3 print:bg-none">
       <div className="bg-card/55 rounded-2xl border p-4 backdrop-blur-md print:bg-transparent print:backdrop-blur-none">
         <DosageCardHeader drug={drug} route={outcome.rule.route} level={outcome.rule.evidenceLevel} onRemove={detail ? undefined : onRemove} />
-        <IndicationPicker drug={drug} patient={patient} selected={indication} onSelect={onIndication} />
+        <IndicationPicker drug={drug} patient={patient} selected={activeIndication(outcome, indication)} onSelect={onIndication} />
         <DoseBand outcome={outcome} patient={patient} selected={selected} reviewed={drug.lastReviewed} />
         {props.headerActions}
       </div>
