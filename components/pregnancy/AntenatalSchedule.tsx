@@ -1,13 +1,13 @@
 import { CalendarCheck } from "lucide-react";
 import { antenatalSchedule } from "@/lib/calculators/gestation/antenatal";
 import type { Dating } from "@/lib/calculators/gestation/dating";
-import { ADMIT_AT_WEEK, ANTENATAL_SOURCES, LATE_BOOKING_NOTE } from "@/lib/data/gestation/antenatal";
+import { ADMIT_AT_WEEK, ANTENATAL_SOURCES, LATE_BOOKING_NOTE, SCAN_SOURCES } from "@/lib/data/gestation/antenatal";
 import NoteRow from "@/components/v4/NoteRow";
 import ResultCard from "@/components/v4/ResultCard";
 import SourceNotes from "@/components/v4/SourceNotes";
 import AntenatalVisitRow from "./AntenatalVisitRow";
 
-const SOURCES = [ANTENATAL_SOURCES.schedule, ANTENATAL_SOURCES.obgyn, ANTENATAL_SOURCES.notes];
+const SOURCES = [ANTENATAL_SOURCES.schedule, ANTENATAL_SOURCES.obgyn, ANTENATAL_SOURCES.notes, ...Object.values(SCAN_SOURCES)];
 
 /** Хэвийн жирэмсний хяналтын 8 үзлэг — баримтлах хугацаагаар огноо тооцно. */
 export default function AntenatalSchedule({ dating }: { readonly dating: Dating }) {

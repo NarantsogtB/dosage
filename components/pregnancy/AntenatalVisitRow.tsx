@@ -43,6 +43,7 @@ export default function AntenatalVisitRow({ item }: { readonly item: ScheduledVi
         <List title="Үзлэг" items={v.exams} />
         <List title="Шинжилгээ" items={v.tests} />
         <List title="Заалтаар" items={v.byIndication} />
+        <List title="11–14 7/х-ийн хэт авиан (ISUOG)" items={v.screening} />
         {v.note ? <p>{v.note}</p> : null}
       </div>
     </details>

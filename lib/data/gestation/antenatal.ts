@@ -21,8 +21,22 @@ export interface AntenatalVisit {
   readonly exams: readonly string[];
   readonly tests: readonly string[];
   readonly byIndication?: readonly string[];
+  /** 11–14 7/х-ийн хэт авиан (ISUOG 2023) — эмч 2026-12-17-нд нэмүүлсэн. */
+  readonly screening?: readonly string[];
   readonly note?: string;
 }
+
+/**
+ * А/292 зөвхөн «пренатал илрүүлэг 11–13+6» гэж заадаг. Шилэн хүзүүний зай,
+ * хамрын ясыг ISUOG 2023-аас (Natso 2026-12-17 «Оруулах»).
+ */
+const FIRST_TRIMESTER_SCAN = [
+  "Хугацаа: 11+0–14+0 7/х, CRL 45–84 мм",
+  "Шилэн хүзүүний зай (NT): дунд сагиттал зүсэлтээр 3 удаа хэмжиж, хамгийн их утгыг авна; 95-р перцентилиас бага эсэхийг шалгана",
+  "NT 3.5 мм-ээс их бол ургийн бүрхүүлээс сорьц авах (CVS) шинжилгээг зөвлөнө",
+  "Хамрын яс: заавал биш, нэмэлт маркер. Дээрх арьснаас илүү цуурайтай харагдахгүй бол хөгжил дутуу эсвэл байхгүй гэж үзнэ",
+  "NT-г зөвхөн бэлтгэгдсэн, чанарын хяналтад хамрагддаг мэргэжилтэн хэмжинэ",
+] as const;
 
 const BASE_EXAMS = ["Ерөнхий үзлэг", "Амин үзүүлэлт", "Биеийн жин"] as const;
 const OBSTETRIC = "Эх барихын гадуур үзлэг";
@@ -53,6 +67,7 @@ export const ANTENATAL_VISITS: readonly AntenatalVisit[] = [
       "Манас таталтын урьдлыг илрүүлэх",
       "Пренатал оношилгоо",
     ],
+    screening: FIRST_TRIMESTER_SCAN,
     note: "40 минутаас багагүй. Өндөр эрсдэл, хүчирхийлэл, сүрьеэгийн асуумж (3-р хавсралт).",
   },
   {
@@ -148,5 +163,31 @@ export const ANTENATAL_SOURCES: Readonly<Record<"schedule" | "notes" | "obgyn", 
     sourceId: "mn-moh-a292-2024",
     locator: "2-р хавсралт, Хүснэгт 1, №2 ба №5 «Үзлэгийн зорилго» (PDF х. 8–9)",
     quotedValue: "*Эх барих эмэгтэйчүүдийн эмч үзлэг хийж, зөвлөгөө өгнө",
+  },
+};
+
+/** 11–14 7/х-ийн хэт авиан: ISUOG Practice Guidelines (updated) 2023. */
+export const SCAN_SOURCES: Readonly<Record<"timing" | "technique" | "nt95" | "cvs" | "nasalBone", SourceRef>> = {
+  timing: {
+    sourceId: "isuog-11-14wk-2023",
+    locator: "Recommendations — gestational age (х. 127, 129)",
+    quotedValue: "pregnancy should be dated by measurement of CRL … between 45 and 84 mm",
+  },
+  technique: { sourceId: "isuog-11-14wk-2023", locator: "Nuchal translucency — measurement (х. 134–135)" },
+  nt95: {
+    sourceId: "isuog-11-14wk-2023",
+    locator: "Table 1 (х. 130)",
+    quotedValue: "Confirm whether nuchal translucency thickness < 95th percentile",
+  },
+  cvs: {
+    sourceId: "isuog-11-14wk-2023",
+    locator: "Table 3 (х. 136)",
+    quotedValue: "CVS if NT > 3.5 mm or anomalies at ultrasound; otherwise, cfDNA",
+  },
+  nasalBone: {
+    sourceId: "isuog-11-14wk-2023",
+    locator: "Nasal bone (х. 135–136)",
+    quotedValue:
+      "If the nasal bone cannot be demonstrated to be more echogenic than the skin above, then it is deemed hypoplastic or absent.",
   },
 };
