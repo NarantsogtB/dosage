@@ -13,6 +13,7 @@ import ThemeProvider from "@/components/theme/ThemeProvider";
 import SearchOverlayHost from "@/components/search/SearchOverlayHost";
 import ServiceWorkerUpdate from "@/components/pwa/ServiceWorkerUpdate";
 import { Toaster } from "@/components/ui/sonner";
+import PaletteScript from "@/components/theme/PaletteScript";
 
 /**
  * Onest — V4 (2026-11-04). Кирилл үсэгт зориулж зурсан геометр-хүмүүнлэг
@@ -89,6 +90,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       suppressHydrationWarning
       className={`${sans.variable} h-full antialiased`}
     >
+      <head>
+        <PaletteScript />
+      </head>
       <body className="flex min-h-full flex-col">
         <ThemeProvider>
           <SiteHeader />

@@ -1,5 +1,7 @@
 @import "tailwindcss";
 @import "tw-animate-css";
+/* Өнгөний туршилт (preview). Main-д нэгтгэхээс өмнө устгана. */
+@import "./palettes.css";
 
 @custom-variant dark (&:is(.dark *));
 
