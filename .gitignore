@@ -16,7 +16,8 @@
 # next.js
 /.next/
 /out/
-.claude
+.claude/*
+!.claude/skills/
 # production
 /build
 
