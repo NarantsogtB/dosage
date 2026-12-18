@@ -79,7 +79,8 @@ export const dexamethasone: Drug = {
         labelMn: "Цочмог ларинготрахеит (croup)"
       },
       route: "oral",
-      ageMinMonths: 0,
+      // 2026-12-18: 0 → 1. Нярайд croup-ийн тунгийн эх сурвалжгүй.
+      ageMinMonths: 1,
       basis: {
         kind: "per_kg_per_dose",
         minMgPerKg: 0.15,

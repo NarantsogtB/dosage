@@ -70,9 +70,7 @@ export const omeprazole: Drug = {
       evidenceLevel: "C_international",
       isDefault: true,
       conflictNote:
-        "⚠️ ГАНЦ эх сурвалж (MSF). Хоёр дахь бие даасан эх сурвалж " +
-        "(жишээ нь BNFC, AMH Children's Dosing Companion) хараахан " +
-        "олдоогүй — known-gaps.ts-г үз."
+        "MSF-ийн жингийн мужийг сонгов; WHO Formulary 2010 (0.7–3 мг/кг) мужид багтана."
     },
     {
       id: "omeprazole-infant",
@@ -143,8 +141,8 @@ export const omeprazole: Drug = {
   warnings: [],
   contraindicationsMn: [],
   notesMn:
-    "Өглөө, хоолны 30–60 минутын өмнө уух. Капсулыг нээж болохгүй — " +
-    "10мг disperse таблетыг усанд уусгаж хэрэглэнэ. ГЭРБ-ийн богино " +
+    "Өглөө, хоолны 30–60 минутын өмнө уух. Капсулыг задлахгүй, хуваахгүй — " +
+    "бүхэл капсулд таарахгүй тунд 10 мг усанд уусдаг таблет хэрэглэнэ (MSF). ГЭРБ-ийн богино " +
     "хугацааны эмчилгээ 3 хоног, урт хугацааны 4–8 долоо хоног (MSF).",
   sources: [],
   lastReviewed: "1970-01-01",

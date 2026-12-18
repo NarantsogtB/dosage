@@ -24,7 +24,8 @@ export const rifampicin: Drug = {
       id: "rifampicin-general",
       indication: "general",
       route: "oral",
-      ageMinMonths: 0,
+      // 2026-12-18: 0 → 3. ДЭМБ (ТБ гарын авлага 5.2.5.5): <3 сард ТБ-ийн мэргэжилтэн тохируулна.
+      ageMinMonths: 3,
       basis: {
         kind: "per_kg_per_dose",
         minMgPerKg: 10,
@@ -94,7 +95,7 @@ export const rifampicin: Drug = {
   warnings: [
     {
       level: "warn",
-      messageMn: "Шилжилтийн эм — олон тооны эмийн солилцоонд нөлөөлнө (CYP450 индуктор)."
+      messageMn: "Бусад олон эмийн задралыг хурдасгана (CYP450 индуктор) — хавсарсан эмийг шалгана."
     },
     {
       level: "warn",
@@ -106,7 +107,7 @@ export const rifampicin: Drug = {
     }
   ],
   contraindicationsMn: [],
-  notesMn: "Хоолноос 30 минутын өмнө буюу хоолны 2 цагийн дараа уух. Исониазидтэй хамт уух.",
+  notesMn: "Хоолноос 30 минутын өмнө эсвэл хоолноос 2 цагийн дараа уух. Изониазидтай хамт уух.",
   sources: [],
   lastReviewed: "1970-01-01",
   status: "active"

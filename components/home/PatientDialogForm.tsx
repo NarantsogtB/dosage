@@ -10,7 +10,7 @@ import { Kbd } from "@/components/ui/kbd";
 import { hasValidAge, hasWeight, type PatientForm } from "@/components/calculator/patient-form";
 import type { StoredPatient } from "@/components/calculator/patients";
 import { usePrefs } from "@/components/settings/prefs-store";
-import { initialOf, save } from "./patient-draft";
+import { initialOf, save, sheetTitle } from "./patient-draft";
 import { AgeStep, WeightStep } from "./PatientSteps";
 
 interface Props {
@@ -48,7 +48,7 @@ export default function WideBody({ editing, onClose }: Props) {
   return (
     <form onSubmit={submit} className="grid gap-4">
       <DialogHeader>
-        <DialogTitle>{editing ? "Өвчтөн засах" : "Шинэ өвчтөн"}</DialogTitle>
+        <DialogTitle>{sheetTitle(editing)}</DialogTitle>
         <DialogDescription className="sr-only">Шошго, жин, нас оруулна.</DialogDescription>
       </DialogHeader>
       <LabelField value={label} onChange={setLabel} />

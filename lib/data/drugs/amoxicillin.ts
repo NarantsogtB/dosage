@@ -92,7 +92,8 @@ export const amoxicillin: Drug = {
       id: "amoxicillin-general",
       indication: "general",
       route: "oral",
-      ageMinMonths: 0,
+      // 2026-12-18: 0 → 1. Нярайд өөр горимтой (30 мг/кг, <7 хоног × 2, 7–28 хоног × 3; NHS Scotland).
+      ageMinMonths: 1,
       basis: {
         kind: "per_kg_per_day",
         minMgPerKg: 80,
@@ -152,7 +153,7 @@ export const amoxicillin: Drug = {
   ],
   warnings: [],
   contraindicationsMn: [],
-  notesMn: "Ердийн халдвар: 40–45 мг/кг/өдөр; уушгины хатгаа (WHO 2024): 40 мг/кг нэг удаагийн тун, өдөрт 2 удаа.",
+  notesMn: "Ерөнхий тун 80–90 мг/кг/хоног (ДЭМБ AWaRe); уушгины хатгаанд 40 мг/кг × 2 = 80 мг/кг/хоног (ДЭМБ 2024).",
   sources: [],
   lastReviewed: "1970-01-01",
   status: "active"

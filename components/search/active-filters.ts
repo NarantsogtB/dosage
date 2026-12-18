@@ -19,7 +19,7 @@ const READERS: readonly ((state: FilterState) => string | null)[] = [
   (state) => (state.query === "" ? null : `«${state.query}»`),
   (state) => state.categoryLabel ?? null,
   (state) => state.routeLabel ?? null,
-  (state) => (state.verifiedOnly ? "зөвхөн баталгаажсан" : null),
+  (state) => (state.verifiedOnly ? "зөвхөн эх сурвалжтай" : null),
 ];
 
 export const activeFilters = (state: FilterState): readonly string[] =>

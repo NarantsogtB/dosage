@@ -20,7 +20,7 @@ import {
 import { useIsDesktop } from "@/components/use-media-query";
 import { usePrefs } from "@/components/settings/prefs-store";
 import WideBody from "./PatientDialogForm";
-import { initialOf, save } from "./patient-draft";
+import { initialOf, save, sheetTitle } from "./patient-draft";
 import { AgeStep, WeightStep, type StepProps } from "./PatientSteps";
 import {
   type StoredPatient,
@@ -45,7 +45,7 @@ const submitStep = (step: 1 | 2, ok: boolean, next: () => void, finish: () => vo
 const Header = ({ editing, step }: { readonly editing?: StoredPatient; readonly step: 1 | 2 }) => (
   <DialogHeader>
     <DialogTitle>
-      {editing ? "Өвчтөн засах" : "Шинэ өвчтөн"} · {step}/2
+      {sheetTitle(editing)} · {step}/2
     </DialogTitle>
     <DialogDescription className="sr-only">Жин, дараа нь нас оруулна.</DialogDescription>
   </DialogHeader>

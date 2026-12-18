@@ -10,7 +10,7 @@ import CalculatorMobile from "./CalculatorMobile";
 import { useCalculatorState } from "./use-calculator-state";
 
 interface Props {
-  /** Урьдчилан сонгох эмүүд (эмийн хуудаснаас). */
+  /** Үзэж буй эм (эмийн хуудаснаас) — өвчтөнд өөрөө нэмэгдэхгүй. */
   readonly initialDrugIds?: readonly string[];
   /** Mobile-д тооцоолуурын дээр — эмийн хуудасны гарчиг. */
   readonly intro?: ReactNode;
@@ -30,10 +30,11 @@ const detailDrug = (ids?: readonly string[]): Drug | undefined => (ids?.length ?
  * `useIsDesktop` сервер, hydration-д `false` тул статик HTML mobile хэвээр.
  */
 export default function CalculatorPage({ initialDrugIds, intro, children }: Props) {
-  const calc = useCalculatorState(initialDrugIds);
+  const viewed = detailDrug(initialDrugIds);
+  const calc = useCalculatorState(viewed);
   const desktop = useIsDesktop();
   const body = desktop ? (
-    <DeskPage calc={calc} drug={detailDrug(initialDrugIds)}>{children}</DeskPage>
+    <DeskPage calc={calc} drug={viewed}>{children}</DeskPage>
   ) : (
     <CalculatorMobile calc={calc} intro={intro}>{children}</CalculatorMobile>
   );

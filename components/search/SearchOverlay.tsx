@@ -1,6 +1,5 @@
 "use client";
 
-import { usePathname, useRouter } from "next/navigation";
 import type { DrugCategory } from "@/lib/domain/category";
 import { DRUGS } from "@/lib/data/drugs";
 import { isVerified } from "@/lib/engine/rule/drug-evidence";
@@ -8,10 +7,8 @@ import { Button } from "@/components/ui/button";
 import { Command } from "@/components/ui/command";
 import { Kbd } from "@/components/ui/kbd";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
-import { addDrugToActive } from "@/components/calculator/use-selected-drugs";
 import { usePatients } from "@/components/calculator/patient-store";
 import { activeOf, type StoredPatient } from "@/components/calculator/patients";
-import { isActive } from "@/components/nav/active-route";
 import RecentDrugs from "@/components/recent/RecentDrugs";
 import { toggleFavoriteDrug, useFavoriteIds } from "@/components/recent/favorites-store";
 import { useIsDesktop } from "@/components/use-media-query";
@@ -22,6 +19,7 @@ import SearchField from "./SearchField";
 import SearchResults from "./SearchResults";
 import VerifiedToggle from "./VerifiedToggle";
 import type { SearchMode } from "./search-open";
+import { usePickDrug } from "./use-pick-drug";
 import { useDrugFilters } from "./use-drug-filters";
 
 interface Props {
@@ -41,22 +39,12 @@ const idsOf = (active?: StoredPatient): readonly string[] => active?.drugIds ?? 
 const selectionOf = (mode: SearchMode, favorites: readonly string[], active?: StoredPatient): readonly string[] =>
   mode === "favorite" ? favorites : idsOf(active);
 
-/** Desktop: дэлгэрэнгүй рүү; mobile: `/dose` (аль хэдийн тэнд бол үгүй). */
-const destinationOf = (desktop: boolean, onDose: boolean, id: string): string | undefined => {
-  if (desktop) return `/dose/${id}`;
-  return onDose ? undefined : "/dose";
-};
-
 const useRoutedPick = (mode: SearchMode, onClose: () => void) => {
-  const router = useRouter();
-  const desktop = useIsDesktop();
-  const onDose = isActive(usePathname(), "/dose");
-  return (id: string) => {
+  const pick = usePickDrug();
+  return (id: string, indication?: string) => {
     if (mode === "favorite") return toggleFavoriteDrug(id);
-    addDrugToActive(id);
+    pick(id, indication);
     onClose();
-    const to = destinationOf(desktop, onDose, id);
-    if (to) router.push(to);
   };
 };
 

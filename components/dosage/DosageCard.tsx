@@ -7,7 +7,7 @@ import { amountKey } from "@/lib/format/reconstitution";
 import { Card } from "@/components/ui/card";
 import { drugAnchorId } from "@/components/summary/drug-anchor";
 import BetterEvidenceHint from "./BetterEvidenceHint";
-import { selectedAmount } from "./selected-amount";
+import { selectedAmount } from "@/lib/format/selected-amount";
 import DosageCardHeader from "./DosageCardHeader";
 import DoseBand from "./DoseBand";
 import DoseTiles from "./DoseTiles";
@@ -87,7 +87,7 @@ const Disclosures = ({ props, outcome }: { readonly props: Props; readonly outco
 export default function DosageCard(props: Props) {
   const { drug, result, patient, onIndication } = props;
   if (result.type === "ineligible") {
-    return <IneligibleCard drugName={drug.inn} outcome={result.data} />;
+    return <IneligibleCard drugName={drug.innMn} outcome={result.data} />;
   }
 
   const outcome = result.data;

@@ -6,6 +6,7 @@ import { calculateDosage } from "../engine";
 import type { DosingRule } from "../domain/dosing-rule";
 import type { Route } from "../domain/route";
 import { applicableRules } from "../engine/rule/applicable-rules";
+import { isMeasurable } from "../format/measurable";
 import { primaryOf } from "../format/primary-formulation-line";
 
 /** Нэг эмийн нэг заалтын мөр. */
@@ -15,6 +16,8 @@ export interface EmergencyDrugRow {
   readonly indicationMn: string;
   readonly outcome: DosageOutcome;
   readonly amount?: FormulationAmount;
+  /** Хэмжиж болох БҮХ хувилбар (ж.нь адреналин IV: шингэлсэн ба шингэлээгүй). */
+  readonly amounts: readonly FormulationAmount[];
 }
 
 export interface EmergencyItemRow {
@@ -55,6 +58,7 @@ const rowOf = (drug: Drug, patient: Patient) => (slot: RowSlot): readonly Emerge
     indicationMn: slot.labelMn,
     outcome: result.data,
     amount: primaryOf(result.data.amounts),
+    amounts: result.data.amounts.filter(isMeasurable),
   }];
 };
 

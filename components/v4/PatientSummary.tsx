@@ -16,7 +16,7 @@ export default function PatientSummary({ tool }: { readonly tool: ToolPatient })
   return (
     <>
       <User aria-hidden />
-      <span>{labelOf(tool.active, tool.index)}<Weight tool={tool} /><Age tool={tool} /></span>
+      <span>{labelOf(tool.active)}<Weight tool={tool} /><Age tool={tool} /></span>
     </>
   );
 }

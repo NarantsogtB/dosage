@@ -1,19 +1,19 @@
 "use client";
 
-import { Plus, User } from "lucide-react";
+import { Pencil, Plus, Trash2, User } from "lucide-react";
 import type { CalculationResult } from "@/lib/domain/calculation-result";
 import type { Drug } from "@/lib/domain/drug";
+import type { Formulations } from "@/lib/format/format-prescription";
 import { drugPath } from "@/lib/drug-page/drug-page-meta";
 import { Button } from "@/components/ui/button";
-import { hasWeight, toPatient } from "@/components/calculator/patient-form";
+import AgeDisplay from "@/components/dosage/AgeDisplay";
+import { hasAge, hasWeight, toPatient, weightKgOf } from "@/components/calculator/patient-form";
 import { updatePatients } from "@/components/calculator/patient-store";
-import { MAX_PATIENTS, activeOf, labelOf, setActive, type PatientsState, type StoredPatient } from "@/components/calculator/patients";
+import { filledActiveOf, isDraft, isFull, labelOf, setActive, weightTextOf, type PatientsState, type StoredPatient } from "@/components/calculator/patients";
 import PatientDrugs from "@/components/home/PatientDrugs";
-import PatientMenu from "@/components/home/PatientMenu";
 import PatientSheet from "@/components/home/PatientSheet";
 import QuickTiles from "@/components/home/QuickTiles";
 import type { usePatientActions } from "@/components/home/use-patient-actions";
-import { cn } from "@/lib/utils";
 
 type Actions = ReturnType<typeof usePatientActions>;
 
@@ -21,100 +21,109 @@ interface Props {
   readonly actions: Actions;
   readonly drugs: readonly Drug[];
   readonly results: ReadonlyMap<string, CalculationResult>;
+  readonly formulations: Formulations;
+  /** Нүүрэнд false: ижил тун гол баганад картаар гардаг тул давтахгүй. */
+  readonly showDrugs?: boolean;
 }
 
+const Age = ({ patient }: { readonly patient: StoredPatient }) =>
+  hasAge(patient.form) ? <AgeDisplay ageMonths={toPatient(patient.form).ageMonths} /> : <>нас оруулаагүй</>;
+
+const Current = ({ patient, actions }: { readonly patient: StoredPatient; readonly actions: Actions }) => (
+  <>
+    <div>
+      <p className="truncate text-base font-semibold">{labelOf(patient)} · <Age patient={patient} /></p>
+      <p className="num mt-2 text-5xl leading-none font-bold">
+        {hasWeight(patient.form) ? weightKgOf(patient.form) : "—"}
+        <span className="text-muted-foreground ml-1.5 text-lg font-semibold">кг</span>
+      </p>
+    </div>
+    <div className="flex gap-2">
+      <Button type="button" variant="secondary" className="flex-1 rounded-full" onClick={() => actions.onEdit(patient)}>
+        <Pencil aria-hidden /> Жин, нас засах
+      </Button>
+      <Button type="button" variant="ghost" size="icon" aria-label={`${labelOf(patient)} устгах`} onClick={() => actions.onRemove(patient)}>
+        <Trash2 aria-hidden />
+      </Button>
+    </div>
+  </>
+);
+
+const Nobody = ({ onAdd }: { readonly onAdd: () => void }) => (
+  <>
+    <p className="text-muted-foreground text-sm">Өвчтөн нэмээгүй байна. Жин, эмийн алийг нь ч эхэлж оруулж болно.</p>
+    <Button type="button" size="lg" className="w-full rounded-full" onClick={onAdd}>
+      <Plus aria-hidden /> Жин, нас оруулах
+    </Button>
+  </>
+);
+
 const AddButton = ({ state, onAdd }: { readonly state: PatientsState; readonly onAdd: () => void }) => (
-  <Button type="button" variant="secondary" size="icon-sm" aria-label="Өвчтөн нэмэх" disabled={state.patients.length >= MAX_PATIENTS} onClick={onAdd}>
-    <Plus aria-hidden />
+  <Button type="button" variant="secondary" size="sm" className="rounded-full" disabled={isFull(state)} onClick={onAdd}>
+    <Plus aria-hidden /> Шинэ өвчтөн
   </Button>
 );
 
-const Weight = ({ patient }: { readonly patient: StoredPatient }) => (
-  <p className="num text-5xl leading-none font-bold">
-    {hasWeight(patient.form) ? toPatient(patient.form).weightKg : "—"}
-    <span className="text-muted-foreground ml-1.5 text-lg font-semibold">кг</span>
-  </p>
-);
-
-/** Одоогийн өвчтөн: цэс, том жин, 4 товч (Figma 126:354). */
-const PatientCard = ({ actions }: { readonly actions: Actions }) => {
-  const { state } = actions;
-  const active = activeOf(state);
-  const index = state.patients.findIndex((patient) => patient.id === state.activeId);
-  return (
-    <section data-tour="patient" aria-label="Одоогийн өвчтөн" className="bg-card space-y-3 rounded-2xl p-4">
-      <div className="flex items-center justify-between">
-        <p className="text-muted-foreground text-xs">Одоогийн өвчтөн</p>
-        <AddButton state={state} onAdd={actions.onAdd} />
-      </div>
-      {active ? (
-        <>
-          <PatientMenu state={state} patient={active} index={index} onEdit={actions.onEdit} onRemove={actions.onRemove} className="-ml-3 h-auto px-3 py-1 text-base font-semibold" />
-          <Weight patient={active} />
-        </>
-      ) : (
-        <p className="text-muted-foreground text-sm">Өвчтөн нэмээгүй байна. «+» дарж жин, нас оруулна.</p>
-      )}
-      <QuickTiles compact />
-    </section>
-  );
-};
-
-const ROW = {
-  on: "border-primary/60 bg-accent",
-  off: "bg-muted/50 border-transparent",
-} as const;
-
-const AVATAR = {
-  on: "bg-tile text-tile-foreground",
-  off: "bg-muted text-muted-foreground",
-} as const;
-
-const weightText = (patient: StoredPatient): string => `${patient.form.weight || "—"} кг`;
-
-const PatientRow = ({ patient, index, active }: { readonly patient: StoredPatient; readonly index: number; readonly active: boolean }) => (
+const SwitchRow = ({ patient }: { readonly patient: StoredPatient }) => (
   <li>
     <button
       type="button"
-      aria-current={active}
       onClick={() => updatePatients((state) => setActive(state, patient.id))}
-      className={cn("hover:bg-accent flex min-h-14 w-full items-center gap-3 rounded-xl border p-2.5 text-left outline-none focus-visible:ring-[3px]", ROW[active ? "on" : "off"])}
+      className="bg-muted/50 hover:bg-accent focus-visible:ring-ring/50 flex min-h-14 w-full items-center gap-3 rounded-xl p-2.5 text-left outline-none focus-visible:ring-[3px]"
     >
-      <span className={cn("grid size-9 shrink-0 place-items-center rounded-lg", AVATAR[active ? "on" : "off"])}>
+      <span className="bg-muted text-muted-foreground grid size-9 shrink-0 place-items-center rounded-lg">
         <User aria-hidden className="size-4" />
       </span>
-      <span className="min-w-0">
-        <span className="block truncate text-sm font-semibold">{labelOf(patient, index)}</span>
-        <span className="num text-muted-foreground block text-xs">{weightText(patient)}</span>
+      <span className="min-w-0 flex-1">
+        <span className="block truncate text-sm font-semibold">{labelOf(patient)}</span>
+        <span className="text-muted-foreground block text-xs"><span className="num">{weightTextOf(patient)}</span> · <Age patient={patient} /></span>
       </span>
+      <span className="text-primary text-xs font-semibold">Солих</span>
     </button>
   </li>
 );
 
-const PatientList = ({ actions }: { readonly actions: Actions }) =>
-  actions.state.patients.length === 0 ? null : (
-    <section aria-labelledby="patient-list" className="bg-card space-y-3 rounded-2xl p-4">
-      <div className="flex items-center justify-between">
-        <h2 id="patient-list" className="text-lg font-bold">Өвчтөнүүд</h2>
-        <AddButton state={actions.state} onAdd={actions.onAdd} />
-      </div>
-      <ul className="space-y-2">
-        {actions.state.patients.map((patient, index) => (
-          <PatientRow key={patient.id} patient={patient} index={index} active={patient.id === actions.state.activeId} />
-        ))}
-      </ul>
-    </section>
+const othersOf = (state: PatientsState): readonly StoredPatient[] =>
+  state.patients.filter((patient) => patient.id !== state.activeId && !isDraft(patient));
+
+const Others = ({ patients }: { readonly patients: readonly StoredPatient[] }) =>
+  patients.length === 0 ? null : (
+    <div className="space-y-2 border-t pt-3">
+      <h3 id="patient-list" className="text-muted-foreground text-xs font-medium">Өөр өвчтөн рүү солих</h3>
+      <ul aria-labelledby="patient-list" className="space-y-2">{patients.map((patient) => <SwitchRow key={patient.id} patient={patient} />)}</ul>
+    </div>
   );
 
-/** Desktop зүүн багана (296px): өвчтөн, өвчтөнүүд, «Энэ өвчтөнд». */
-export default function PatientColumn({ actions, drugs, results }: Props) {
+/** Одоогийн өвчтөн ба солих жагсаалт НЭГ картанд: өмнө нь идэвхтэй өвчтөн хоёр газар давтагддаг байв. */
+const PatientCard = ({ actions }: { readonly actions: Actions }) => {
+  const { state } = actions;
+  const active = filledActiveOf(state);
+  return (
+    <section data-tour="patient" aria-label="Одоогийн өвчтөн" className="bg-card space-y-4 rounded-2xl p-4">
+      <div className="flex items-center justify-between">
+        <h2 className="text-muted-foreground text-xs font-medium">Одоогийн өвчтөн</h2>
+        <AddButton state={state} onAdd={actions.onAdd} />
+      </div>
+      {active ? <Current patient={active} actions={actions} /> : <Nobody onAdd={actions.onAdd} />}
+      <Others patients={othersOf(state)} />
+    </section>
+  );
+};
+
+const DrugsCard = ({ drugs, results, formulations, show }: Pick<Props, "drugs" | "results" | "formulations"> & { readonly show: boolean }) =>
+  show ? (
+    <div className="bg-card rounded-2xl p-4">
+      <PatientDrugs drugs={drugs} results={results} formulations={formulations} hrefOf={drugPath} compact />
+    </div>
+  ) : null;
+
+/** Desktop зүүн багана (296px): өвчтөн + солих, «Энэ өвчтөнд», хэрэгслүүд. */
+export default function PatientColumn({ actions, drugs, results, formulations, showDrugs }: Props) {
   return (
     <div className="space-y-4">
       <PatientCard actions={actions} />
-      <PatientList actions={actions} />
-      <div className="bg-card rounded-2xl p-4">
-        <PatientDrugs drugs={drugs} results={results} hrefOf={drugPath} compact />
-      </div>
+      <DrugsCard drugs={drugs} results={results} formulations={formulations} show={showDrugs !== false} />
+      <div className="bg-card rounded-2xl p-4"><QuickTiles compact /></div>
       <PatientSheet open={actions.target !== null} editing={actions.target?.editing} onClose={actions.close} />
     </div>
   );

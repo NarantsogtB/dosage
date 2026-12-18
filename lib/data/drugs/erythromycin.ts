@@ -25,7 +25,8 @@ export const erythromycin: Drug = {
       id: "erythromycin-general",
       indication: "general",
       route: "oral",
-      ageMinMonths: 0,
+      // 2026-12-18: 0 → 1. Нярайд өөр горимтой, пилоростенозын эрсдэлтэй (MSD).
+      ageMinMonths: 1,
       basis: {
         kind: "per_kg_per_day",
         minMgPerKg: 30,
@@ -87,7 +88,7 @@ export const erythromycin: Drug = {
   warnings: [
     {
       level: "warn",
-      messageMn: "Ходоодны дотроос тайтгаруулах нөлөөтэй — хоолтой хамт уух."
+      messageMn: "Ходоод цочроож болно — хоолтой хамт уулгана."
     }
   ],
   contraindicationsMn: [],

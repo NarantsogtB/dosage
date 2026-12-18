@@ -1,4 +1,5 @@
-import { EMPTY_FORM, formFromRecord, parsePatientForm, type PatientForm } from "./patient-form";
+import { EMPTY_FORM, formFromRecord, hasWeight, parsePatientForm, weightKgOf, type PatientForm } from "./patient-form";
+import { NO_BURNS, NO_CHOICES, burnsFrom, choicesFrom, type BurnState, type DrugChoices } from "./patient-extras";
 
 /**
  * Олон өвчтөн (Шат 9b) — цэвэр функцууд, React-гүй.
@@ -12,18 +13,29 @@ const MAX_LABEL = 24;
 
 export interface StoredPatient {
   readonly id: string;
+  /**
+   * «Өвчтөн 2»-ын дугаар. Үүсэхдээ НЭГ удаа олгогдоно: байрлалаар дугаарлавал
+   * нэгийг устгахад үлдсэн өвчтөний нэр өөрчлөгдөж, хүүхдүүд андуурагдана.
+   */
+  readonly number: number;
   /** «Ор 3» гэх мэт. Заавал биш, хоосон байж болно. */
   readonly label: string;
   readonly form: PatientForm;
   readonly drugIds: readonly string[];
+  /** Эм бүрийн заалт, бэлдмэл — ЗӨВХӨН энэ өвчтөнд. */
+  readonly choices: DrugChoices;
+  /** Түлэгдсэн бүс, өндөр, ослын цаг — ЗӨВХӨН энэ өвчтөнд. */
+  readonly burns: BurnState;
 }
 
 export interface PatientsState {
   readonly patients: readonly StoredPatient[];
   readonly activeId: string | null;
+  /** Хамгийн сүүлд олгосон дугаар — устгасан өвчтөний дугаар дахин гарахгүй. */
+  readonly lastNumber: number;
 }
 
-export const NO_PATIENTS: PatientsState = { patients: [], activeId: null };
+export const NO_PATIENTS: PatientsState = { patients: [], activeId: null, lastNumber: 0 };
 
 export const cleanLabel = (label: string): string => label.trim().slice(0, MAX_LABEL);
 
@@ -38,13 +50,20 @@ const stringsOf = (value: unknown): readonly string[] =>
 const recordOrNull = (value: unknown): Record<string, unknown> | null =>
   isRecord(value) ? value : null;
 
-const toStored = (value: unknown): StoredPatient | null => {
+const isNumber = (value: unknown): value is number => Number.isInteger(value) && Number(value) > 0;
+
+const numberOr = (value: unknown, fallback: number): number => (isNumber(value) ? value : fallback);
+
+const toStored = (value: unknown, index: number): StoredPatient | null => {
   if (!isRecord(value) || typeof value.id !== "string") return null;
   return {
     id: value.id,
+    number: numberOr(value.number, index + 1),
     label: cleanLabel(textOf(value.label)),
     form: formFromRecord(recordOrNull(value.form)),
     drugIds: stringsOf(value.drugIds),
+    choices: choicesFrom(value.choices),
+    burns: burnsFrom(value.burns),
   };
 };
 
@@ -59,10 +78,17 @@ const idAt = (patients: readonly StoredPatient[], index: number): string | null 
 const activeIdOf = (patients: readonly StoredPatient[], wanted: unknown): string | null =>
   hasId(patients, wanted) ? wanted : idAt(patients, 0);
 
+const lastNumberOf = (patients: readonly StoredPatient[], saved: unknown): number =>
+  Math.max(numberOr(saved, 0), ...patients.map((patient) => patient.number));
+
 const fromRecord = (value: Record<string, unknown>): PatientsState => {
   const list = Array.isArray(value.patients) ? value.patients : [];
   const patients = list.map(toStored).filter(isStored).slice(0, MAX_PATIENTS);
-  return { patients, activeId: activeIdOf(patients, value.activeId) };
+  return {
+    patients,
+    activeId: activeIdOf(patients, value.activeId),
+    lastNumber: lastNumberOf(patients, value.lastNumber),
+  };
 };
 
 export const isEmptyForm = (form: PatientForm): boolean =>
@@ -72,7 +98,7 @@ export const isEmptyForm = (form: PatientForm): boolean =>
 const migrateV1 = (raw: string | null): PatientsState => {
   const form = parsePatientForm(raw);
   if (isEmptyForm(form)) return NO_PATIENTS;
-  return { patients: [{ id: "p1", label: "", form, drugIds: [] }], activeId: "p1" };
+  return { patients: [{ ...newPatient("p1", form), number: 1 }], activeId: "p1", lastNumber: 1 };
 };
 
 const parseJson = (raw: string | null): unknown => {
@@ -95,20 +121,29 @@ export const parsePatients = (rawV2: string | null, rawV1: string | null): Patie
 export const activeOf = (state: PatientsState): StoredPatient | undefined =>
   state.patients.find((patient) => patient.id === state.activeId);
 
-export const newPatient = (id: string, form: PatientForm = EMPTY_FORM): StoredPatient => ({
-  id,
-  label: "",
-  form,
-  drugIds: [],
-});
+export function newPatient(id: string, form: PatientForm = EMPTY_FORM): StoredPatient {
+  return { id, number: 0, label: "", form, drugIds: [], choices: NO_CHOICES, burns: NO_BURNS };
+}
 
-/** Нэмж, идэвхтэй болгоно. 6 хүрсэн бол null. */
-export const addPatient = (state: PatientsState, patient: StoredPatient): PatientsState | null =>
-  state.patients.length >= MAX_PATIENTS
-    ? null
-    : { patients: [...state.patients, patient], activeId: patient.id };
+/** Эмээ эхэлж сонгоход үүсдэг, жин, нас, шошго нь хараахан бөглөгдөөгүй өвчтөн. */
+export const isDraft = (patient: StoredPatient): boolean => patient.label === "" && isEmptyForm(patient.form);
 
-export type PatientChange = Partial<Omit<StoredPatient, "id">>;
+/** Идэвхтэй БА бөглөгдсөн өвчтөн — жингүй ноорогийг «одоогийн өвчтөн» гэж харуулахгүй. */
+export const filledActiveOf = (state: PatientsState): StoredPatient | undefined => {
+  const active = activeOf(state);
+  return active && !isDraft(active) ? active : undefined;
+};
+
+export const isFull = (state: PatientsState): boolean => state.patients.length >= MAX_PATIENTS;
+
+/** Нэмж, дугаар олгож, идэвхтэй болгоно. 6 хүрсэн бол null — ХЭЗЭЭ Ч өөр өвчтөнийг дарахгүй. */
+export const addPatient = (state: PatientsState, patient: StoredPatient): PatientsState | null => {
+  if (isFull(state)) return null;
+  const number = state.lastNumber + 1;
+  return { patients: [...state.patients, { ...patient, number }], activeId: patient.id, lastNumber: number };
+};
+
+export type PatientChange = Partial<Omit<StoredPatient, "id" | "number">>;
 
 export const updatePatient = (
   state: PatientsState,
@@ -124,7 +159,8 @@ export const removePatient = (state: PatientsState, id: string): PatientsState =
   const index = state.patients.findIndex((patient) => patient.id === id);
   const patients = state.patients.filter((patient) => patient.id !== id);
   const neighbour = idAt(patients, Math.min(index, patients.length - 1));
-  return { patients, activeId: state.activeId === id ? neighbour : state.activeId };
+  if (patients.length === 0) return NO_PATIENTS;
+  return { ...state, patients, activeId: state.activeId === id ? neighbour : state.activeId };
 };
 
 export const setActive = (state: PatientsState, id: string): PatientsState =>
@@ -145,5 +181,11 @@ export const changeActive = (
 };
 
 /** Шошго хоосон бол дугаараар: «Өвчтөн 2». */
-export const labelOf = (patient: StoredPatient, index: number): string =>
-  patient.label || `Өвчтөн ${index + 1}`;
+export const labelOf = (patient: StoredPatient): string => patient.label || `Өвчтөн ${patient.number}`;
+
+/**
+ * Жин тооцоололд ордог хэлбэрээрээ, ҮРГЭЛЖ кг: «3.2 кг». Граммаар оруулсан
+ * 3200-г «3200 кг» гэж харуулдаг байв (2026-12-18).
+ */
+export const weightTextOf = (patient: StoredPatient): string =>
+  hasWeight(patient.form) ? `${weightKgOf(patient.form)} кг` : "жин оруулаагүй";

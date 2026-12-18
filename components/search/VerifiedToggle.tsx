@@ -9,7 +9,7 @@ interface Props {
   readonly onToggle: () => void;
 }
 
-/** Зөвхөн эх сурвалж баталгаажсан эмийг харуулах шүүлтүүр. */
+/** Зөвхөн эх сурвалжтай эмийг харуулах шүүлтүүр. «Баталгаажсан» гэвэл эмч хянасан гэж ойлгогдоно. */
 export default function VerifiedToggle({ active, count, onToggle }: Props) {
   return (
     <Button
@@ -18,10 +18,10 @@ export default function VerifiedToggle({ active, count, onToggle }: Props) {
       variant={active ? "default" : "secondary"}
       aria-pressed={active}
       onClick={onToggle}
-      title="Эх сурвалж баталгаажсан эм"
+      title="Дор хаяж нэг эх сурвалжтай эм"
     >
       <ShieldCheck />
-      Баталгаажсан · {count}
+      Эх сурвалжтай · {count}
     </Button>
   );
 }

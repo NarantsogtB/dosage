@@ -33,11 +33,11 @@ export default function DeskPage({ calc, drug, children }: Props) {
         <SharedNotice notice={calc.share.notice} onDismiss={calc.share.dismiss} />
       </div>
       <DeskShell
-        left={<PatientColumn actions={actions} drugs={calc.drugs} results={calc.results} />}
+        left={<PatientColumn actions={actions} drugs={calc.drugs} results={calc.results} formulations={calc.choices.formulations} showDrugs={drug !== undefined} />}
         main={drug ? <DetailMain drug={drug} calc={calc} /> : <DashboardMain calc={calc} />}
         aside={drug ? <DetailAside drug={drug} result={calc.results.get(drug.id)} /> : <DashboardAside />}
       />
-      <PrintTemplate drugs={calc.drugs} results={calc.results} patient={calc.patient} />
+      <PrintTemplate drugs={calc.shown} results={calc.results} patient={calc.patient} />
       <div className="mx-auto w-full max-w-[1152px] space-y-4 px-4 pb-6 xl:px-0">
         {children}
         <AppFooter />

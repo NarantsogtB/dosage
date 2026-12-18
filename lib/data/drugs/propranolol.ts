@@ -26,7 +26,8 @@ export const propranolol: Drug = {
       id: "propranolol-general",
       indication: "general",
       route: "oral",
-      ageMinMonths: 0,
+      // 2026-12-18: 0 → 1. Нярайд эх сурвалжгүй.
+      ageMinMonths: 1,
       basis: {
         kind: "per_kg_per_day",
         minMgPerKg: 0.5,
@@ -77,11 +78,11 @@ export const propranolol: Drug = {
   warnings: [
     {
       level: "warn",
-      messageMn: "Астма, бронхоспазм, хэрэгжилттэй хориглоно."
+      messageMn: "Астма, бронхоспазмтай бол хориглоно."
     },
     {
       level: "warn",
-      messageMn: "Гэнэтийн зогсоохыг хориглоно — зүрхний тахикарди нэмэгдэх аюул."
+      messageMn: "Гэнэт зогсоохгүй — тахикарди дахих эрсдэлтэй. Тунг аажмаар бууруулна."
     },
     {
       level: "warn",

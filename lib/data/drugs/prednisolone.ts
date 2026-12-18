@@ -24,7 +24,8 @@ export const prednisolone: Drug = {
         labelMn: "Цочмог астма"
       },
       route: "oral",
-      ageMinMonths: 12,
+      // 2026-12-18: 12 → 60 (эмч зөвшөөрсөн). Starship ≥5 нас, RCH ≥6 нас.
+      ageMinMonths: 60,
       basis: {
         kind: "per_kg_per_dose",
         minMgPerKg: 1,
@@ -55,14 +56,15 @@ export const prednisolone: Drug = {
         }
       ],
       evidenceLevel: "C_international",
-      conflictNote: "⚠️ ДЭЭД ХЯЗГААР ЗӨРЖ БАЙНА: RCH 50 мг, Starship 40 мг. Илүү болгоомжтой 40 мг-ыг сонгов — 40 кг-аас хүнд хүүхдэд л ялгаа гарна. Мөн насны заалт зөрүүтэй: RCH ≥6 нас, Starship ≥5 нас. Хүүхдийн эмчийн шийдвэр хүлээж байна."
+      conflictNote: "Дээд хязгаар: RCH 50 мг, Starship 40 мг — болгоомжтой 40 мг-ыг сонгов. Доод нас 5: Starship ≥5 нас, RCH ≥6 нас (эмчийн шийдвэр 2026-12-18)."
     },
     {
       id: "prednisolone-general",
       isDefault: true,
       indication: "general",
       route: "oral",
-      ageMinMonths: 0,
+      // 2026-12-18: 0 → 1. WHO Formulary «Infant or Child»; нярайд эх сурвалжгүй.
+      ageMinMonths: 1,
       basis: {
         kind: "per_kg_per_dose",
         minMgPerKg: 1,
@@ -94,7 +96,7 @@ export const prednisolone: Drug = {
         }
       ],
       evidenceLevel: "C_international",
-      conflictNote: "⚠️ Эх сурвалжгүй. Астмын заалт сонговол баталгаажсан дүрэм үйлчилнэ."
+      conflictNote: "WHO Formulary 2010 1–2 мг/кг, дээд 60 мг; MSF 0.5–2 мг/кг, дээд 80 мг. Доод муж ба болгоомжтой 60 мг-ыг сонгов."
     }
   ],
   formulations: [
