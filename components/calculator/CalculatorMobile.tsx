@@ -5,6 +5,7 @@ import Disclaimer from "@/components/Disclaimer";
 import PatientHome from "@/components/home/PatientHome";
 import PrintTemplate from "@/components/print/PrintTemplate";
 import ActionBar from "./ActionBar";
+import AddToPatientButton from "./AddToPatientButton";
 import AppFooter from "./AppFooter";
 import ResultsColumn from "./ResultsColumn";
 import SharedNotice from "./SharedNotice";
@@ -21,15 +22,16 @@ interface Props {
  * (бүтэн дэлгэцийн хайлт `search/SearchOverlay`). Desktop-д `desk/DeskPage`.
  */
 export default function CalculatorMobile({ calc, intro, children }: Props) {
-  const { drugs, results, patient, ready, share } = calc;
+  const { drugs, shown, results, patient, ready, share } = calc;
   return (
     <main className="mx-auto w-full max-w-4xl space-y-4 px-4 py-6 sm:px-6">
       <SharedNotice notice={share.notice} onDismiss={share.dismiss} />
       <PatientHome drugs={drugs} results={results} ready={ready} />
       {intro}
+      {intro ? <AddToPatientButton onAdd={calc.onAddViewed} className="w-full" /> : null}
       <div className="print:hidden">
         <ResultsColumn
-          drugs={drugs}
+          drugs={shown}
           results={results}
           patient={patient}
           status={calc.status}
@@ -41,8 +43,8 @@ export default function CalculatorMobile({ calc, intro, children }: Props) {
       </div>
       {/* Үр дүнгийн ДООР: утсанд эхний дэлгэц тунгаар эхэлнэ. Текст нь өөрчлөгдөөгүй. */}
       <Disclaimer />
-      <ActionBar drugs={drugs} results={results} patient={patient} shareFragment={share.fragment} />
-      <PrintTemplate drugs={drugs} results={results} patient={patient} />
+      <ActionBar drugs={shown} results={results} patient={patient} shareFragment={share.fragment} />
+      <PrintTemplate drugs={shown} results={results} patient={patient} />
       {children}
       <AppFooter />
     </main>

@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { List, Plus, Search } from "lucide-react";
 import { DRUG_BY_ID } from "@/lib/data/drugs";
@@ -11,7 +12,7 @@ import { Kbd } from "@/components/ui/kbd";
 import FavoriteDrugs from "@/components/drugs/FavoriteDrugs";
 import HistoryRow from "@/components/history/HistoryRow";
 import { useHistory } from "@/components/history/history-store";
-import { reopenEntry } from "@/components/history/reopen-entry";
+import ReopenDialog from "@/components/history/ReopenDialog";
 import { openSearch } from "@/components/search/search-open";
 import ResultsColumn from "@/components/calculator/ResultsColumn";
 import type { useCalculatorState } from "@/components/calculator/use-calculator-state";
@@ -31,15 +32,14 @@ const SearchBar = () => (
   </button>
 );
 
-/** «Сүүлийн тооцоо» = түүхийн сүүлийн мөрүүд (9e). Мөр дарахад өвчтөн + эмийг сэргээж дэлгэрэнгүй рүү. */
+/** «Сүүлийн тооцоо» = түүхийн сүүлийн мөрүүд (9e). Мөр дарахад эмч сонгоно: эмийг одоогийн өвчтөнд, эсвэл хуучин өвчтөнийг (`ReopenDialog`). */
 const RecentCalcs = () => {
   const router = useRouter();
   const entries = useHistory().slice(0, RECENT_COUNT);
-  const open = (entry: HistoryEntry) => {
+  const [asked, setAsked] = useState<HistoryEntry | null>(null);
+  const goTo = (entry: HistoryEntry) => {
     const drug = DRUG_BY_ID.get(entry.drugId);
-    if (!drug) return;
-    reopenEntry(entry);
-    router.push(drugPath(drug));
+    if (drug) router.push(drugPath(drug));
   };
   return (
     <section aria-labelledby="recent-calcs" className="bg-card space-y-3 rounded-2xl p-4">
@@ -55,10 +55,11 @@ const RecentCalcs = () => {
       ) : (
         <ul className="space-y-2">
           {entries.map((entry) => (
-            <HistoryRow key={entry.id} entry={entry} drug={DRUG_BY_ID.get(entry.drugId)} onOpen={open} />
+            <HistoryRow key={entry.id} entry={entry} drug={DRUG_BY_ID.get(entry.drugId)} onOpen={setAsked} />
           ))}
         </ul>
       )}
+      <ReopenDialog entry={asked} onClose={() => setAsked(null)} onOpened={goTo} />
     </section>
   );
 };

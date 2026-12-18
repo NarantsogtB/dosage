@@ -47,7 +47,7 @@ describe("parsePatients", () => {
     });
     const state = parsePatients(raw, null);
     expect(state.activeId).toBe("a");
-    expect(state.patients).toEqual([{ id: "a", label: "x".repeat(24), form: EMPTY_FORM, drugIds: ["p"] }]);
+    expect(state.patients).toEqual([{ id: "a", label: "x".repeat(24), form: EMPTY_FORM, drugIds: ["p"], number: 2, choices: {}, burns: { regions: {}, height: "", elapsed: "" } }]);
   });
 });
 

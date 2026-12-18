@@ -99,9 +99,9 @@ export default function PatientHero({ state, onAdd, ...menu }: Props) {
         <Empty onAdd={onAdd} />
       ) : (
         <div ref={ref} onScroll={onScroll} className="flex snap-x snap-mandatory overflow-x-auto [scrollbar-width:none]">
-          {state.patients.map((patient, index) => (
+          {state.patients.map((patient) => (
             <div key={patient.id} className="flex min-w-full snap-center flex-col items-center gap-1">
-              <PatientMenu state={state} patient={patient} index={index} {...menu} />
+              <PatientMenu state={state} patient={patient} {...menu} />
               <Weight patient={patient} />
             </div>
           ))}

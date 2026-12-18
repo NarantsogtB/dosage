@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 import { Ruler } from "lucide-react";
 import type { AgeBand } from "@/lib/domain/body-region";
 import type { Patient } from "@/lib/domain/patient";
@@ -46,12 +46,11 @@ const withHeight = (patient: Patient | null, height: string): Patient | null =>
 
 const bandOf = (ready: boolean, patient: Patient | null): AgeBand | null => (ready && patient ? ageBandOf(patient) : null);
 
-/** Түлэгдэлтийн дэлгэцийн төлөв: идэвхтэй өвчтөн + өндөр (зөвхөн энд) + бүс. */
+/** Түлэгдэлтийн дэлгэцийн төлөв: идэвхтэй өвчтөн + түүний бүс, өндөр, ослын цаг. */
 const useBurns = () => {
   const tool = useToolPatient();
-  const [height, setHeight] = useState("");
-  const [elapsed, setElapsed] = useState("");
   const regions = useBurnSelections();
+  const { height, setHeight, elapsed, setElapsed } = regions;
   const patient = useMemo(() => withHeight(tool.patient, height), [tool.patient, height]);
   const band = bandOf(tool.ready, patient);
   const tbsa = band ? totalBsaPercent(regions.selections, band) : 0;

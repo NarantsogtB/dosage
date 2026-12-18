@@ -1,11 +1,12 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef } from "react";
+import { useCallback, useMemo } from "react";
 import type { Drug } from "@/lib/domain/drug";
 import { DRUG_BY_ID } from "@/lib/data/drugs";
 import { track } from "@/lib/analytics/track";
 import { rememberDrug } from "@/components/recent/recent-store";
 import { changeActivePatient, newPatientId, snapshotState, updatePatients, usePatients } from "./patient-store";
+import { chooseForActive } from "./use-choices";
 import { activeOf, changeActive, type PatientsState } from "./patients";
 
 const isDrug = (drug?: Drug): drug is Drug => drug !== undefined;
@@ -33,24 +34,12 @@ const withDrugs = (state: PatientsState, ids: readonly string[]): PatientsState 
 
 /**
  * Идэвхтэй өвчтөнд эм нэмнэ (хайлт, «Миний эмүүд»). Эмч өөрөө нэмсэн тул
- * analytics + «сүүлд хэрэглэсэн». Аль хэдийн байвал юу ч хийхгүй.
+ * analytics + «сүүлд хэрэглэсэн». Өвчнөөр хайж олсон бол тэр заалтыг хамт сонгоно.
  */
-export const addDrugToActive = (id: string): void => {
+export const addDrugToActive = (id: string, indication?: string): void => {
   if (!drugIdsOf(snapshotState()).includes(id)) onAdded(id);
   updatePatients((state) => withDrugs(state, [id]));
-};
-
-/**
- * Урьдчилсан эмийг идэвхтэй өвчтөнд НЭГ удаа нэмнэ. Hydration-ы үеэр
- * render-ийн утга хоосон байж болох тул store-ийн сүүлийн төлвөөс нэмнэ.
- */
-const usePreselect = (initialIds: readonly string[]) => {
-  const done = useRef(false);
-  useEffect(() => {
-    if (done.current || initialIds.length === 0) return;
-    done.current = true;
-    updatePatients((state) => withDrugs(state, initialIds));
-  }, [initialIds]);
+  if (indication) chooseForActive(id, { indication });
 };
 
 const toggleId = (ids: readonly string[], id: string): readonly string[] =>
@@ -68,15 +57,13 @@ const toggleId = (ids: readonly string[], id: string): readonly string[] =>
  * нь ЗӨВ үйлдэл бүрийг удаашруулдаг, буцаах нь зөвхөн БУРУУ
  * үйлдлийг засдаг. Буцаах toast нь `use-undoable-removal.ts`-д.
  *
- * `initialIds` — эмийн хуудас (`/dose/[slug]`) тухайн эмийг урьдчилан
- * сонгоно. Урьдчилсан сонголт `drug_selected` event үүсгэхгүй,
- * «сүүлд хэрэглэсэн»-д ч нэмэгдэхгүй.
+ * Эмийн хуудсыг (`/dose/[slug]`) ҮЗЭХ нь энд юу ч нэмэхгүй — тэр эм
+ * `useCalculatorState`-ийн `shown`-д л орно, «Өвчтөнд нэмэх» дарахад нэмэгдэнэ.
  *
  * Шат 9b: жагсаалт ИДЭВХТЭЙ өвчтөнийх (store), өвчтөн солиход солигдоно.
  */
-export const useSelectedDrugs = (initialIds: readonly string[] = NONE) => {
+export const useSelectedDrugs = () => {
   const selectedIds = drugIdsOf(usePatients());
-  usePreselect(initialIds);
 
   const toggle = useCallback(
     (id: string) => {

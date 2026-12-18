@@ -11,7 +11,7 @@ import { useTrackSettled } from "@/components/analytics/use-track-settled";
 import CategoryPill from "@/components/search/CategoryPill";
 import HistoryRow from "./HistoryRow";
 import { useHistory } from "./history-store";
-import { reopenEntry } from "./reopen-entry";
+import ReopenDialog from "./ReopenDialog";
 
 const OPENED: readonly AnalyticsEvent[] = [{ name: "history_opened" }];
 
@@ -46,14 +46,10 @@ export default function HistoryPage() {
   const entries = useHistory();
   const [query, setQuery] = useState("");
   const [patientKey, setPatientKey] = useState<string>();
+  const [asked, setAsked] = useState<HistoryEntry | null>(null);
   const [now] = useState(() => Date.now());
   const groups = useMemo(() => groupByDay(filterEntries(entries, { query, patientKey }), now), [entries, query, patientKey, now]);
   useTrackSettled(OPENED, 0);
-
-  const open = (entry: HistoryEntry) => {
-    reopenEntry(entry);
-    router.push("/dose");
-  };
 
   return (
     <main className="mx-auto w-full max-w-2xl space-y-5 px-4 py-6 sm:px-6">
@@ -66,9 +62,10 @@ export default function HistoryPage() {
         <>
           <Chips entries={entries} selected={patientKey} onSelect={setPatientKey} />
           <Input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Түүхээс хайх" aria-label="Түүхээс хайх" />
-          <Groups groups={groups} onOpen={open} />
+          <Groups groups={groups} onOpen={setAsked} />
         </>
       )}
+      <ReopenDialog entry={asked} onClose={() => setAsked(null)} onOpened={() => router.push("/dose")} />
       <p className="text-muted-foreground bg-card flex items-start gap-2 rounded-2xl p-3 text-xs">
         <ShieldCheck aria-hidden className="mt-0.5 size-4 shrink-0" />
         Зөвхөн энэ төхөөрөмж дээр, 30 хоног. Дахин нээхэд одоогийн эмийн өгөгдлөөр шинээр тооцоолно.

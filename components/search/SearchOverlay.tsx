@@ -51,9 +51,9 @@ const useRoutedPick = (mode: SearchMode, onClose: () => void) => {
   const router = useRouter();
   const desktop = useIsDesktop();
   const onDose = isActive(usePathname(), "/dose");
-  return (id: string) => {
+  return (id: string, indication?: string) => {
     if (mode === "favorite") return toggleFavoriteDrug(id);
-    addDrugToActive(id);
+    addDrugToActive(id, indication);
     onClose();
     const to = destinationOf(desktop, onDose, id);
     if (to) router.push(to);

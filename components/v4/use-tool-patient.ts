@@ -12,11 +12,10 @@ import { usePatientActions } from "@/components/home/use-patient-actions";
 export const useToolPatient = () => {
   const actions = usePatientActions();
   const active = activeOf(actions.state);
-  const index = actions.state.patients.findIndex((item) => item.id === actions.state.activeId);
   const form = active?.form;
   const patient = useMemo(() => (form ? toPatient(form) : null), [form]);
   const ready = form ? isReady(form) : false;
-  return { actions, active, index, patient, ready };
+  return { actions, active, patient, ready };
 };
 
 export type ToolPatient = ReturnType<typeof useToolPatient>;
