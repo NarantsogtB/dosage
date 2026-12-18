@@ -82,7 +82,7 @@ const DrugRow = ({ drug, result, href, compact }: RowProps) => {
 
 const List = ({ drugs, results, hrefOf, compact }: Required<Props>) =>
   drugs.length === 0 ? (
-    <p className="text-muted-foreground text-sm">Эм сонгоогүй байна. «+» дарж хайж нэмнэ үү.</p>
+    <p className="text-muted-foreground text-sm">Эм нэмээгүй байна.</p>
   ) : (
     <ul className={compact ? "divide-border/60 divide-y" : "space-y-2"}>
       {drugs.map((drug) => (
@@ -99,8 +99,8 @@ export default function PatientDrugs(props: Props) {
         <h2 id="patient-drugs" className="text-xl font-bold">
           Энэ өвчтөнд
         </h2>
-        <Button type="button" variant="secondary" size="icon" aria-label="Эм нэмэх" onClick={requestSearchFocus}>
-          <Plus aria-hidden />
+        <Button type="button" variant="secondary" size="sm" className="rounded-full" onClick={requestSearchFocus}>
+          <Plus aria-hidden /> Эм нэмэх
         </Button>
       </div>
       <List drugs={props.drugs} results={props.results} hrefOf={props.hrefOf ?? anchorOf} compact={props.compact ?? false} />

@@ -8,6 +8,7 @@ import ActionBar from "./ActionBar";
 import AddToPatientButton from "./AddToPatientButton";
 import AppFooter from "./AppFooter";
 import ResultsColumn from "./ResultsColumn";
+import RecentDrugRows from "@/components/recent/RecentDrugRows";
 import SharedNotice from "./SharedNotice";
 import type { useCalculatorState } from "./use-calculator-state";
 
@@ -16,6 +17,16 @@ interface Props {
   readonly intro?: ReactNode;
   readonly children?: ReactNode;
 }
+
+type Calc = Props["calc"];
+
+/** Эмийн хуудсанд л: үзэж буй эмийг өвчтөнд нэмэх. */
+const AddViewed = ({ calc, show }: { readonly calc: Calc; readonly show: boolean }) =>
+  show ? <AddToPatientButton onAdd={calc.onAddViewed} className="w-full" /> : null;
+
+/** Нүүрэнд л: сүүлд хэрэглэсэн эм, одоогийн өвчтөний тунтай. */
+const Recent = ({ calc, show }: { readonly calc: Calc; readonly show: boolean }) =>
+  show ? <RecentDrugRows patient={calc.ready ? calc.patient : null} selectedIds={calc.selectedIds} /> : null;
 
 /**
  * Mobile (<1024) тооцоолуурын хуудас: өвчтөний hero → үр дүнгийн картууд → анхааруулга
@@ -28,7 +39,7 @@ export default function CalculatorMobile({ calc, intro, children }: Props) {
       <SharedNotice notice={share.notice} onDismiss={share.dismiss} />
       <PatientHome drugs={drugs} results={results} ready={ready} />
       {intro}
-      {intro ? <AddToPatientButton onAdd={calc.onAddViewed} className="w-full" /> : null}
+      <AddViewed calc={calc} show={Boolean(intro)} />
       <div className="print:hidden">
         <ResultsColumn
           drugs={shown}
@@ -41,6 +52,7 @@ export default function CalculatorMobile({ calc, intro, children }: Props) {
           onRemove={calc.onRemove}
         />
       </div>
+      <Recent calc={calc} show={!intro} />
       {/* Үр дүнгийн ДООР: утсанд эхний дэлгэц тунгаар эхэлнэ. Текст нь өөрчлөгдөөгүй. */}
       <Disclaimer />
       <ActionBar drugs={shown} results={results} patient={patient} shareFragment={share.fragment} />

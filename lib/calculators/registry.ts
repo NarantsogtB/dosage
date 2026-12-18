@@ -19,6 +19,8 @@ export interface CalculatorEntry {
   /** Доод навигацид багтах богино нэр. */
   readonly shortMn: string;
   readonly group: CalculatorGroup;
+  /** Идэвхтэй өвчтөний жин, насаас уншдаг эсэх. Үгүй бол өөрийн оролттой (БЖИ г.м.). */
+  readonly usesPatient: boolean;
   /** Sitemap-ийн эрэмбэ. */
   readonly priority: number;
 }
@@ -30,6 +32,7 @@ export const CALCULATOR_REGISTRY = [
     labelMn: "Эмийн тун",
     shortMn: "Эмийн тун",
     group: "dose",
+    usesPatient: true,
     priority: 0.9,
   },
   {
@@ -38,6 +41,7 @@ export const CALCULATOR_REGISTRY = [
     labelMn: "Түлэгдэлт",
     shortMn: "Түлэгдэлт",
     group: "fluids",
+    usesPatient: true,
     priority: 0.9,
   },
   {
@@ -46,6 +50,7 @@ export const CALCULATOR_REGISTRY = [
     labelMn: "Шингэн",
     shortMn: "Шингэн",
     group: "fluids",
+    usesPatient: true,
     priority: 0.9,
   },
   {
@@ -54,6 +59,7 @@ export const CALCULATOR_REGISTRY = [
     labelMn: "Яаралтай тусламж",
     shortMn: "Яаралтай",
     group: "emergency",
+    usesPatient: true,
     priority: 0.8,
   },
   {
@@ -62,6 +68,7 @@ export const CALCULATOR_REGISTRY = [
     labelMn: "Биеийн жингийн индекс",
     shortMn: "БЖИ",
     group: "scores",
+    usesPatient: false,
     priority: 0.8,
   },
   {
@@ -70,6 +77,7 @@ export const CALCULATOR_REGISTRY = [
     labelMn: "Жирэмсний хугацаа",
     shortMn: "Жирэмсэн",
     group: "scores",
+    usesPatient: false,
     priority: 0.8,
   },
   {
@@ -78,6 +86,7 @@ export const CALCULATOR_REGISTRY = [
     labelMn: "Эмнэлзүйн заавар",
     shortMn: "Заавар",
     group: "reference",
+    usesPatient: false,
     priority: 0.8,
   },
 ] as const satisfies readonly CalculatorEntry[];
