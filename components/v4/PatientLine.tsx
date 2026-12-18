@@ -10,13 +10,12 @@ interface Props {
 
 /** «Ор 5 · 20 кг · 5 нас ⌄» — 15 Medium muted; дарвал өвчтөн солих/засах (Figma hero). */
 export default function PatientLine({ tool, extra }: Props) {
-  const { actions, active, index } = tool;
+  const { actions, active } = tool;
   if (!active) return <p className="text-muted-foreground text-[15px]/[19px] font-medium">Өвчтөн сонгоогүй</p>;
   return (
     <PatientMenu
       state={actions.state}
       patient={active}
-      index={index}
       onEdit={actions.onEdit}
       onRemove={actions.onRemove}
       withWeight

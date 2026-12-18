@@ -9,9 +9,9 @@ import type { SearchMode } from "./search-open";
 
 const hasAnyAge = (patient: StoredPatient): boolean => patient.form.years !== "" || patient.form.months !== "";
 
-const PatientText = ({ patient, index }: { readonly patient: StoredPatient; readonly index: number }) => (
+const PatientText = ({ patient }: { readonly patient: StoredPatient }) => (
   <>
-    {labelOf(patient, index)}
+    {labelOf(patient)}
     {hasWeight(patient.form) ? <> · <span className="num">{toPatient(patient.form).weightKg}</span> кг</> : null}
     {hasAnyAge(patient) ? <> · <AgeDisplay ageMonths={toPatient(patient.form).ageMonths} /></> : null}
     {" "}— тун шууд гарна
@@ -27,11 +27,10 @@ const PLAIN: Record<SearchMode, string> = {
 export default function ContextLine({ mode }: { readonly mode: SearchMode }) {
   const state = usePatients();
   const patient = activeOf(state);
-  const index = state.patients.findIndex((item) => item.id === state.activeId);
   return (
     <p className="text-muted-foreground flex items-center gap-2 px-4 pb-3 text-sm">
       <User aria-hidden className="size-4 shrink-0" />
-      <span>{mode === "pick" && patient ? <PatientText patient={patient} index={index} /> : PLAIN[mode]}</span>
+      <span>{mode === "pick" && patient ? <PatientText patient={patient} /> : PLAIN[mode]}</span>
     </p>
   );
 }

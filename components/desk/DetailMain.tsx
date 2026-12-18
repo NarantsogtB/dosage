@@ -8,6 +8,7 @@ import { prescriptionText } from "@/lib/format/format-prescription";
 import { Button } from "@/components/ui/button";
 import DosageCard from "@/components/dosage/DosageCard";
 import { blockerFor } from "@/components/calculator/blocker";
+import AddToPatientButton from "@/components/calculator/AddToPatientButton";
 import ReadinessChecklist from "@/components/calculator/ReadinessChecklist";
 import type { useCalculatorState } from "@/components/calculator/use-calculator-state";
 import CopyButton from "@/components/summary/CopyButton";
@@ -63,6 +64,7 @@ export default function DetailMain({ drug, calc }: { readonly drug: Drug; readon
     <div className="space-y-4">
       <h1 className="sr-only">{drug.innMn} ({drug.inn}) — тун тооцоолох</h1>
       <Breadcrumb drug={drug} />
+      <AddToPatientButton onAdd={calc.onAddViewed} className="w-full" />
       {blocker ? <ReadinessChecklist status={calc.status} blocker={blocker} /> : <DetailCard drug={drug} calc={calc} />}
     </div>
   );

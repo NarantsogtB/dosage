@@ -7,7 +7,7 @@ import { drugPath } from "@/lib/drug-page/drug-page-meta";
 import { Button } from "@/components/ui/button";
 import { hasWeight, toPatient } from "@/components/calculator/patient-form";
 import { updatePatients } from "@/components/calculator/patient-store";
-import { MAX_PATIENTS, activeOf, labelOf, setActive, type PatientsState, type StoredPatient } from "@/components/calculator/patients";
+import { MAX_PATIENTS, activeOf, labelOf, setActive, weightTextOf, type PatientsState, type StoredPatient } from "@/components/calculator/patients";
 import PatientDrugs from "@/components/home/PatientDrugs";
 import PatientMenu from "@/components/home/PatientMenu";
 import PatientSheet from "@/components/home/PatientSheet";
@@ -40,7 +40,6 @@ const Weight = ({ patient }: { readonly patient: StoredPatient }) => (
 const PatientCard = ({ actions }: { readonly actions: Actions }) => {
   const { state } = actions;
   const active = activeOf(state);
-  const index = state.patients.findIndex((patient) => patient.id === state.activeId);
   return (
     <section data-tour="patient" aria-label="Одоогийн өвчтөн" className="bg-card space-y-3 rounded-2xl p-4">
       <div className="flex items-center justify-between">
@@ -49,7 +48,7 @@ const PatientCard = ({ actions }: { readonly actions: Actions }) => {
       </div>
       {active ? (
         <>
-          <PatientMenu state={state} patient={active} index={index} onEdit={actions.onEdit} onRemove={actions.onRemove} className="-ml-3 h-auto px-3 py-1 text-base font-semibold" />
+          <PatientMenu state={state} patient={active} onEdit={actions.onEdit} onRemove={actions.onRemove} className="-ml-3 h-auto px-3 py-1 text-base font-semibold" />
           <Weight patient={active} />
         </>
       ) : (
@@ -70,9 +69,7 @@ const AVATAR = {
   off: "bg-muted text-muted-foreground",
 } as const;
 
-const weightText = (patient: StoredPatient): string => `${patient.form.weight || "—"} кг`;
-
-const PatientRow = ({ patient, index, active }: { readonly patient: StoredPatient; readonly index: number; readonly active: boolean }) => (
+const PatientRow = ({ patient, active }: { readonly patient: StoredPatient; readonly active: boolean }) => (
   <li>
     <button
       type="button"
@@ -84,8 +81,8 @@ const PatientRow = ({ patient, index, active }: { readonly patient: StoredPatien
         <User aria-hidden className="size-4" />
       </span>
       <span className="min-w-0">
-        <span className="block truncate text-sm font-semibold">{labelOf(patient, index)}</span>
-        <span className="num text-muted-foreground block text-xs">{weightText(patient)}</span>
+        <span className="block truncate text-sm font-semibold">{labelOf(patient)}</span>
+        <span className="num text-muted-foreground block text-xs">{weightTextOf(patient)}</span>
       </span>
     </button>
   </li>
@@ -99,8 +96,8 @@ const PatientList = ({ actions }: { readonly actions: Actions }) =>
         <AddButton state={actions.state} onAdd={actions.onAdd} />
       </div>
       <ul className="space-y-2">
-        {actions.state.patients.map((patient, index) => (
-          <PatientRow key={patient.id} patient={patient} index={index} active={patient.id === actions.state.activeId} />
+        {actions.state.patients.map((patient) => (
+          <PatientRow key={patient.id} patient={patient} active={patient.id === actions.state.activeId} />
         ))}
       </ul>
     </section>

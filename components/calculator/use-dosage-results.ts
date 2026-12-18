@@ -4,7 +4,7 @@ import { useMemo } from "react";
 import type { CalculationResult } from "@/lib/domain/calculation-result";
 import type { Drug } from "@/lib/domain/drug";
 import type { Patient } from "@/lib/domain/patient";
-import type { IndicationMap } from "./use-indications";
+import type { IndicationMap } from "./use-choices";
 import { calculateDosage } from "@/lib/engine";
 
 export interface ResultsInput {
