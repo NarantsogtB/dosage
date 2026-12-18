@@ -31,10 +31,9 @@ interface Props {
  * `cmdk`-ийн `CommandItem` тул хайлтын талбараас салалгүй ↑ ↓ Enter-ээр
  * ажиллана. Өнгөний хоёр сувгийн тухай `drug-row-style.ts`-ыг үз.
  *
- * Тайлбар мөр нь кирилл нэрийн оронд ЗААЛТ + мг/кг (`drugRowSummary`)
- * харуулна — Figma-гийн "Item" дүрмээр эмч мөр бүрээс шууд хэрэгтэй
- * мэдээллээ (аль өвчинд, ямар тунгаар) 3 секундэд олно. Кирилл нэр нь
- * хайлтын түлхүүр үг хэвээр (`keywords`), зөвхөн харагдахаа больсон.
+ * Кирилл нэр эхэнд, латин нь бүдэг (2026-12-18): бусад бүх дэлгэц кириллээр
+ * нэрлэдэг тул жагсаалт л латинаар байсан нь нэг эмийг хоёр мэт харуулдаг байв.
+ * Тайлбар мөр нь ЗААЛТ + мг/кг (`drugRowSummary`).
  *
  * Өвчнөөр хайж олдсон бол тайлбарт ТААРСАН заалтыг харуулна (Шат 4).
  */
@@ -52,7 +51,9 @@ export default function DrugListItem({ drug, selected, matched, onToggle }: Prop
         <DrugRowIcon selected={selected} />
       </ItemMedia>
       <ItemContent className="min-w-0 gap-0">
-        <ItemTitle className={rowTitleClass(selected)}>{drug.inn}</ItemTitle>
+        <ItemTitle className={rowTitleClass(selected)}>
+          {drug.innMn} <span className="text-muted-foreground truncate text-[13px] font-normal">{drug.inn}</span>
+        </ItemTitle>
         <ItemDescription className="block truncate text-[13px] leading-5">
           {summary}
         </ItemDescription>

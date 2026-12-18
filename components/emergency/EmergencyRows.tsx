@@ -6,6 +6,7 @@ import { doseParts } from "@/lib/format/dose-parts";
 import { formatAmount } from "@/lib/format/format-amount";
 import { reconstitutionText } from "@/lib/format/reconstitution";
 import EvidenceChip from "@/components/v4/EvidenceChip";
+import { cn } from "@/lib/utils";
 
 const ROW = "flex items-center gap-3 border-b py-3.5 last:border-b-0";
 
@@ -17,9 +18,10 @@ const Value = ({ value, unit }: { readonly value: string; readonly unit: string 
   </p>
 );
 
-const Preparation = ({ amount }: { readonly amount: FormulationAmount }) => {
-  const text = reconstitutionText(amount);
-  return text ? <p className="text-foreground max-w-44 text-[11px]/[14px]">{text}</p> : null;
+/** Шингэлэлт, бэлтгэл — мөрийн бүтэн өргөнөөр: баруун баганад шахвал «9 / мл» гэж тасардаг. */
+const Preparation = ({ amount }: { readonly amount?: FormulationAmount }) => {
+  const text = amount && reconstitutionText(amount);
+  return text ? <p className="bg-muted w-full rounded-xl px-3 py-2 text-[13px]/[17px] font-medium">{text}</p> : null;
 };
 
 const Amount = ({ row }: { readonly row: EmergencyDrugRow }) =>
@@ -27,23 +29,23 @@ const Amount = ({ row }: { readonly row: EmergencyDrugRow }) =>
     <>
       <p className="num text-primary text-base/5 font-bold">{formatAmount(row.amount)}</p>
       <p className="text-muted-foreground text-[11px]/[14px]">{row.amount.formulation.labelMn}</p>
-      <Preparation amount={row.amount} />
     </>
   ) : null;
 
 const DrugRow = ({ row }: { readonly row: EmergencyDrugRow }) => {
   const dose = doseParts(row.outcome.perDose, row.outcome.doseUnit);
   return (
-    <li className={ROW}>
-      <div className="flex min-w-0 flex-1 flex-col gap-[3px]">
-        <p className="flex items-center gap-1.5 text-base/5 font-semibold">{row.drug.inn} <EvidenceChip drug={row.drug} /></p>
-        <p className="text-muted-foreground text-xs/[15px]">{row.indicationMn} · {ROUTE_LABELS[row.outcome.rule.route]}</p>
+    <li className={cn(ROW, "flex-wrap")}>
+      <div className="flex min-w-0 flex-1 basis-0 flex-col gap-[3px]">
+        <p className="flex items-center gap-1.5 text-base/5 font-semibold">{row.drug.innMn} <EvidenceChip drug={row.drug} /></p>
+        <p className="text-muted-foreground text-xs/[15px]">{row.drug.inn} · {row.indicationMn} · {ROUTE_LABELS[row.outcome.rule.route]}</p>
       </div>
       <div className="flex shrink-0 flex-col items-end gap-0.5 text-right">
         <Value value={dose.value} unit={dose.unit} />
         {dose.alternate ? <p className="num text-muted-foreground text-xs/[15px]">({dose.alternate})</p> : null}
         <Amount row={row} />
       </div>
+      <Preparation amount={row.amount} />
     </li>
   );
 };
@@ -85,6 +87,6 @@ export const ItemGroup = ({ rows }: { readonly rows: readonly EmergencyItemRow[]
 /** Баталгаажсан мөр нэг ч байхгүй үед. */
 export const NoRows = () => (
   <p className="bg-card text-muted-foreground rounded-3xl px-[18px] py-6 text-center text-sm/[18px]">
-    Баталгаажсан мөр алга — эх сурвалж, эмчийн баталгаа хүлээж байна.
+    Энэ жин, насанд эх сурвалжтай мөр алга.
   </p>
 );

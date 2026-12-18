@@ -21,6 +21,6 @@ export const rowClass = (selected: boolean): string =>
 
 export const rowTitleClass = (selected: boolean): string =>
   cn(
-    "block truncate text-sm",
+    "block w-full truncate text-sm",
     selected ? "text-primary font-semibold" : "font-medium",
   );

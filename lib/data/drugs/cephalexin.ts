@@ -89,7 +89,7 @@ export const cephalexin: Drug = {
   ],
   warnings: [],
   contraindicationsMn: [],
-  notesMn: "Хүнд халдварт 50 мг/кг/өдөр хүртэл нэмж болно.",
+  notesMn: "25 мг/кг × 2 = 50 мг/кг/хоног.",
   sources: [],
   lastReviewed: "1970-01-01",
   status: "active"
