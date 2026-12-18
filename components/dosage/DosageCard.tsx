@@ -87,7 +87,7 @@ const Disclosures = ({ props, outcome }: { readonly props: Props; readonly outco
 export default function DosageCard(props: Props) {
   const { drug, result, patient, onIndication } = props;
   if (result.type === "ineligible") {
-    return <IneligibleCard drugName={drug.inn} outcome={result.data} />;
+    return <IneligibleCard drugName={drug.innMn} outcome={result.data} />;
   }
 
   const outcome = result.data;

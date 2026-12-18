@@ -83,7 +83,7 @@ export const ferrousSulfate: Drug = {
     },
     {
       level: "warn",
-      messageMn: "Шүдийг өнгөрүүлж болно — шингэн хэлбэрийг соргоор уулгах."
+      messageMn: "Шүдний өнгийг түр өөрчилж болно — шингэн хэлбэрийг соруулаар уулгана."
     },
     {
       level: "warn",

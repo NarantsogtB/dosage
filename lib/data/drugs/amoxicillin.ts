@@ -153,7 +153,7 @@ export const amoxicillin: Drug = {
   ],
   warnings: [],
   contraindicationsMn: [],
-  notesMn: "Ердийн халдвар: 40–45 мг/кг/өдөр; уушгины хатгаа (WHO 2024): 40 мг/кг нэг удаагийн тун, өдөрт 2 удаа.",
+  notesMn: "Ерөнхий тун 80–90 мг/кг/хоног (ДЭМБ AWaRe); уушгины хатгаанд 40 мг/кг × 2 = 80 мг/кг/хоног (ДЭМБ 2024).",
   sources: [],
   lastReviewed: "1970-01-01",
   status: "active"

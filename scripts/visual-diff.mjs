@@ -51,7 +51,7 @@ const clickRegion = async (page, name, times) => {
 
 const burnsSetup = async (page) => {
   await clickRegion(page, "Их бие — урд", 1); // II
-  await clickRegion(page, "Баруун мөр", 1); // II
+  await clickRegion(page, "Баруун бугалга", 1); // II
   await clickRegion(page, "Баруун шуу", 2); // III
   await page.getByLabel(/Өндөр/).first().fill("110"); // Гальвестоны карт бүс сонгосны дараа гарна
   await page.getByLabel(/Өндөр/).first().blur();

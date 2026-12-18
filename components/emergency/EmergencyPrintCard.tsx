@@ -20,7 +20,7 @@ export default function EmergencyPrintCard({ patient, drugRows, itemRows }: Prop
         <tbody>
           {drugRows.map((row) => (
             <tr key={row.key} className="border-b border-slate-200">
-              <td className="py-1.5 font-semibold">{row.drug.inn} · {row.indicationMn}</td>
+              <td className="py-1.5 font-semibold">{row.drug.innMn} ({row.drug.inn}) · {row.indicationMn}</td>
               <td className="py-1.5 text-right">{formatDose(row.outcome.perDose, row.outcome.doseUnit)}</td>
               <td className="py-1.5 text-right">{row.amount ? formatAmount(row.amount) : ""}</td>
             </tr>

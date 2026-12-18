@@ -88,7 +88,7 @@ export const erythromycin: Drug = {
   warnings: [
     {
       level: "warn",
-      messageMn: "Ходоодны дотроос тайтгаруулах нөлөөтэй — хоолтой хамт уух."
+      messageMn: "Ходоод цочроож болно — хоолтой хамт уулгана."
     }
   ],
   contraindicationsMn: [],
