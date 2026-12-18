@@ -4,18 +4,18 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { LucideIcon } from "lucide-react";
 import { isActive } from "@/components/nav/active-route";
-import { ROUTES } from "@/components/nav/routes";
+import { ROUTES, type CalculatorRoute } from "@/components/nav/routes";
 import { cn } from "@/lib/utils";
 
 interface Props {
-  /** Desktop зүүн картанд жижиг, одоогийн тооцоолуурыг тодруулна. */
+  /** Desktop зүүн картанд бүлэглэсэн, одоогийн тооцоолуурыг тодруулна. */
   readonly compact?: boolean;
 }
 
 type Tone = "plain" | "compact" | "current";
 
 const TILE: Record<Tone, string> = {
-  plain: "bg-card/60 size-16 rounded-2xl backdrop-blur-md",
+  plain: "bg-card/60 size-14 rounded-2xl backdrop-blur-md",
   compact: "bg-muted size-12 rounded-xl",
   current: "bg-tile text-tile-foreground size-12 rounded-xl border-transparent",
 };
@@ -46,21 +46,46 @@ const Tile = ({ href, label, icon: Icon, tone, tour }: TileProps) => (
   </Link>
 );
 
-/** Нүүрний 4 товч — бодит тооцоолууд, `lib/calculators/registry.ts`-ээс. */
-export default function QuickTiles({ compact = false }: Props) {
+const Tiles = ({ routes, compact }: { readonly routes: readonly CalculatorRoute[]; readonly compact: boolean }) => {
   const pathname = usePathname();
-  return (
-    <nav data-tour="tools" aria-label="Тооцоолуурууд" className="grid grid-cols-4 gap-2">
-      {ROUTES.map((route) => (
-        <Tile
-          key={route.href}
-          href={route.href}
-          icon={route.icon}
-          label={compact ? route.shortMn : route.labelMn}
-          tone={toneOf(compact, isActive(pathname, route.href))}
-          tour={route.href === "/emergency" ? "emergency" : undefined}
-        />
-      ))}
-    </nav>
-  );
+  return routes.map((route) => (
+    <Tile
+      key={route.href}
+      href={route.href}
+      icon={route.icon}
+      label={route.shortMn}
+      tone={toneOf(compact, isActive(pathname, route.href))}
+      tour={route.href === "/emergency" ? "emergency" : undefined}
+    />
+  ));
+};
+
+const WITH_PATIENT = ROUTES.filter((route) => route.usesPatient);
+const STANDALONE = ROUTES.filter((route) => !route.usesPatient);
+
+const Group = ({ title, routes }: { readonly title: string; readonly routes: readonly CalculatorRoute[] }) => (
+  <div className="space-y-2">
+    <p className="text-muted-foreground text-xs">{title}</p>
+    <div className="grid grid-cols-4 gap-2"><Tiles routes={routes} compact /></div>
+  </div>
+);
+
+/** Desktop: хоёр бүлэг — аль хэрэгсэл өвчтөний жинг уншдаг нь харагдана. */
+const Grouped = () => (
+  <nav data-tour="tools" aria-label="Тооцоолуурууд" className="space-y-4">
+    <Group title="Энэ өвчтөний жин, насаар" routes={WITH_PATIENT} />
+    <Group title="Тусдаа оролттой" routes={STANDALONE} />
+  </nav>
+);
+
+/** Mobile: нэг мөр, хажуу тийш гүйлгэнэ — тун эхний дэлгэцээс доош түлхэгдэхгүй. */
+const Strip = () => (
+  <nav data-tour="tools" aria-label="Тооцоолуурууд" className="-mx-4 flex gap-1 overflow-x-auto px-4 [scrollbar-width:none] *:w-[78px] *:shrink-0 sm:-mx-6 sm:px-6">
+    <Tiles routes={ROUTES} compact={false} />
+  </nav>
+);
+
+/** Тооцоолуурууд `lib/calculators/registry.ts`-ээс. */
+export default function QuickTiles({ compact = false }: Props) {
+  return compact ? <Grouped /> : <Strip />;
 }

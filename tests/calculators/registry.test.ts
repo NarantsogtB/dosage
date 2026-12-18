@@ -7,6 +7,7 @@ import { CALCULATORS, parseEvent } from "@/lib/analytics/events";
 const pathOf = (route: { path: string }) => route.path;
 const hrefOf = (route: { href: string }) => route.href;
 const shortOf = (route: { shortMn: string }) => route.shortMn;
+const usesPatient = (route: { usesPatient: boolean }) => route.usesPatient;
 const idOf = (entry: { id: string }) => entry.id;
 
 describe("Тооцоолуурын бүртгэл (S3)", () => {
@@ -31,6 +32,10 @@ describe("Тооцоолуурын бүртгэл (S3)", () => {
   it("analytics-ийн тооцоолуурын нэрс", () => {
     expect([...CALCULATORS]).toEqual(["dose", "burns", "fluids", "emergency", "bmi", "pregnancy", "guidelines"]);
     expect(CALCULATOR_IDS).toEqual(CALCULATOR_REGISTRY.map(idOf));
+  });
+
+  it("өвчтөний жин, насыг уншдаг хэрэгслүүд", () => {
+    expect(ROUTES.filter(usesPatient).map(hrefOf)).toEqual(["/dose", "/burns", "/fluids", "/emergency"]);
   });
 
   it("id, path давхардахгүй", () => {

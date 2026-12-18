@@ -128,6 +128,12 @@ export function newPatient(id: string, form: PatientForm = EMPTY_FORM): StoredPa
 /** Эмээ эхэлж сонгоход үүсдэг, жин, нас, шошго нь хараахан бөглөгдөөгүй өвчтөн. */
 export const isDraft = (patient: StoredPatient): boolean => patient.label === "" && isEmptyForm(patient.form);
 
+/** Идэвхтэй БА бөглөгдсөн өвчтөн — жингүй ноорогийг «одоогийн өвчтөн» гэж харуулахгүй. */
+export const filledActiveOf = (state: PatientsState): StoredPatient | undefined => {
+  const active = activeOf(state);
+  return active && !isDraft(active) ? active : undefined;
+};
+
 export const isFull = (state: PatientsState): boolean => state.patients.length >= MAX_PATIENTS;
 
 /** Нэмж, дугаар олгож, идэвхтэй болгоно. 6 хүрсэн бол null — ХЭЗЭЭ Ч өөр өвчтөнийг дарахгүй. */

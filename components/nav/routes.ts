@@ -10,6 +10,7 @@ export interface CalculatorRoute {
   readonly labelMn: string;
   readonly shortMn: string;
   readonly icon: LucideIcon;
+  readonly usesPatient: boolean;
 }
 
 /**
@@ -31,6 +32,7 @@ const toRoute = (entry: (typeof CALCULATOR_REGISTRY)[number]): CalculatorRoute =
   labelMn: entry.labelMn,
   shortMn: entry.shortMn,
   icon: ICONS[entry.id],
+  usesPatient: entry.usesPatient,
 });
 
 /** Навигацийн route-ууд — `lib/calculators/registry.ts`-ээс. */
