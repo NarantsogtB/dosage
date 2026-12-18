@@ -7,7 +7,7 @@ import { drugPath } from "@/lib/drug-page/drug-page-meta";
 import { Button } from "@/components/ui/button";
 import { hasWeight, toPatient } from "@/components/calculator/patient-form";
 import { updatePatients } from "@/components/calculator/patient-store";
-import { MAX_PATIENTS, activeOf, labelOf, setActive, weightTextOf, type PatientsState, type StoredPatient } from "@/components/calculator/patients";
+import { MAX_PATIENTS, activeOf, isDraft, labelOf, setActive, weightTextOf, type PatientsState, type StoredPatient } from "@/components/calculator/patients";
 import PatientDrugs from "@/components/home/PatientDrugs";
 import PatientMenu from "@/components/home/PatientMenu";
 import PatientSheet from "@/components/home/PatientSheet";
@@ -46,13 +46,15 @@ const PatientCard = ({ actions }: { readonly actions: Actions }) => {
         <p className="text-muted-foreground text-xs">Одоогийн өвчтөн</p>
         <AddButton state={state} onAdd={actions.onAdd} />
       </div>
-      {active ? (
+      {active && !isDraft(active) ? (
         <>
           <PatientMenu state={state} patient={active} onEdit={actions.onEdit} onRemove={actions.onRemove} className="-ml-3 h-auto px-3 py-1 text-base font-semibold" />
           <Weight patient={active} />
         </>
       ) : (
-        <p className="text-muted-foreground text-sm">Өвчтөн нэмээгүй байна. «+» дарж жин, нас оруулна.</p>
+        <Button type="button" size="lg" className="w-full rounded-full" onClick={actions.onAdd}>
+          <Plus aria-hidden /> Жин, нас оруулах
+        </Button>
       )}
       <QuickTiles compact />
     </section>
@@ -89,7 +91,7 @@ const PatientRow = ({ patient, active }: { readonly patient: StoredPatient; read
 );
 
 const PatientList = ({ actions }: { readonly actions: Actions }) =>
-  actions.state.patients.length === 0 ? null : (
+  actions.state.patients.every(isDraft) ? null : (
     <section aria-labelledby="patient-list" className="bg-card space-y-3 rounded-2xl p-4">
       <div className="flex items-center justify-between">
         <h2 id="patient-list" className="text-lg font-bold">Өвчтөнүүд</h2>

@@ -125,6 +125,9 @@ export function newPatient(id: string, form: PatientForm = EMPTY_FORM): StoredPa
   return { id, number: 0, label: "", form, drugIds: [], choices: NO_CHOICES, burns: NO_BURNS };
 }
 
+/** Эмээ эхэлж сонгоход үүсдэг, жин, нас, шошго нь хараахан бөглөгдөөгүй өвчтөн. */
+export const isDraft = (patient: StoredPatient): boolean => patient.label === "" && isEmptyForm(patient.form);
+
 export const isFull = (state: PatientsState): boolean => state.patients.length >= MAX_PATIENTS;
 
 /** Нэмж, дугаар олгож, идэвхтэй болгоно. 6 хүрсэн бол null — ХЭЗЭЭ Ч өөр өвчтөнийг дарахгүй. */
