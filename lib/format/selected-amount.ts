@@ -1,6 +1,6 @@
-import type { DosageOutcome, FormulationAmount } from "@/lib/domain/calculation-result";
-import { primaryOf } from "@/lib/format/primary-formulation-line";
-import { amountKey } from "@/lib/format/reconstitution";
+import type { DosageOutcome, FormulationAmount } from "../domain/calculation-result";
+import { primaryOf } from "./primary-formulation-line";
+import { amountKey } from "./reconstitution";
 
 /**
  * Сонгосон хэлбэр. Заалт солигдоход өмнөх сонголт шинэ жагсаалтад байхгүй бол

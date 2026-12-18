@@ -3,6 +3,7 @@
 import { Pencil, Plus, Trash2, User } from "lucide-react";
 import type { CalculationResult } from "@/lib/domain/calculation-result";
 import type { Drug } from "@/lib/domain/drug";
+import type { Formulations } from "@/lib/format/format-prescription";
 import { drugPath } from "@/lib/drug-page/drug-page-meta";
 import { Button } from "@/components/ui/button";
 import AgeDisplay from "@/components/dosage/AgeDisplay";
@@ -20,6 +21,7 @@ interface Props {
   readonly actions: Actions;
   readonly drugs: readonly Drug[];
   readonly results: ReadonlyMap<string, CalculationResult>;
+  readonly formulations: Formulations;
   /** Нүүрэнд false: ижил тун гол баганад картаар гардаг тул давтахгүй. */
   readonly showDrugs?: boolean;
 }
@@ -108,19 +110,19 @@ const PatientCard = ({ actions }: { readonly actions: Actions }) => {
   );
 };
 
-const DrugsCard = ({ drugs, results, show }: Pick<Props, "drugs" | "results"> & { readonly show: boolean }) =>
+const DrugsCard = ({ drugs, results, formulations, show }: Pick<Props, "drugs" | "results" | "formulations"> & { readonly show: boolean }) =>
   show ? (
     <div className="bg-card rounded-2xl p-4">
-      <PatientDrugs drugs={drugs} results={results} hrefOf={drugPath} compact />
+      <PatientDrugs drugs={drugs} results={results} formulations={formulations} hrefOf={drugPath} compact />
     </div>
   ) : null;
 
 /** Desktop зүүн багана (296px): өвчтөн + солих, «Энэ өвчтөнд», хэрэгслүүд. */
-export default function PatientColumn({ actions, drugs, results, showDrugs }: Props) {
+export default function PatientColumn({ actions, drugs, results, formulations, showDrugs }: Props) {
   return (
     <div className="space-y-4">
       <PatientCard actions={actions} />
-      <DrugsCard drugs={drugs} results={results} show={showDrugs !== false} />
+      <DrugsCard drugs={drugs} results={results} formulations={formulations} show={showDrugs !== false} />
       <div className="bg-card rounded-2xl p-4"><QuickTiles compact /></div>
       <PatientSheet open={actions.target !== null} editing={actions.target?.editing} onClose={actions.close} />
     </div>

@@ -47,13 +47,13 @@ function Mobile(props: ToolScreenProps) {
 const DESK_BG = "from-hero-top to-hero-bottom absolute inset-x-0 -top-[65px] -z-10 h-[420px] bg-linear-to-b";
 
 function Desktop(props: ToolScreenProps) {
-  const { drugs, results } = usePatientDrugResults();
+  const patientDrugs = usePatientDrugResults();
   return (
     <div className="relative isolate flex-1 print:hidden">
       <div aria-hidden className={DESK_BG} />
       <main className="mx-auto grid w-full max-w-[1152px] grid-cols-[296px_minmax(0,1fr)] items-start gap-6 px-4 pt-8 pb-10 xl:px-0">
         <aside aria-label="Өвчтөн">
-          <PatientColumn actions={props.tool.actions} drugs={drugs} results={results} />
+          <PatientColumn actions={props.tool.actions} {...patientDrugs} />
         </aside>
         <div className="flex min-w-0 flex-col gap-4">
           <ToolBreadcrumb title={props.title} right={props.crumbRight} />

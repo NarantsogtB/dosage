@@ -53,7 +53,7 @@ export default function ResultsColumn(props: Props) {
         </h2>
         <Meta patient={patient} ready={props.ready} count={drugs.length} />
         <div className="ml-auto hidden md:block">
-          <ResultsActions drugs={drugs} results={results} patient={patient} shareFragment={props.shareFragment} />
+          <ResultsActions drugs={drugs} results={results} patient={patient} formulations={props.choices.formulations} shareFragment={props.shareFragment} />
         </div>
       </div>
       <ResultsPanel

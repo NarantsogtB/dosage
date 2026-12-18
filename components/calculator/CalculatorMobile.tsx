@@ -37,7 +37,7 @@ export default function CalculatorMobile({ calc, intro, children }: Props) {
   return (
     <main className="mx-auto w-full max-w-4xl space-y-4 px-4 py-6 sm:px-6">
       <SharedNotice notice={share.notice} onDismiss={share.dismiss} />
-      <PatientHome drugs={drugs} results={results} ready={ready} />
+      <PatientHome drugs={drugs} results={results} formulations={calc.choices.formulations} ready={ready} />
       {intro}
       <AddViewed calc={calc} show={Boolean(intro)} />
       <div className="print:hidden">
@@ -55,7 +55,7 @@ export default function CalculatorMobile({ calc, intro, children }: Props) {
       <Recent calc={calc} show={!intro} />
       {/* Үр дүнгийн ДООР: утсанд эхний дэлгэц тунгаар эхэлнэ. Текст нь өөрчлөгдөөгүй. */}
       <Disclaimer />
-      <ActionBar drugs={shown} results={results} patient={patient} shareFragment={share.fragment} />
+      <ActionBar drugs={shown} results={results} patient={patient} formulations={calc.choices.formulations} shareFragment={share.fragment} />
       <PrintTemplate drugs={shown} results={results} patient={patient} />
       {children}
       <AppFooter />

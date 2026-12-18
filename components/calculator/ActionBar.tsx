@@ -4,7 +4,7 @@ import { Printer } from "lucide-react";
 import type { CalculationResult } from "@/lib/domain/calculation-result";
 import type { Drug } from "@/lib/domain/drug";
 import type { Patient } from "@/lib/domain/patient";
-import { prescriptionText } from "@/lib/format/format-prescription";
+import { prescriptionText, type Formulations } from "@/lib/format/format-prescription";
 import { Button } from "@/components/ui/button";
 import CopyButton from "@/components/summary/CopyButton";
 import ShareLinkButton from "./ShareLinkButton";
@@ -13,6 +13,7 @@ interface Props {
   readonly drugs: readonly Drug[];
   readonly results: ReadonlyMap<string, CalculationResult>;
   readonly patient: Patient;
+  readonly formulations: Formulations;
   readonly shareFragment: string;
 }
 
@@ -27,7 +28,7 @@ const dosageIds = (drugs: readonly Drug[], results: Props["results"]): readonly 
  * Хуулах тун байхгүй бол харагдахгүй — хийх үйлдэлгүй товч сатааруулна.
  * Desktop-д `ResultsActions` үр дүнгийн толгойд.
  */
-export default function ActionBar({ drugs, results, patient, shareFragment }: Props) {
+export default function ActionBar({ drugs, results, patient, formulations, shareFragment }: Props) {
   const ids = dosageIds(drugs, results);
   if (ids.length === 0) return null;
   return (
@@ -35,7 +36,7 @@ export default function ActionBar({ drugs, results, patient, shareFragment }: Pr
       <div aria-hidden className="h-20 md:hidden print:hidden" />
       <div className="bg-card/95 supports-[backdrop-filter]:bg-card/85 fixed inset-x-0 bottom-[calc(94px+env(safe-area-inset-bottom))] z-30 flex gap-2 border-t p-3 backdrop-blur md:hidden print:hidden">
         <CopyButton
-          text={prescriptionText(drugs, results, patient)}
+          text={prescriptionText({ drugs, results, patient, formulations })}
           drugIds={ids}
           variant="default"
           size="lg"

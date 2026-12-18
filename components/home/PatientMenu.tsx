@@ -82,7 +82,7 @@ export default function PatientMenu({ state, patient, onEdit, onRemove, classNam
           <span className="bg-foreground/10 text-foreground inline-flex shrink-0 items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold">Солих <ChevronDown aria-hidden className="size-3.5" /></span>
         </Button>
       </PopoverTrigger>
-      <PopoverContent className="w-72 p-1.5">
+      <PopoverContent align="start" collisionPadding={12} className="w-72 p-1.5">
         <SwitchList state={state} onDone={close} />
         <MenuItem className="text-primary" disabled={isFull(state)} onClick={run(addNewPatient)}><Plus aria-hidden /> Шинэ өвчтөн</MenuItem>
         <div className="border-t mt-1.5 pt-1">
