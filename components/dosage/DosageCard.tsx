@@ -7,7 +7,7 @@ import { amountKey } from "@/lib/format/reconstitution";
 import { Card } from "@/components/ui/card";
 import { drugAnchorId } from "@/components/summary/drug-anchor";
 import BetterEvidenceHint from "./BetterEvidenceHint";
-import { selectedAmount } from "./selected-amount";
+import { selectedAmount } from "@/lib/format/selected-amount";
 import DosageCardHeader from "./DosageCardHeader";
 import DoseBand from "./DoseBand";
 import DoseTiles from "./DoseTiles";

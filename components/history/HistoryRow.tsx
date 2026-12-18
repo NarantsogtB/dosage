@@ -11,7 +11,7 @@ import { formatDose } from "@/lib/format/format-dose";
 import { summaryOf, type HistoryEntry } from "@/lib/history/history";
 import { EVIDENCE_LABELS } from "@/lib/domain/source";
 import { EVIDENCE_LETTERS, EVIDENCE_TONES } from "@/components/dosage/evidence-tone";
-import { selectedAmount } from "@/components/dosage/selected-amount";
+import { selectedAmount } from "@/lib/format/selected-amount";
 import { cn } from "@/lib/utils";
 
 interface Props {

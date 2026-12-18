@@ -4,7 +4,7 @@ import { Printer } from "lucide-react";
 import type { CalculationResult } from "@/lib/domain/calculation-result";
 import type { Drug } from "@/lib/domain/drug";
 import type { Patient } from "@/lib/domain/patient";
-import { prescriptionText } from "@/lib/format/format-prescription";
+import { prescriptionText, type Formulations } from "@/lib/format/format-prescription";
 import { Button } from "@/components/ui/button";
 import DosageCard from "@/components/dosage/DosageCard";
 import { blockerFor } from "@/components/calculator/blocker";
@@ -22,12 +22,13 @@ interface ActionsProps {
   readonly drug: Drug;
   readonly results: ReadonlyMap<string, CalculationResult>;
   readonly patient: Patient;
+  readonly formulations: Formulations;
 }
 
 /** Шилэн толгойн доорх «Жор хуулах» ба «Хэвлэх» (Figma 127:426). */
-const HeaderActions = ({ drug, results, patient }: ActionsProps) => (
+const HeaderActions = ({ drug, results, patient, formulations }: ActionsProps) => (
   <div className="mt-4 flex gap-2 print:hidden">
-    <CopyButton text={prescriptionText([drug], results, patient)} drugIds={[drug.id]} variant="secondary" size="lg" label="Жор хуулах" className={PILL} />
+    <CopyButton text={prescriptionText({ drugs: [drug], results, patient, formulations })} drugIds={[drug.id]} variant="secondary" size="lg" label="Жор хуулах" className={PILL} />
     <Button type="button" size="lg" className={PILL} onClick={() => window.print()}>
       <Printer aria-hidden />
       Хэвлэх
@@ -49,7 +50,7 @@ const DetailCard = ({ drug, calc }: { readonly drug: Drug; readonly calc: Calc }
       onIndication={calc.choices.onIndication}
       onFormulation={calc.choices.onFormulation}
       variant="detail"
-      headerActions={<HeaderActions drug={drug} results={calc.results} patient={calc.patient} />}
+      headerActions={<HeaderActions drug={drug} results={calc.results} patient={calc.patient} formulations={calc.choices.formulations} />}
     />
   );
 };
