@@ -1,8 +1,8 @@
 "use client";
 
-import { useState } from "react";
 import { toast } from "sonner";
 import { updatePatients, usePatients } from "@/components/calculator/patient-store";
+import { addNewPatient, closeSheet, editPatient, useSheetTarget } from "./patient-sheet-store";
 import { removePatient, type PatientsState, type StoredPatient } from "@/components/calculator/patients";
 
 /** Устгах — буцаах боломжтой: өмнөх БҮХ төлөвийг сэргээнэ (`use-undoable-removal`-тэй ижил зарчим). */
@@ -13,21 +13,18 @@ const removeWithUndo = (before: PatientsState, patient: StoredPatient): void => 
   });
 };
 
-type Target = { readonly editing?: StoredPatient } | null;
-
 /**
  * Өвчтөн нэмэх/засах/устгах — mobile hero, desktop өвчтөний багана хоёрт НЭГ эх.
- * `target` нь `PatientSheet`-ийн нээлт (`{}` = шинэ, `{editing}` = засах).
+ * Маягтын нээлт `patient-sheet-store`-д: үр дүнгийн жагсаалтаас ч нээгдэнэ.
  */
 export const usePatientActions = () => {
   const state = usePatients();
-  const [target, setTarget] = useState<Target>(null);
   return {
     state,
-    target,
-    onAdd: () => setTarget({}),
-    onEdit: (editing: StoredPatient) => setTarget({ editing }),
+    target: useSheetTarget(),
+    onAdd: addNewPatient,
+    onEdit: editPatient,
     onRemove: (patient: StoredPatient) => removeWithUndo(state, patient),
-    close: () => setTarget(null),
+    close: closeSheet,
   };
 };

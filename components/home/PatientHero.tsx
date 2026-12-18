@@ -8,6 +8,7 @@ import { hasWeight, toPatient } from "@/components/calculator/patient-form";
 import { updatePatients } from "@/components/calculator/patient-store";
 import {
   MAX_PATIENTS,
+  isDraft,
   setActive,
   type PatientsState,
   type StoredPatient,
@@ -77,9 +78,13 @@ const Empty = ({ onAdd }: { readonly onAdd: () => void }) => (
   </div>
 );
 
+/** Зөвхөн жингүй ноорог байвал карт биш, «Жин оруулах» урилга харуулна. */
+const shownOf = (state: PatientsState): readonly StoredPatient[] => (state.patients.every(isDraft) ? [] : state.patients);
+
 /** Нүүрний hero — өвчтөний карт, гүйлгэж солино (Figma 120:62, 131:1359). */
 export default function PatientHero({ state, onAdd, ...menu }: Props) {
   const { ref, onScroll } = useCarousel(state);
+  const shown = shownOf(state);
   return (
     <section data-tour="patient" aria-label="Өвчтөн" className="from-tile/30 -mx-4 bg-linear-to-b to-transparent px-4 pt-3 pb-2 sm:-mx-6 sm:px-6">
       <div className="flex justify-end gap-2">
@@ -95,11 +100,11 @@ export default function PatientHero({ state, onAdd, ...menu }: Props) {
           <Plus aria-hidden />
         </Button>
       </div>
-      {state.patients.length === 0 ? (
+      {shown.length === 0 ? (
         <Empty onAdd={onAdd} />
       ) : (
         <div ref={ref} onScroll={onScroll} className="flex snap-x snap-mandatory overflow-x-auto [scrollbar-width:none]">
-          {state.patients.map((patient) => (
+          {shown.map((patient) => (
             <div key={patient.id} className="flex min-w-full snap-center flex-col items-center gap-1">
               <PatientMenu state={state} patient={patient} {...menu} />
               <Weight patient={patient} />
@@ -107,7 +112,7 @@ export default function PatientHero({ state, onAdd, ...menu }: Props) {
           ))}
         </div>
       )}
-      {state.patients.length > 0 ? <Dots state={state} /> : null}
+      {shown.length > 0 ? <Dots state={state} /> : null}
     </section>
   );
 }
