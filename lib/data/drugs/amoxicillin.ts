@@ -92,7 +92,8 @@ export const amoxicillin: Drug = {
       id: "amoxicillin-general",
       indication: "general",
       route: "oral",
-      ageMinMonths: 0,
+      // 2026-12-18: 0 → 1. Нярайд өөр горимтой (30 мг/кг, <7 хоног × 2, 7–28 хоног × 3; NHS Scotland).
+      ageMinMonths: 1,
       basis: {
         kind: "per_kg_per_day",
         minMgPerKg: 80,
