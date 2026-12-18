@@ -13,5 +13,6 @@ export const selectRule = (
   const matches = drug.rules.filter((rule) =>
     matchRule(rule, patient, indicationCode),
   );
-  return preferRule(matches, indicationCode) ?? null;
+  const hasDefault = drug.rules.some((rule) => rule.isDefault);
+  return preferRule(matches, hasDefault, indicationCode) ?? null;
 };

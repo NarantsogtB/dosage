@@ -9,6 +9,8 @@ export interface LiquidFormulation {
   /** Мл тутмын хүч, `strengthUnit`-ээр (анхдагч мг). */
   readonly mgPerMl: number;
   readonly strengthUnit?: DoseUnit;
+  /** Хэрэглэхийн өмнөх шингэлэлт: «1 мг/мл ампул 1 мл + 0.9% NaCl 9 мл». Эх сурвалжаас. */
+  readonly preparationMn?: string;
   /** Хэрэглэх зам. Анхдагч амаар; ампул бол `["iv", "im"]` г.м. (Шат 6). */
   readonly routes?: readonly Route[];
   readonly availableInMn?: boolean;

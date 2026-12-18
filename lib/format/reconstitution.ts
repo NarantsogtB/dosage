@@ -24,11 +24,12 @@ const textOf = (formulation: PowderFormulation, reconstitution: Reconstitution):
   );
 };
 
-/**
- * Найруулгын бичиглэл: «1000 мг шил + 9.6 мл тарилгын ус → 100 мг/мл
- * (Судсаар (IV))». Нунтаг биш бол undefined.
- */
+const powderText = ({ formulation, reconstitution }: FormulationAmount): string | undefined =>
+  formulation.kind === "powder" && reconstitution ? textOf(formulation, reconstitution) : undefined;
+
+const liquidText = ({ formulation }: FormulationAmount): string | undefined =>
+  formulation.kind === "liquid" ? formulation.preparationMn : undefined;
+
+/** Хэрэглэхийн өмнөх бэлтгэл: нунтагийн найруулга эсвэл ампулын шингэлэлт. Бусдад undefined. */
 export const reconstitutionText = (amount: FormulationAmount): string | undefined =>
-  amount.formulation.kind === "powder" && amount.reconstitution
-    ? textOf(amount.formulation, amount.reconstitution)
-    : undefined;
+  powderText(amount) ?? liquidText(amount);

@@ -22,13 +22,14 @@ export const ciprofloxacin: Drug = {
         labelMn: "Цусан суулга (баасанд цус)"
       },
       route: "oral",
-      ageMinMonths: 0,
+      // 0 → 1 сар (2026-12-18, эмч баталсан): MSF Essential drugs (Shigellosis) «Child 1 month and over»; нярайд эх сурвалжгүй.
+      ageMinMonths: 1,
       basis: {
         kind: "per_kg_per_dose",
         minMgPerKg: 15,
         maxMgPerKg: 15
       },
-      conflictNote: "⚠️ НАСНЫ ХЯЗГААР ӨӨРЧЛӨГДСӨН. MVP-д 12 сараас доош хориотой байсан. WHO 2024 нь суулгалтын зааврыг \"children up to 10 years\" гэж тодорхойлсон бөгөөд доод насны хязгаарыг тухайлан заагаагүй. Хүүхдийн эмчээр баталгаажуулах шаардлагатай.",
+      conflictNote: "Эмчийн шийдвэр (2026-12-18): доод нас 1 сар (MSF, Shigellosis). ДЭМБ 2024 нь 10 хүртэлх насыг хамруулдаг ч доод насыг тухайлан заагаагүй; нярайд тун гаргахгүй.",
       frequency: "bd",
       duration: {
         minDays: 3,
@@ -125,7 +126,7 @@ export const ciprofloxacin: Drug = {
     },
     {
       level: "warn",
-      messageMn: "Нярай болон бага насны хүүхдэд фторхинолон хэрэглэх нь тусгай анхаарал шаардана. Цусан суулгын заалтын насны хязгаар хянагдаж байна."
+      messageMn: "Бага насны хүүхдэд фторхинолон хэрэглэхэд тусгай анхаарал шаардана. Нярайд (<1 сар) тун гаргахгүй."
     }
   ],
   contraindicationsMn: [],

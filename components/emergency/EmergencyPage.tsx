@@ -14,7 +14,7 @@ import type { HeroData } from "@/components/v4/ToolHero";
 import { useToolPatient, type ToolPatient } from "@/components/v4/use-tool-patient";
 import EmergencyDisclaimer from "./EmergencyDisclaimer";
 import EmergencyPrintCard from "./EmergencyPrintCard";
-import { DrugGroup, ItemGroup, NoRows } from "./EmergencyRows";
+import { DrugGroup, ItemGroup, NoDrugsNote, NoRows } from "./EmergencyRows";
 
 const NEED = "Жин, нас оруулбал яаралтай тусламжийн тун гарна.";
 
@@ -53,6 +53,7 @@ const Mobile = ({ rows }: { readonly rows: Rows }) => (
   <>
     <Toolbar count={rows.count} />
     <DrugGroup rows={rows.drugRows} />
+    <NoDrugsNote rows={rows.drugRows} />
     <ItemGroup rows={rows.itemRows} />
     <Rows rows={rows} />
     <EmergencyDisclaimer />
@@ -65,7 +66,7 @@ const Desktop = ({ rows }: { readonly rows: Rows }) => (
     <Toolbar count={rows.count} />
     <Rows rows={rows} />
     <div className="grid grid-cols-2 items-start gap-4">
-      <div className="flex flex-col gap-2.5"><DrugGroup rows={rows.drugRows} /></div>
+      <div className="flex flex-col gap-2.5"><DrugGroup rows={rows.drugRows} /><NoDrugsNote rows={rows.drugRows} /></div>
       <div className="flex flex-col gap-2.5">
         <ItemGroup rows={rows.itemRows} />
         <EmergencyDisclaimer />

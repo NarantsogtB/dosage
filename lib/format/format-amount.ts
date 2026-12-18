@@ -9,17 +9,17 @@ const formatSolid = (amount: FormulationAmount, unitMn: string): string => {
   return `${min === max ? max : `${min}–${max}`} ${unitMn}`;
 };
 
-/** 0 мл болж тоймлогдсон доод утгыг «<0.05» гэж. */
-const volumeOf = (ml: number): string => (ml > 0 ? formatRange(ml, ml) : "<0.05");
+/** 0 мл болж тоймлогдсон доод утгыг «<0.01» гэж. */
+const volumeOf = (ml: number): string => (ml > 0 ? formatRange(ml, ml) : "<0.01");
 
 const formatLiquid = (amount: FormulationAmount): string =>
   amount.min === amount.max || amount.min > 0
-    ? `${formatRange(amount.min, amount.max, 0.05)} мл`
+    ? `${formatRange(amount.min, amount.max)} мл`
     : `${volumeOf(amount.min)}–${volumeOf(amount.max)} мл`;
 
 const UNMEASURABLE = {
-  liquid: "0.05 мл-ээс бага — шингэлнэ",
-  powder: "0.05 мл-ээс бага — шингэлнэ",
+  liquid: "0.01 мл-ээс бага — шингэлнэ",
+  powder: "0.01 мл-ээс бага — шингэлнэ",
   solid: "¼-ээс бага — тохиромжгүй",
 } as const;
 

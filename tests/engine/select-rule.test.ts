@@ -31,6 +31,12 @@ describe("selectRule", () => {
     expect(pick([otitis])).toBe("otitis");
   });
 
+  it("үндсэн дүрэм насанд тохирохгүй бол өөр заалтын тунг орлуулахгүй", () => {
+    const fromOneMonth = { ...general, ageMinMonths: 36 };
+    expect(pick([fromOneMonth, otitis])).toBeUndefined();
+    expect(pick([fromOneMonth, otitis], "aom")).toBe("otitis");
+  });
+
   it("нас тохирохгүй бол дүрэм олдохгүй", () => {
     const infantOnly = makeRule({ id: "infant", ageMaxMonths: 6 });
     expect(pick([infantOnly])).toBeUndefined();

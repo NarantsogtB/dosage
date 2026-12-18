@@ -1,4 +1,5 @@
 import type { CalculationResult } from "../domain/calculation-result";
+import type { DosingRule } from "../domain/dosing-rule";
 import type { Drug } from "../domain/drug";
 import type { Patient } from "../domain/patient";
 import { checkEligibility } from "./eligibility/check-eligibility";
@@ -15,8 +16,14 @@ export interface CalculationOptions {
 
 const NO_RULE = "Энэ эмийг өвчтөний нас, жинд тохируулан тооцоолох дүрэм алга.";
 
+/** Шалтгааныг хайж байсан (үндсэн) дүрмийн насаар тайлбарлана; үндсэнгүй бол бүгдээр. */
+const expectedRules = (rules: readonly DosingRule[]): readonly DosingRule[] => {
+  const defaults = rules.filter((rule) => rule.isDefault);
+  return defaults.length > 0 ? defaults : rules;
+};
+
 const noRule = (drug: Drug, patient: Patient, indicationCode?: string): CalculationResult => {
-  const candidates = drug.rules.filter((rule) => matchIndication(rule, indicationCode));
+  const candidates = expectedRules(drug.rules.filter((rule) => matchIndication(rule, indicationCode)));
   return ineligible("no_matching_rule", ageMismatchReason(candidates, patient) ?? NO_RULE);
 };
 
