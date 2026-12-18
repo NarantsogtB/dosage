@@ -4,7 +4,7 @@ import type { EmergencyDrugRow, EmergencyItemRow } from "@/lib/emergency/emergen
 import { ROUTE_LABELS } from "@/lib/data/labels/route-labels";
 import { doseParts } from "@/lib/format/dose-parts";
 import { formatAmount } from "@/lib/format/format-amount";
-import { reconstitutionText } from "@/lib/format/reconstitution";
+import { amountKey, reconstitutionText } from "@/lib/format/reconstitution";
 import EvidenceChip from "@/components/v4/EvidenceChip";
 import { cn } from "@/lib/utils";
 
@@ -18,19 +18,46 @@ const Value = ({ value, unit }: { readonly value: string; readonly unit: string 
   </p>
 );
 
-/** Шингэлэлт, бэлтгэл — мөрийн бүтэн өргөнөөр: баруун баганад шахвал «9 / мл» гэж тасардаг. */
-const Preparation = ({ amount }: { readonly amount?: FormulationAmount }) => {
-  const text = amount && reconstitutionText(amount);
+/** Ганц хувилбартай үед баруун баганад: мл + концентрац. */
+const SingleAmount = ({ amount }: { readonly amount: FormulationAmount }) => (
+  <>
+    <p className="num text-primary text-base/5 font-bold">{formatAmount(amount)}</p>
+    <p className="text-muted-foreground text-[11px]/[14px]">{amount.formulation.labelMn}</p>
+  </>
+);
+
+/** Шингэлэлт, бэлтгэл — бүтэн өргөнөөр: баруун баганад шахвал «9 / мл» гэж тасардаг. */
+const Preparation = ({ amount }: { readonly amount: FormulationAmount }) => {
+  const text = reconstitutionText(amount);
   return text ? <p className="bg-muted w-full rounded-xl px-3 py-2 text-[13px]/[17px] font-medium">{text}</p> : null;
 };
 
-const Amount = ({ row }: { readonly row: EmergencyDrugRow }) =>
-  row.amount ? (
-    <>
-      <p className="num text-primary text-base/5 font-bold">{formatAmount(row.amount)}</p>
-      <p className="text-muted-foreground text-[11px]/[14px]">{row.amount.formulation.labelMn}</p>
-    </>
-  ) : null;
+/** Хоёр+ хувилбар: мл бүрийг концентрац, бэлтгэлтэй нь салгахгүй нэг мөрөнд. */
+const Option = ({ amount }: { readonly amount: FormulationAmount }) => (
+  <li className="bg-muted flex items-center gap-3 rounded-xl px-3 py-2">
+    <span className="num text-primary min-w-16 text-base/5 font-bold">{formatAmount(amount)}</span>
+    <span className="min-w-0 flex-1">
+      <span className="block text-[13px]/[17px] font-semibold">{amount.formulation.labelMn}</span>
+      <span className="text-muted-foreground block text-[13px]/[17px]">{reconstitutionText(amount)}</span>
+    </span>
+  </li>
+);
+
+const Options = ({ amounts }: { readonly amounts: readonly FormulationAmount[] }) => (
+  <ul aria-label="Аль нэгийг нь сонгоно" className="flex w-full flex-col gap-1.5">
+    {amounts.map((amount) => <Option key={amountKey(amount)} amount={amount} />)}
+  </ul>
+);
+
+const hasChoice = (row: EmergencyDrugRow): boolean => row.amounts.length > 1;
+
+const Side = ({ row }: { readonly row: EmergencyDrugRow }) =>
+  row.amount && !hasChoice(row) ? <SingleAmount amount={row.amount} /> : null;
+
+const Below = ({ row }: { readonly row: EmergencyDrugRow }) => {
+  if (hasChoice(row)) return <Options amounts={row.amounts} />;
+  return row.amount ? <Preparation amount={row.amount} /> : null;
+};
 
 const DrugRow = ({ row }: { readonly row: EmergencyDrugRow }) => {
   const dose = doseParts(row.outcome.perDose, row.outcome.doseUnit);
@@ -43,9 +70,9 @@ const DrugRow = ({ row }: { readonly row: EmergencyDrugRow }) => {
       <div className="flex shrink-0 flex-col items-end gap-0.5 text-right">
         <Value value={dose.value} unit={dose.unit} />
         {dose.alternate ? <p className="num text-muted-foreground text-xs/[15px]">({dose.alternate})</p> : null}
-        <Amount row={row} />
+        <Side row={row} />
       </div>
-      <Preparation amount={row.amount} />
+      <Below row={row} />
     </li>
   );
 };
