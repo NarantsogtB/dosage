@@ -24,86 +24,47 @@ import type { DosingRule } from "../../domain/dosing-rule";
  * 10 мг шахмал мөн emonos-д байна. Анхааруулгын «5 мг/кг/өдөр» → EMA-ийн
  * 0.5 мг/кг/хон (10 дахин алдаа байсан).
  *
- * ➕ 2026-11-10 (эмчийн шийдвэр): drugs.com-оос PONV ба GERD дүрэм нэмэв.
- * drugs.com нь tiers.md-д хориотой — зөвхөн энэ эмд үл хамаарал. CINV-ийн
- * 1–2 мг/кг/тун EMA-ийн хоногийн дээд 0.5 мг/кг-аас 4–8 дахин их тул
- * ОРУУЛААГҮЙ. <1 насны хоригийг (EMA) шинэ дүрмүүдэд ч хадгалав.
- * GERD-ийн 0.4–0.8 мг/кг/хон нь EMA-ийн 0.5 мг/кг/хон-оос давж болно —
- * conflictNote-д.
+ * 🔧 2026-12-18 (эмчийн даалгавраар drugs.com ба Британийн эх сурвалжийг тулгав):
+ *   - Сөөргөө (GERD) дүрмийг ХАСАВ. drugs.com өөрөө «хүүхдийн GERD-д FDA зөвшөөрөөгүй»
+ *     гэдэг; MHRA, EMA энэ заалтад хэрэглэхээ больсон.
+ *   - PONV: drugs.com-ийн 0.1–0.2 мг/кг × 6–8 цаг (20 кг-д хоногт 12 мг) нь хоногийн
+ *     0.5 мг/кг-аас давдаг тул MHRA/EMA-ийн 0.1–0.15 мг/кг × 3 болгов, IV.
+ *   - Бүх дүрэмд хоногийн 0.5 мг/кг хязгаарыг тоогоор тавив (өмнө нь зөвхөн бичиг).
  *
  * Үлдсэн: lastReviewed/reviewedBy (эмчийн хяналт), contraindicationsMn.
  */
 
-const DRUGS_COM_PONV = {
-  sourceId: "drugs-com-metoclopramide",
-  locator: "Usual Pediatric Dose for Postoperative Nausea and Vomiting (2026-08-25)",
-  quotedValue: "Children less than or equal to 14 years: 0.1 to 0.2 mg/kg/dose (maximum dose: 10 mg/dose)",
+const EMA = {
+  sourceId: "ema-metoclopramide-referral-2013",
+  locator: "Annex III, SmPC 4.2 — paediatric patients aged 1–18 years",
+  quotedValue:
+    "The recommended dose is 0.1 to 0.15 mg/kg body weight, repeated up to three times daily. " +
+    "The maximum dose in 24 hours is 0.5 mg/kg body weight.",
 } as const;
 
-const PONV = { code: "ponv", labelMn: "Мэс заслын дараах дотор муухайрах, бөөлжих" } as const;
+const MHRA = {
+  sourceId: "mhra-metoclopramide-dsu",
+  locator: "Advice for healthcare professionals — children aged 1–18 years; Dosing",
+  quotedValue: "0.1–0.15 mg per kg bodyweight, repeated up to 3 times a day - the maximum dose in 24 hours is 0.5 mg per kg",
+} as const;
 
-const PONV_NOTE =
-  "Эмчийн шийдвэр (2026-11-10): drugs.com (tiers.md-д хориотой, үл хамаарал). " +
-  "6–8 цаг тутам шаардлагатай үед давтана. EMA: <1 насанд хориглосон, хоногт " +
-  "дээд 0.5 мг/кг, ≤48 цаг — 1 наснаас эхлүүлэв.";
+/** MHRA, EMA: бүх хүүхдэд хоногт дээд 0.5 мг/кг. */
+const DAILY_CAP = { kind: "per_kg", scope: "per_day", maxMgPerKg: 0.5 } as const;
 
-const ponvChild: DosingRule = {
+const ponv: DosingRule = {
   id: "metoclopramide-ponv",
-  indication: PONV,
+  indication: { code: "ponv", labelMn: "Мэс заслын дараах дотор муухайрах, бөөлжих" },
   route: "iv",
   ageMinMonths: 12,
-  ageMaxMonths: 179,
-  basis: { kind: "per_kg_per_dose", minMgPerKg: 0.1, maxMgPerKg: 0.2 },
-  frequency: "q6_8h",
-  caps: [{ kind: "absolute", scope: "per_dose", maxMg: 10 }],
-  sources: [DRUGS_COM_PONV],
-  evidenceLevel: "C_international",
-  isDefault: false,
-  conflictNote: PONV_NOTE,
-};
-
-const ponvAdolescent: DosingRule = {
-  id: "metoclopramide-ponv-adolescent",
-  indication: { code: "ponv", labelMn: "Мэс заслын дараах дотор муухайрах, бөөлжих (>14 нас)" },
-  route: "iv",
-  ageMinMonths: 180,
-  basis: { kind: "fixed", minMg: 10, maxMg: 10 },
-  frequency: "q6_8h",
-  caps: [{ kind: "absolute", scope: "per_dose", maxMg: 10 }],
-  sources: [
-    {
-      sourceId: "drugs-com-metoclopramide",
-      locator: "Usual Pediatric Dose for Postoperative Nausea and Vomiting (2026-08-25)",
-      quotedValue: "Children greater than 14 years and Adults: 10 mg ... may repeat every 6 to 8 hours as needed",
-    },
-  ],
-  evidenceLevel: "C_international",
-  isDefault: false,
-  conflictNote: PONV_NOTE,
-};
-
-const gerd: DosingRule = {
-  id: "metoclopramide-gerd",
-  indication: { code: "gerd", labelMn: "Ходоод улаан хоолойн сөөргөө" },
-  route: "oral_iv",
-  ageMinMonths: 12,
-  basis: { kind: "per_kg_per_day", minMgPerKg: 0.4, maxMgPerKg: 0.8 },
-  frequency: "qds",
-  caps: [],
-  sources: [
-    {
-      sourceId: "drugs-com-metoclopramide",
-      locator: "Usual Pediatric Dose for Gastroesophageal Reflux Disease (2026-08-25)",
-      quotedValue: "Infants and Children: 0.4 to 0.8 mg/kg/day in 4 divided doses",
-    },
-  ],
+  basis: { kind: "per_kg_per_dose", minMgPerKg: 0.1, maxMgPerKg: 0.15 },
+  frequency: "tds",
+  caps: [{ kind: "absolute", scope: "per_dose", maxMg: 10 }, DAILY_CAP],
+  sources: [EMA, MHRA],
   evidenceLevel: "C_international",
   isDefault: false,
   conflictNote:
-    "Эмчийн шийдвэр (2026-11-10): drugs.com (tiers.md-д хориотой, үл хамаарал). " +
-    "drugs.com: хүүхдэд FDA-аар батлагдаагүй, дээд тун заагаагүй. ⚠️ EMA хоногт " +
-    "дээд 0.5 мг/кг, <1 насанд хориглосон — 0.5-аас дээш тун EMA-аас давна; " +
-    "1 наснаас эхлүүлэв.",
+    "Хоёрдугаар сонголт, зөвхөн судсаар, ≤48 цаг (EMA). drugs.com 0.1–0.2 мг/кг-ийг 6–8 цаг тутам гэдэг — " +
+    "хоногийн 0.5 мг/кг-аас давах тул аваагүй (2026-12-18).",
 };
 
 export const metoclopramide: Drug = {
@@ -133,22 +94,15 @@ export const metoclopramide: Drug = {
           kind: "absolute",
           scope: "per_day",
           maxMg: 30
-        }
+        },
+        DAILY_CAP
       ],
-      sources: [
-        {
-          sourceId: "ema-metoclopramide-referral-2013",
-          locator: "Annex III, SmPC 4.2 — paediatric patients aged 1–18 years (IV ба oral CINV)",
-          quotedValue: "The recommended dose is 0.1 to 0.15 mg/kg body weight, repeated up to three times daily by oral route. The maximum dose in 24 hours is 0.5 mg/kg body weight."
-        }
-      ],
+      sources: [EMA, MHRA],
       evidenceLevel: "C_international",
       isDefault: true,
       conflictNote: "Эмчийн шийдвэр (2026-11-03): EMA-ийн шошгыг эх сурвалжаар зөвшөөрөв. EMA 0.1–0.15 мг/кг × 3, дээд 0.5 мг/кг/хон, <1 насанд хориглосон — одоогийн 0.15 мг/кг × 3 (0.45 мг/кг/хон), 1 наснаас таарна. EMA хүүхдэд хоёрдугаар сонголт, ≤5 хоног гэж хязгаарласан."
     },
-    ponvChild,
-    ponvAdolescent,
-    gerd
+    ponv
   ],
   formulations: [
     {
@@ -176,7 +130,7 @@ export const metoclopramide: Drug = {
     },
     {
       level: "warn",
-      messageMn: "EMA: хоногт 0.5 мг/кг-аас хэтрүүлэхгүй, <1 насанд хэрэглэхгүй. Богино курсоор (≤5 хоног) хэрэглэх."
+      messageMn: "Хоногт 0.5 мг/кг-аас хэтрүүлэхгүй, ≤5 хоног, <1 насанд хориглоно. Сөөргөөнд хэрэглэхгүй (EMA, MHRA)."
     }
   ],
   contraindicationsMn: [],

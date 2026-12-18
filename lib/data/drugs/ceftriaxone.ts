@@ -25,7 +25,8 @@ export const ceftriaxone: Drug = {
         labelMn: "Цусан суулга (2-р эгнээ)"
       },
       route: "iv_im",
-      ageMinMonths: 0,
+      // 0 → 1 сар (2026-12-18, эмч баталсан): MSF Essential drugs «Child 1 month and over»; нярайд эх сурвалжгүй.
+      ageMinMonths: 1,
       basis: {
         kind: "per_kg_per_dose",
         minMgPerKg: 50,

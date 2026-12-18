@@ -70,21 +70,19 @@ export const KNOWN_GAPS: readonly KnownGap[] = [
   {
     ruleId: "metoclopramide-general",
     gap:
-      "Ганц эх сурвалж (EMA Article 31 referral, 2013) — 2020-оос өмнөх, " +
-      "зохицуулагчийн шошго. MSF-д зөвхөн насанд хүрэгч, PCH/RCH-д байхгүй " +
+      "Хоёр эх сурвалж (EMA 2013, MHRA 2014) хоёул 2020-оос өмнөх, " +
+      "зохицуулагчийн. MSF-д зөвхөн насанд хүрэгч, PCH/RCH-д байхгүй " +
       "(2026-11-03 шалгав).",
     next:
       "WHO Formulary 2010-ийн метоклопрамидын хуудсыг (насаар тогтмол мг, " +
       "дээд 500 мкг/кг/хон) locator-тойгоор иш татах; 2020+ хүүхдийн " +
       "эмнэлгийн заавар (Starship, CHQ) олох.",
   },
-  ...["metoclopramide-ponv", "metoclopramide-ponv-adolescent", "metoclopramide-gerd"].map((ruleId) => ({
-    ruleId,
-    gap:
-      "Ганц эх сурвалж — drugs.com (tiers.md-д хориотой; эмчийн шийдвэрээр " +
-      "2026-11-10 үл хамаарал). Хүүхдэд FDA-аар батлагдаагүй заалт.",
-    next: "Хүүхдийн эмнэлгийн заавар (Starship, CHQ, PCH) эсвэл Монголын бүртгэлийн зааврыг олж хоёр дахь эх сурвалж болгох.",
-  })),
+  {
+    ruleId: "metoclopramide-ponv",
+    gap: "Хоёр эх сурвалж (EMA 2013, MHRA 2014) хоёул 2020-оос өмнөх, зохицуулагчийн.",
+    next: "Хүүхдийн эмнэлгийн 2020+ заавар (Starship, CHQ, PCH) эсвэл Монголын бүртгэлийн зааврыг олох.",
+  },
 ];
 
 const GAP_IDS = new Set(KNOWN_GAPS.map((item) => item.ruleId));

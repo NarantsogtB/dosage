@@ -23,7 +23,7 @@ interface RowProps {
 const SELECTED = { row: "bg-primary/10", tile: "bg-tile text-tile-foreground", amount: "text-primary" };
 const IDLE = { row: "hover:bg-accent", tile: "bg-muted text-muted-foreground", amount: "" };
 
-/** Нунтаг бол найруулгын мөр (Шат 6). */
+/** Нунтаг бол найруулга, ампул бол шингэлэлтийн мөр (Шат 6, 2026-12-18). */
 const Reconstituted = ({ amount }: { readonly amount: FormulationAmount }) => {
   const text = reconstitutionText(amount);
   return text ? <span className="text-muted-foreground block text-xs">{text}</span> : null;

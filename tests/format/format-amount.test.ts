@@ -25,8 +25,8 @@ describe("Хэмжих боломжгүй бага хэмжээ", () => {
   });
 
   it("шингэн: 0 мл болж тоймлогдсон бол «шингэлнэ»", () => {
-    expect(formatAmount(liquid(0))).toBe("0.05 мл-ээс бага — шингэлнэ");
-    expect(formatAmount(liquid(0, 0.1))).toBe("<0.05–0.1 мл");
+    expect(formatAmount(liquid(0))).toBe("0.01 мл-ээс бага — шингэлнэ");
+    expect(formatAmount(liquid(0, 0.1))).toBe("<0.01–0.1 мл");
     expect(formatAmount(liquid(0.05))).toBe("0.05 мл");
   });
 

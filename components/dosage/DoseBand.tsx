@@ -58,7 +58,7 @@ const FocalReadout = ({ outcome, selected }: Omit<Props, "patient"> & { readonly
         <DoseReadout value={per.value} unit={per.unit} className={NUMBER} unitClassName={UNIT} />
         <span className="text-muted-foreground text-2xl font-semibold">=</span>
         <DoseReadout
-          value={formatRange(selected.min, selected.max, 0.05)}
+          value={formatRange(selected.min, selected.max)}
           unit="мл"
           className={cn(NUMBER, "text-primary")}
           unitClassName={cn(UNIT, "text-primary")}

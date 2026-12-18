@@ -6,12 +6,23 @@ import type { Drug } from "../../domain/drug";
  * ✅ 2026-11-04 (Шат 7b): эмч баталсан — зүрх зогсолт IV/IO 10 мкг/кг (дээд
  * 1 мг); анафилакси IM 0.01 мг/кг (дээд 0.3 мг, <12 нас, MSF). Infusion
  * (мкг/кг/мин) энд ОРООГҮЙ.
+ *
+ * 🔧 2026-12-18 (эмчийн шийдвэр): Монголд ЗӨВХӨН 1 мг/мл (0.1%) ампул байдаг,
+ * практикт мкг ба хувиар ярьдаг. Тиймээс IV/IO мөр нь «0.1 мг/мл ампул» биш,
+ * 1 мг/мл ампулыг 10 дахин шингэлсэн уусмал (RCH: 1 мл + 9 мл 0.9% NaCl).
+ * Хувь: 1 мг/мл = 0.1%, 0.1 мг/мл = 0.01%.
  */
 
 const RCH_RESUSCITATION = {
   sourceId: "rch-melbourne-resuscitation",
   locator: "Resuscitation — Drugs (Last updated December 2025)",
   quotedValue: "Adrenaline (1:10,000) 10 microg/kg = 0.1 mL/kg IV/IM/intraosseous (max 1 mg)",
+} as const;
+
+const RCH_DILUTION = {
+  sourceId: "rch-melbourne-adrenaline-bolus",
+  locator: "Adrenaline and Fluid bolus administration in Resuscitation — Dose (1:1000 ampoule)",
+  quotedValue: "diluting with 9mL 0.9% Sodium Chloride for injection so 0.1mL/kg dosage (10mcg/kg)",
 } as const;
 
 export const adrenaline: Drug = {
@@ -36,6 +47,7 @@ export const adrenaline: Drug = {
           quotedValue: "Administer epinephrine IV/IO: 10 micrograms/kg every 3 to 5 minutes",
         },
         RCH_RESUSCITATION,
+        RCH_DILUTION,
       ],
       evidenceLevel: "C_international",
       isDefault: true,
@@ -71,22 +83,25 @@ export const adrenaline: Drug = {
     {
       kind: "liquid",
       id: "0.1mg-ml-0",
-      labelMn: "0.1 мг/мл (1:10 000) ампул",
+      labelMn: "0.1 мг/мл = 0.01% (1:10 000) шингэлсэн",
       mgPerMl: 0.1,
+      preparationMn: "1 мг/мл ампул 1 мл + 0.9% NaCl 9 мл = 10 мл",
       routes: ["iv", "io"],
     },
     {
       kind: "liquid",
       id: "1mg-ml-1",
-      labelMn: "1 мг/мл (1:1000) ампул",
+      labelMn: "1 мг/мл = 0.1% (1:1000) ампул",
       mgPerMl: 1,
+      preparationMn: "Шингэлэхгүй, 1 мл тариураар",
       routes: ["im"],
+      availableInMn: true,
     },
   ],
   warnings: [
     {
       level: "warn",
-      messageMn: "Концентрацыг шалга: IV/IO — 0.1 мг/мл (1:10 000), IM — 1 мг/мл (1:1000).",
+      messageMn: "IV/IO-д 1 мг/мл (0.1%) ампулыг ЗААВАЛ 10 дахин шингэлнэ. IM-д шингэлэхгүй.",
     },
   ],
   contraindicationsMn: [],

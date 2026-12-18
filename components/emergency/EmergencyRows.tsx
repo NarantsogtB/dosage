@@ -1,8 +1,10 @@
 import type { ReactNode } from "react";
+import type { FormulationAmount } from "@/lib/domain/calculation-result";
 import type { EmergencyDrugRow, EmergencyItemRow } from "@/lib/emergency/emergency-rows";
 import { ROUTE_LABELS } from "@/lib/data/labels/route-labels";
 import { doseParts } from "@/lib/format/dose-parts";
 import { formatAmount } from "@/lib/format/format-amount";
+import { reconstitutionText } from "@/lib/format/reconstitution";
 import EvidenceChip from "@/components/v4/EvidenceChip";
 
 const ROW = "flex items-center gap-3 border-b py-3.5 last:border-b-0";
@@ -15,11 +17,17 @@ const Value = ({ value, unit }: { readonly value: string; readonly unit: string 
   </p>
 );
 
+const Preparation = ({ amount }: { readonly amount: FormulationAmount }) => {
+  const text = reconstitutionText(amount);
+  return text ? <p className="text-foreground max-w-44 text-[11px]/[14px]">{text}</p> : null;
+};
+
 const Amount = ({ row }: { readonly row: EmergencyDrugRow }) =>
   row.amount ? (
     <>
       <p className="num text-primary text-base/5 font-bold">{formatAmount(row.amount)}</p>
       <p className="text-muted-foreground text-[11px]/[14px]">{row.amount.formulation.labelMn}</p>
+      <Preparation amount={row.amount} />
     </>
   ) : null;
 
@@ -60,6 +68,15 @@ const Group = ({ label, children }: { readonly label: string; readonly children:
 
 export const DrugGroup = ({ rows }: { readonly rows: readonly EmergencyDrugRow[] }) =>
   rows.length === 0 ? null : <Group label="Эм">{rows.map((row) => <DrugRow key={row.key} row={row} />)}</Group>;
+
+/** Эмийн мөр ЯАГААД алгыг хэлнэ: нярайд бүх эмийн дүрэм 1 сараас эхэлдэг. */
+export const NoDrugsNote = ({ rows }: { readonly rows: readonly EmergencyDrugRow[] }) =>
+  rows.length > 0 ? null : (
+    <p role="status" className="bg-warning-muted text-warning-text rounded-3xl px-[18px] py-4 text-sm/[18px]">
+      Энэ насанд эмийн мөр гарахгүй. Адреналин, диазепам, глюкозын эх сурвалжтай тун 1 сараас дээш насанд бүртгэгдсэн.
+      Нярайн сэхээн амьдруулалтын протоколыг хэрэглэнэ үү.
+    </p>
+  );
 
 /** Одоогийн бүх `EMERGENCY_SHOWN_ITEMS` нь шингэний болюс (Figma «Шингэн»). Өөр төрөл нэмбэл шошгыг шинэчил. */
 export const ItemGroup = ({ rows }: { readonly rows: readonly EmergencyItemRow[] }) =>

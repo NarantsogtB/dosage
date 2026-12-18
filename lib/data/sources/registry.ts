@@ -810,25 +810,36 @@ export const SOURCES: Record<string, Source> = {
       "⚠️ 2013 он — 2020+ шаардлагыг хангахгүй (known-gaps.ts).",
   },
 
-  "drugs-com-metoclopramide": {
-    id: "drugs-com-metoclopramide",
-    citation: "Drugs.com. Metoclopramide: Uses, Dosage, Side Effects — Usual Pediatric Dose.",
-    publisher: "Drugs.com",
-    edition: "Last updated 2026-08-25 (medically reviewed by Philip Thornton, DipPharm)",
-    year: 2026,
-    url: "https://www.drugs.com/metoclopramide.html",
+  "rch-melbourne-adrenaline-bolus": {
+    id: "rch-melbourne-adrenaline-bolus",
+    citation:
+      "The Royal Children's Hospital Melbourne. Nursing guideline — Adrenaline " +
+      "and Fluid bolus administration in Resuscitation.",
+    publisher: "RCH Melbourne",
+    edition: "цахим (2026-12-18-нд үзсэн)",
+    year: 2025,
+    url: "https://rch.org.au/rchcpg/hospital_clinical_guideline_index/Adrenaline_and_Fluid_bolus_administration_in_Resuscitation",
     tier: "cite-only",
-    reuse: {
-      kind: "cite-only",
-      note:
-        "⚠️ tiers.md-д «4. Хориотой» — зөвхөн метоклопрамидад эмчийн шийдвэрээр " +
-        "(2026-11-10) ашиглав. Хүснэгт, өгүүлбэр хуулахгүй.",
-    },
-    lastVerified: "2026-11-10",
+    reuse: { kind: "cite-only", note: "RCH-ийн зохиогчийн эрхтэй. Утгыг гаргаж, монголоор бичнэ." },
+    lastVerified: "2026-12-18",
+    relevanceMn: "1 мг/мл адреналиныг IV/IO-д шингэлэх арга (1 мл + 9 мл 0.9% NaCl).",
+  },
+
+  "mhra-metoclopramide-dsu": {
+    id: "mhra-metoclopramide-dsu",
+    citation:
+      "Medicines and Healthcare products Regulatory Agency. Drug Safety Update — " +
+      "Metoclopramide: risk of neurological adverse effects.",
+    publisher: "MHRA (Их Британи)",
+    edition: "Drug Safety Update",
+    year: 2014,
+    url: "https://www.gov.uk/drug-safety-update/metoclopramide-risk-of-neurological-adverse-effects",
+    tier: "cite-only",
+    reuse: { kind: "cite-only", note: "Их Британийн засгийн газрын нийтийн баримт. Утгыг гаргаж, монголоор бичнэ." },
+    lastVerified: "2026-12-18",
     relevanceMn:
-      "Эмчийн шийдвэр (2026-11-10): метоклопрамидын PONV (0.1–0.2 мг/кг/тун, " +
-      "дээд 10 мг; >14 нас 10 мг) ба GERD (0.4–0.8 мг/кг/хон, 4 хуваана). " +
-      "CINV-ийн өндөр тунг (1–2 мг/кг) EMA-тай зөрдөг тул оруулаагүй.",
+      "Хүүхдэд 1–18 насанд 0.1–0.15 мг/кг × 3 хүртэл, хоногт дээд 0.5 мг/кг, ≤5 хоног; " +
+      "зөвхөн химийн эмчилгээний хожуу бөөлжилт ба мэс заслын дараах бөөлжилтөд.",
   },
 
   "aemps-acetylcysteine-paediatric-smpc": {
