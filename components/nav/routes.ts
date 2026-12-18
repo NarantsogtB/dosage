@@ -1,5 +1,5 @@
 import type { LucideIcon } from "lucide-react";
-import { Baby, Calculator, Droplet, Droplets, House, Pill, Siren, SlidersHorizontal, Weight } from "lucide-react";
+import { Baby, BookOpen, Calculator, Droplet, Droplets, House, Pill, Siren, SlidersHorizontal, Weight } from "lucide-react";
 import {
   CALCULATOR_REGISTRY,
   type CalculatorId,
@@ -23,6 +23,7 @@ const ICONS: Record<CalculatorId, LucideIcon> = {
   emergency: Siren,
   bmi: Weight,
   pregnancy: Baby,
+  guidelines: BookOpen,
 };
 
 const toRoute = (entry: (typeof CALCULATOR_REGISTRY)[number]): CalculatorRoute => ({

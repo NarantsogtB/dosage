@@ -8,7 +8,7 @@
  * ч ажилладаг. Дүрсийг `components/nav/routes.ts` id-аар холбоно.
  */
 
-export const CALCULATOR_GROUPS = ["dose", "fluids", "scores", "emergency"] as const;
+export const CALCULATOR_GROUPS = ["dose", "fluids", "scores", "emergency", "reference"] as const;
 export type CalculatorGroup = (typeof CALCULATOR_GROUPS)[number];
 
 export interface CalculatorEntry {
@@ -70,6 +70,14 @@ export const CALCULATOR_REGISTRY = [
     labelMn: "Жирэмсний хугацаа",
     shortMn: "Жирэмсэн",
     group: "scores",
+    priority: 0.8,
+  },
+  {
+    id: "guidelines",
+    path: "/guidelines",
+    labelMn: "Эмнэлзүйн заавар",
+    shortMn: "Заавар",
+    group: "reference",
     priority: 0.8,
   },
 ] as const satisfies readonly CalculatorEntry[];
