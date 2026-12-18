@@ -25,7 +25,8 @@ export const isoniazid: Drug = {
       id: "isoniazid-general",
       indication: "general",
       route: "oral",
-      ageMinMonths: 0,
+      // 2026-12-18: 0 → 3. WHO Formulary «greater than 3 months»; ДЭМБ: <3 сард ТБ-ийн мэргэжилтэн тохируулна.
+      ageMinMonths: 3,
       basis: {
         kind: "per_kg_per_dose",
         minMgPerKg: 10,
