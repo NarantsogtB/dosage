@@ -9,7 +9,7 @@ import BrandMark from "./BrandMark";
  * `.mn` нь номин өнгөтэй: домэйныг нэрнээс ялгаж, монгол бүтээгдэхүүн
  * гэдгийг чимэглэлгүйгээр хэлнэ.
  *
- * BrandMark одоо `currentColor` авахгүй (өөрийн teal+цагаан өнгөтэй) тул
+ * BrandMark одоо `currentColor` авахгүй (өөрийн #5B65DC+цагаан өнгөтэй) тул
  * энд зөвхөн хэмжээг (`size`) удирдана, өнгийг БИШ.
  */
 export default function Logo() {
