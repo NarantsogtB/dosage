@@ -23,7 +23,7 @@ import sharp from "sharp";
 const ROOT = path.resolve(fileURLToPath(import.meta.url), "..", "..");
 const MARK_PATH = path.join(ROOT, "public", "brand", "mark.svg");
 
-const PAPER = "#f4f8f8";
+const PAPER = "#fafafd";
 
 const MARK_INNER = readFileSync(MARK_PATH, "utf8")
   .replace(/<\?xml[^>]*\?>/, "")
