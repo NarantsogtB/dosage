@@ -7,39 +7,41 @@
  * ӨНГӨНИЙ ТОГТОЛЦОО
  *
  * Гурван суваг, гурван утга. Өнгө нь чимэглэл БИШ, мэдээлэл.
- *   signal  (номин) — үйлдэл, идэвхтэй төлөв
+ *   signal  (ягаан-хөх #5B65DC) — үйлдэл, идэвхтэй төлөв
  *   alert   (улаан) — эмнэлзүйн аюул. Хэзээ ч чимэглэлээр хэрэглэхгүй.
  *   caution (шар)   — баталгаажаагүй эх сурвалж, дээд хязгаарт хүрсэн
  *
- * Дэвсгэр нь номингийн өнгөт өчүүхэн хазайлттай (chroma 0.004) — цэнхэр-
- * цагаан биш. Карт нь цэвэр цагаан тул дэвсгэрээс өргөгдөж харагдана.
+ * Палитр (2026-12-24, эмчийн сонгосон «Medical website color palette»):
+ *   бичвэр #122056 · accent #5B65DC · хоёрдогч товч/жагсаалт #EEEFFD
+ *   дэвсгэр #FAFAFD · толгой, карт #FFFFFF. Харанхуй горим нь ижил өнгөөс
+ *   гаргасан: дэвсгэр #0B0F1E · карт #13182F · бичвэр #EEEFFD · accent #8990F0.
  *
  * Бүх утгыг WCAG-аар хэмжсэн (scripts/contrast.mjs):
- *   ink/paper 16.7 · muted/card 5.8 · white/primary 6.1 · white/alert 5.5
+ *   ink/paper 14.7 · muted/card 6.0 · white/primary 4.84 · white/alert 5.5
  */
 :root {
   --radius: 0.5rem;
 
-  --background: oklch(0.976 0.004 197);
-  --foreground: oklch(0.205 0.021 235);
+  --background: oklch(0.986 0.004 286);
+  --foreground: oklch(0.27 0.1 268);
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.205 0.021 235);
+  --card-foreground: oklch(0.27 0.1 268);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.205 0.021 235);
+  --popover-foreground: oklch(0.27 0.1 268);
 
-  /* Номин — эмнэлгийн хэрэгслийн өнгө. Хар хөх БИШ. */
-  --primary: oklch(0.48 0.098 207);
-  --primary-foreground: oklch(0.995 0.002 197);
+  /* Accent #5B65DC — товч, холбоос, идэвхтэй таб. Цагаан бичвэр 4.84:1. */
+  --primary: oklch(0.563 0.179 275.4);
+  --primary-foreground: oklch(1 0 0);
 
-  --secondary: oklch(0.965 0.008 205);
-  --secondary-foreground: oklch(0.32 0.03 225);
-  --muted: oklch(0.965 0.008 205);
-  --muted-foreground: oklch(0.505 0.028 225);
-  --accent: oklch(0.965 0.014 200);
-  --accent-foreground: oklch(0.42 0.1 207);
+  --secondary: oklch(0.955 0.019 282.8);
+  --secondary-foreground: oklch(0.33 0.08 270);
+  --muted: oklch(0.955 0.019 282.8);
+  --muted-foreground: oklch(0.5 0.05 272);
+  --accent: oklch(0.955 0.019 282.8);
+  --accent-foreground: oklch(0.48 0.18 275);
 
   --destructive: oklch(0.545 0.196 28);
-  --destructive-foreground: oklch(0.995 0.002 197);
+  --destructive-foreground: oklch(1 0 0);
   --destructive-muted: oklch(0.968 0.018 25);
 
   /*
@@ -49,7 +51,7 @@
    */
   --warning: oklch(0.62 0.135 72);
   --warning-text: oklch(0.5 0.115 68);
-  --warning-foreground: oklch(0.205 0.021 235);
+  --warning-foreground: oklch(0.2 0.06 268);
   --warning-muted: oklch(0.968 0.032 88);
 
   --success: oklch(0.55 0.13 158);
@@ -66,21 +68,21 @@
    * гэрэл муутай өрөө, ор дэргэд жингийн талбарыг олоход бодит саад.
    * Одоо 3.32:1 (карт), 3.10:1 (дэвсгэр). Талбар илт бараан харагдана; энэ бол алдаа биш.
    */
-  --border: oklch(0.912 0.008 205);
-  --input: oklch(0.64 0.018 207);
-  --ring: oklch(0.55 0.11 207);
+  --border: oklch(0.92 0.014 280);
+  --input: oklch(0.64 0.03 275);
+  --ring: oklch(0.563 0.179 275.4);
   /* V4 tile (Figma accent/tile): hero товч, эмийн дүрс. */
-  --tile: oklch(0.48 0.098 207);
-  --tile-foreground: oklch(0.995 0.002 197);
+  --tile: oklch(0.563 0.179 275.4);
+  --tile-foreground: oklch(1 0 0);
   --scrim: rgb(0 0 0 / 0.6);
   /*
    * V4 дэлгэцийн бүрхүүл (9h, HANDOFF §3). Цайвар горимыг Figma-д хараахан
-   * зураагүй — түр утга: sheet = дэвсгэр, hero = зөөлөн номин → дэвсгэр.
+   * зураагүй — түр утга: sheet = дэвсгэр, hero = зөөлөн ягаан-хөх → дэвсгэр.
    */
-  --sheet: oklch(0.976 0.004 197);
-  --hero-top: oklch(0.9 0.035 205);
-  --hero-mid: oklch(0.95 0.015 200);
-  --hero-bottom: oklch(0.976 0.004 197);
+  --sheet: oklch(0.986 0.004 286);
+  --hero-top: oklch(0.9 0.045 280);
+  --hero-mid: oklch(0.95 0.02 282);
+  --hero-bottom: oklch(0.986 0.004 286);
 
   /*
    * Нотолгооны түвшний суваг. Эрэмбэ нь ханалтаар илэрнэ: батлагдсан нь
@@ -88,7 +90,7 @@
    * хослон утга илэрхийлнэ — өнгө ялгах чадваргүй эмчид ч ажиллана.
    */
   --evidence-a: oklch(0.55 0.13 158);
-  --evidence-b: oklch(0.48 0.098 207);
+  --evidence-b: oklch(0.563 0.179 275.4);
   --evidence-c: oklch(0.6 0.095 232);
   --evidence-d: oklch(0.6 0.012 240);
   --evidence-e: oklch(0.62 0.135 72);
@@ -97,35 +99,35 @@
 /*
  * ШӨНИЙН ЭЭЛЖ
  *
- * Утга бүрийг картан дээр хэмжсэн (доод тал нь 5.77:1):
- *   foreground 14.96 · muted-foreground 6.47 · primary 7.42 · destructive 5.77
- *   warning-text 10.0 · success-text 8.63 · evidence A–E 6.19–8.74
+ * Утга бүрийг картан дээр хэмжсэн (доод тал нь 6.10:1):
+ *   foreground 15.33 · muted-foreground 7.03 · primary 6.10 · destructive 6.13
+ *   warning-text 10.65 · success-text 9.16 · evidence A–E 6.10–9.28
  *
  * Семантик нэр өөрчлөгдөөгүй тул компонент бүр өөрчлөлтгүйгээр ажиллана.
  *
  * V4 Dark — Figma «V4 Dark (draft)» (node 119:2): bg/ink, surface/card,
  * surface/raised (= muted, popover), line/subtle, text/primary, text/muted.
- * teal, danger, warning нь өмнөх утгатай яг тэнцүү. `screen` — хэвлэх
+ * danger, warning нь өмнөх утгатай яг тэнцүү; teal-ийг #8990F0 accent сольсон. `screen` — хэвлэх
  * загвар үргэлж цайвар (:root) токеноор гарна.
  */
 @media screen {
   .dark {
-    --background: oklch(0.129 0.015 266);
-    --foreground: oklch(0.966 0.005 258);
-    --card: oklch(0.239 0.017 264);
-    --card-foreground: oklch(0.966 0.005 258);
-    --popover: oklch(0.293 0.02 264);
-    --popover-foreground: oklch(0.966 0.005 258);
+    --background: oklch(0.173 0.032 271.4);
+    --foreground: oklch(0.955 0.019 282.8);
+    --card: oklch(0.217 0.046 272.8);
+    --card-foreground: oklch(0.955 0.019 282.8);
+    --popover: oklch(0.26 0.05 273);
+    --popover-foreground: oklch(0.955 0.019 282.8);
 
-    --primary: oklch(0.74 0.09 200);
-    --primary-foreground: oklch(0.129 0.015 266);
+    --primary: oklch(0.689 0.14 278.9);
+    --primary-foreground: oklch(0.173 0.032 271.4);
 
-    --secondary: oklch(0.293 0.02 264);
-    --secondary-foreground: oklch(0.9 0.008 258);
-    --muted: oklch(0.293 0.02 264);
-    --muted-foreground: oklch(0.712 0.02 256);
-    --accent: oklch(0.31 0.032 205);
-    --accent-foreground: oklch(0.82 0.075 205);
+    --secondary: oklch(0.26 0.05 273);
+    --secondary-foreground: oklch(0.9 0.02 280);
+    --muted: oklch(0.26 0.05 273);
+    --muted-foreground: oklch(0.72 0.04 275);
+    --accent: oklch(0.3 0.07 276);
+    --accent-foreground: oklch(0.82 0.09 278);
 
     --destructive: oklch(0.7 0.155 25);
     --destructive-foreground: oklch(0.17 0.02 25);
@@ -140,22 +142,22 @@
     --success-text: oklch(0.78 0.11 158);
     --success-muted: oklch(0.3 0.05 160);
 
-    --border: oklch(0.312 0.021 263);
+    --border: oklch(0.3 0.045 273);
     /* Картан дээр 3.12:1 — light горимтой ижил дүрэм. */
-    --input: oklch(0.53 0.02 264);
-    --ring: oklch(0.72 0.1 205);
+    --input: oklch(0.53 0.05 274);
+    --ring: oklch(0.72 0.13 278);
     /* V4 tile (Figma accent/tile): hero товч, эмийн дүрс. */
-    --tile: oklch(0.549 0.089 205);
-    --tile-foreground: oklch(0.995 0.002 197);
+    --tile: oklch(0.563 0.179 275.4);
+    --tile-foreground: oklch(1 0 0);
     --scrim: rgb(0 0 0 / 0.6);
-    /* Figma bg/sheet #0A0D14, bg/hero-top #0F4A52, landing 70% #0A1C24, bg/hero-bottom #05080D. */
-    --sheet: oklch(0.159 0.016 267);
-    --hero-top: oklch(0.377 0.059 209);
-    --hero-mid: oklch(0.215 0.029 229);
-    --hero-bottom: oklch(0.133 0.013 255);
+    /* Hero: гүн индиго → дэвсгэр. Figma V4 Dark-ийн teal hero-г палитраар сольсон. */
+    --sheet: oklch(0.19 0.035 272);
+    --hero-top: oklch(0.36 0.1 276);
+    --hero-mid: oklch(0.23 0.06 273);
+    --hero-bottom: oklch(0.16 0.03 271);
 
     --evidence-a: oklch(0.74 0.12 158);
-    --evidence-b: oklch(0.74 0.09 200);
+    --evidence-b: oklch(0.689 0.14 278.9);
     --evidence-c: oklch(0.725 0.105 260);
     --evidence-d: oklch(0.7 0.012 240);
     --evidence-e: oklch(0.8 0.12 80);
